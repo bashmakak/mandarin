@@ -1,0 +1,11 @@
+Russian speech for the holiday broadcast runs locally.
+Piper ru_RU-denis-medium — https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium
+See MODEL_CARD. Local adaptation: int8 weight storage with per-channel DequantizeLinear, split in two parts.
+ONNX Runtime Web 1.17.3 — https://github.com/microsoft/onnxruntime/tree/v1.17.3 (MIT, ONNX-LICENSE.txt)
+Piper phonemizer — @diffusionstudio/piper-wasm 1.0.0, Konstantin Paulus (MIT)
+https://registry.npmjs.org/@diffusionstudio/piper-wasm/-/piper-wasm-1.0.0.tgz (see README for build instructions).
+Distribution modified to retain Russian and English dictionaries. Compressed files use gzip.
+Includes eSpeak NG (GPLv3, see COPYING.txt) and piper-phonemize. Source and build instructions:
+https://github.com/rhasspy/espeak-ng
+https://github.com/wide-video/piper-phonemize
+https://github.com/diffusion-studio/piper-wasm

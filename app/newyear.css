@@ -1,0 +1,40 @@
+.phone .gameModes .times button:last-child{grid-column:1/-1}
+.tv .gameModes .times{display:grid;grid-template-columns:repeat(6,1fr)}
+.tv .gameModes .times button{grid-column:span 2;flex-direction:row;font-size:1rem}
+.tv .gameModes .times button:nth-child(n+4){grid-column:span 3}
+.tv .gameModes .times b{font-size:clamp(13px,1.12vw,18px)}
+.oddIcon,.mailSanta{background:#ffdf60;color:#371659;display:grid;place-items:center;width:clamp(90px,18vh,220px);aspect-ratio:1;border:5px solid #241039;border-radius:32%;box-shadow:0 7px #eb8440,0 12px #241039;rotate:-7deg;margin:14px}
+.oddIcon svg,.mailSanta svg{width:80%;height:auto}
+.oddRound .desc,.addressRound .desc{max-width:920px}
+.oddPair{display:grid;grid-template-columns:1fr 1fr;width:min(100%,1170px);gap:18px}
+.oddPair article,.oddYours,.speechStart,.teleprompter{border:3px solid #201137;background:#fff7e2;color:#24123e;box-shadow:0 6px #24123c;border-radius:20px;padding:18px;display:grid;gap:8px;align-content:center;font:clamp(18px,1.8vw,32px)/1.22 Russo;overflow-wrap:anywhere;white-space:pre-wrap}
+.oddPair article+article{background:#ffdc50}
+.oddPair b,.oddYours small{font:1rem Russo;color:#6b328e}
+.oddPair strong{color:#982345;font:800 .95em Nun}
+.tv .oddRound.compact{gap:1.4vh}
+.tv .oddRound .ranking{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;grid-template-rows:auto;max-width:1260px}
+.tv .oddRound .ranking>div{font-size:1.15rem;padding:5px 9px}
+.tv .oddRound .ranking .face{width:38px}
+.oddRound .answer,.addressRound .answer{width:100%;max-width:480px}
+.oddRound textarea,.addressRound textarea{height:110px}
+.oddRound .oddYours{font-size:1.05rem}
+.speechStart{width:min(100%,520px);background:#ffdd55}
+@media(max-width:900px){
+ .tv .gameModes .times button{flex-direction:column}
+ .tv .oddRound .ranking{grid-template-columns:1fr 1fr}
+ .oddPair{gap:11px}
+ .oddPair article,.oddYours,.speechStart{padding:12px}
+}
+@media(max-width:600px){
+ .oddPair,.tv .oddRound .ranking{grid-template-columns:1fr}
+ .oddPair article{font-size:1rem;gap:4px}
+ .oddPair b,.oddYours small{font-size:.86rem}
+ .tv .gameModes .times{gap:4px}
+ .tv .gameModes .times b{font-size:11px}
+}
+
+.teleprompter .revealPunch{color:#9e1d49;animation:punchIn .4s ease-out both}
+.airDots{color:#a62358;animation:waitPunch 1s ease-in-out infinite alternate}
+@keyframes punchIn{from{opacity:0;text-shadow:0 6px 6px #cf5081}to{opacity:1;text-shadow:none}}
+@keyframes waitPunch{to{opacity:.24}}
+@media(prefers-reduced-motion:reduce){.airDots,.teleprompter .revealPunch{animation:none}}

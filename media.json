@@ -1,0 +1,3186 @@
+{
+ "music/0.mp3": [
+  1421789,
+  "84f0e2bb2593a928bbfb2f82e48ceb974151b613879607585602a4c25946f692"
+ ],
+ "music/1.mp3": [
+  2655137,
+  "c87ebbeb8134d3ef51173b13e5b213f558891d579290f82d79636870090f4791"
+ ],
+ "music/2.mp3": [
+  1868589,
+  "9ec82e7f175965ec1a3d936c5d9a93c8a2c8005accb113cb66d1666b0464d418"
+ ],
+ "music/3.mp3": [
+  1381807,
+  "c8eac681f436db1d9298d20fe457489103bd7492d42b003903b9bd04565347fb"
+ ],
+ "music/4.mp3": [
+  1421794,
+  "2bc13628f9a60f5e07aa1a6e28db75ba8a1757b5f8b79856386e30e0066c7f9a"
+ ],
+ "frost/0.mp3": [
+  35151,
+  "d71f72b572b61b4c25930af29a7255ffcad16b33421bf7c1672e1a7dbb8a434c"
+ ],
+ "frost/1.mp3": [
+  33688,
+  "066dc6555062b6dbf74fde4e7ed14eb6ea229e3338c6788d7970f2cbec91678f"
+ ],
+ "frost/10.mp3": [
+  18224,
+  "5f65a0586390d73421be5d8143fdf68eddcab7d23c85e9f83b8cf1dc0f73627a"
+ ],
+ "frost/11.mp3": [
+  28046,
+  "84a878aaec70fdca5c4616951c2a7d5d6c7ae5959a933c3f335fccba4d8dd426"
+ ],
+ "frost/12.mp3": [
+  22194,
+  "910728e168d34f224f21be38934ac97cc82b847ec51c64e24c35b48630a23dc5"
+ ],
+ "frost/13.mp3": [
+  23448,
+  "ef484e0b7a3de4fe67c8cf5efb2a2c60d753c12d538e076aec0cf5f180aa198e"
+ ],
+ "frost/14.mp3": [
+  24075,
+  "2cdc89677554fcd44804a73b441940004d0435b6471e24bf95f458efccc7e216"
+ ],
+ "frost/15.mp3": [
+  23239,
+  "5a4a2a7b3f922006cede5727f0ec5b78c90c509d1594bb3bf5fcd9d99fe2efac"
+ ],
+ "frost/16.mp3": [
+  21776,
+  "cc3836f61cd40cb7df8422fae1a6f4f06ed989cadfae0c0e3a9a5e45de2f3020"
+ ],
+ "frost/17.mp3": [
+  28882,
+  "bb00ad33add1a546e4808a175d4c28764229b52424a337df4f52de44b60d9d34"
+ ],
+ "frost/18.mp3": [
+  23030,
+  "34564ecd8c618f376c7a9bcea5da5ec920cc8b33e6b9b9e5015d24c07f53f5b2"
+ ],
+ "frost/19.mp3": [
+  20940,
+  "c46292f54cc8d515a62e41068b9927012a4bff5bebccbcd8f0d57d77b04675bf"
+ ],
+ "frost/2.mp3": [
+  59393,
+  "b1d6914672389bb44cbfe647903afd08e81678d71807efbc05f1059935795816"
+ ],
+ "frost/20.mp3": [
+  21985,
+  "07362e5fef6b96aed47c2f7795bcea4f544f105a0e1937db72b4a7102e91f306"
+ ],
+ "frost/21.mp3": [
+  19478,
+  "221e166464cf3269854a0c600bddad90fb0b6fa9df3aee24c5852a5ffc77a942"
+ ],
+ "frost/22.mp3": [
+  20523,
+  "cdab43db98f214d2a7fd1c3c710e3eff761b7bf8a72f77c0b0bad37dfa1207b4"
+ ],
+ "frost/23.mp3": [
+  27001,
+  "c9c0516bc9e59a1a21a2e2bf29bde1232eb37bbbdb9a9503ee5fdf4e00dc253b"
+ ],
+ "frost/24.mp3": [
+  21985,
+  "cacc3d7306b02ae68237f29f62528d32db847c76299d58d71c1d8b2a6a15545a"
+ ],
+ "frost/25.mp3": [
+  28046,
+  "d926a3d928674032ed53ca4abea1759007dde597c2de139efbc537a9f8108a28"
+ ],
+ "frost/26.mp3": [
+  22612,
+  "2099e2baea2041209d6b949bf0d898c2a47a3278d76c2767f0aedb31a59b104e"
+ ],
+ "frost/27.mp3": [
+  21776,
+  "85195862c2450574c6a0d74d3c74ab542751c67743cfe1c4997ed8100eb84682"
+ ],
+ "frost/28.mp3": [
+  24493,
+  "21f79966a518434dd52ee65bbb9d9408188c8ac23cc237b1788e01ecc37f9fd3"
+ ],
+ "frost/29.mp3": [
+  22403,
+  "89197bbb21c7b5bdda33a24230c2f821950054e92ac509aad183810d04e93c49"
+ ],
+ "frost/3.mp3": [
+  37450,
+  "9da2b9f57e0052551ab1a071d8159c36606fb36261d5fc03d2afe7a154824470"
+ ],
+ "frost/30.mp3": [
+  27628,
+  "f4e2ecfd8cac7c979e09da20c019cb0e6317264750019f01709218b062687601"
+ ],
+ "frost/31.mp3": [
+  20732,
+  "adb6a682e7610aec499fecd6df3dfcb8b432c851fc6ca193741cbb010035b90f"
+ ],
+ "frost/32.mp3": [
+  25120,
+  "b5a32cfa7bf543c64c229f8cce86b3e183ec98830af6b0c0976c4580c582aa33"
+ ],
+ "frost/33.mp3": [
+  16761,
+  "9f5265806a9015185fff4fb3ad60b5c339aa3e9bceb194c8cb8285917fcc2aa8"
+ ],
+ "frost/34.mp3": [
+  21149,
+  "707b05e411c4cb330af1ab344d801c8d6a2bbea32c7fb34da8fec6edeaa23037"
+ ],
+ "frost/35.mp3": [
+  19896,
+  "0e886a260839534195e39abf90b297f4fbb82c724d1b69d3ab99a33382c37e2a"
+ ],
+ "frost/36.mp3": [
+  31180,
+  "ef8ffc862c0518c9196b0c0eec4acc58ca92aa20a38fcfb186487ad17ce19a91"
+ ],
+ "frost/37.mp3": [
+  23448,
+  "e120f3b94139b73d58fb16c8ab0c8a7989c71d97ed8fd655321c745d8465dc14"
+ ],
+ "frost/38.mp3": [
+  25329,
+  "cb4e7cc51efc4a888c224385d534337b62d8d531c1bfafb09a411e4feec8939c"
+ ],
+ "frost/39.mp3": [
+  21985,
+  "70962c40532ffd0131bdb6ad0a0d9c216fd8d212e478998e11cb4eb07cb02342"
+ ],
+ "frost/4.mp3": [
+  25120,
+  "3b02aa8803cc20b7783f91f3e60c97fc89f9f19bf44edb11c1f10f4ae7be8d1f"
+ ],
+ "frost/40.mp3": [
+  38704,
+  "62d01ec1d983604d8f93163b5030c5cb61b6983c1f33e348bc2e67c124f88d00"
+ ],
+ "frost/41.mp3": [
+  30763,
+  "e0f80f3e7d172fc4c1cfd56e7668da2d2489e48d5e95d53fcf4ccbf399205b25"
+ ],
+ "frost/42.mp3": [
+  17388,
+  "b26d92544189f268147bc739514313e8318b4c6d5d592e63ca2ef2bb0f692abf"
+ ],
+ "frost/5.mp3": [
+  30972,
+  "cbce9d6017e61dd21f27a1a0099226f94d3edb793a4a14ecf433ac017303836b"
+ ],
+ "frost/6.mp3": [
+  24284,
+  "bbcd108a9a5084573776a89a54f6909af4ef6432abefb33b6e7d430318443ac2"
+ ],
+ "frost/7.mp3": [
+  38077,
+  "d35d9d0e5d2e131db96cdb069885dde4bdc5c0f07043b8bc9fa96671919b7d89"
+ ],
+ "frost/8.mp3": [
+  31598,
+  "9858a1fa6fdaf93a9a61f2be8cead9d17e45bb13055d22089a48dfb1914c9cbf"
+ ],
+ "frost/9.mp3": [
+  20523,
+  "ceca79fbdec0c6d92927f8ef5f8cb68c316b8c2ee543004c0b02f4d299d279c7"
+ ],
+ "frost/model00.bin": [
+  8400000,
+  "31fed2960f4df4e3a410d1d29adab98f8ad03aa59539acdaa2bdb55a46214d54"
+ ],
+ "frost/model01.bin": [
+  8247174,
+  "04ce11fcab008338393aaf48b6aea76afc7b556d71a9ba6d23b035640f551338"
+ ],
+ "frost/piper_phonemize.data.bin": [
+  5240394,
+  "98db2cf7e252791ac980beb91e4f4de46e4025a5fff63f134d14656d8369acf3"
+ ],
+ "voice/advice0.mp3": [
+  28844,
+  "7a72738e1d9364a8d56fd45e48ed0879b8d2591d8fc2bf092cd47f42196e2f7d"
+ ],
+ "voice/advice1.mp3": [
+  36332,
+  "408977f7b22b7d57655c996ee291ba4efe2e050665d591668c15a16eeb24dc36"
+ ],
+ "voice/advice2.mp3": [
+  34316,
+  "a96246f914a8ce375c7e5c94ddfde5e542b12c64d1ea12d796522a22a0682512"
+ ],
+ "voice/advice3.mp3": [
+  27404,
+  "253f6952312d81872cc52aaa8ed90b48311b928f9b2ec192a331f6009f440009"
+ ],
+ "voice/advice4.mp3": [
+  30572,
+  "b55aee14b7641fdf22e0af555580f6ebe4707b015023aa1dce9e0b6f6ed0a2d7"
+ ],
+ "voice/advice5.mp3": [
+  26252,
+  "cb2738563f8fb3cf1c78bbbeeb46dd14c04f150df56a66a972418970f66dcf34"
+ ],
+ "voice/advice6.mp3": [
+  37196,
+  "dc9dd97d36d03d668d2b87f0215a604265be6211962b292a07369bb7caf716ec"
+ ],
+ "voice/advice7.mp3": [
+  36620,
+  "b0486aae2c541343569781c6ffe9c3471f729b1ea101875309d5b29e04ccc131"
+ ],
+ "voice/advice8.mp3": [
+  26540,
+  "33d6d1400fc570479d38f70bd9c43bf12a1607796de71dc913cb16c30181a96d"
+ ],
+ "voice/artist.mp3": [
+  31148,
+  "40f2d5c542d47faf8ef0ed6bc4ef0b999b2a00f354cf29ed31aa30b8e419b531"
+ ],
+ "voice/bet.mp3": [
+  40364,
+  "c142dbcab8a7a8cd7c0657f3e0ca8af410538d75df18463cde1bbcf8fcab0206"
+ ],
+ "voice/blank.mp3": [
+  28268,
+  "4fee244637000a661257db76f041c7b8f2d3691084aec13cc48acbc4e749f78e"
+ ],
+ "voice/boing.mp3": [
+  9404,
+  "4eace837542a1af3c484e3413a7051f667136968ade9490072e9de613acc3b87"
+ ],
+ "voice/caption.mp3": [
+  22220,
+  "7b00c6327fba12a2410ea4d7223f507c5935cdb37bf4feaf0c570a1b6a891463"
+ ],
+ "voice/chain.mp3": [
+  32012,
+  "2396fa17f416c1cee3c7439c43aaf8b2f0c12e617765bb5b09bacbb92ac087eb"
+ ],
+ "voice/court0.mp3": [
+  54476,
+  "10695004632b8940a87f3ab1fbeb6169580440bc36cbdc3dd57a123cd360d2e8"
+ ],
+ "voice/court1.mp3": [
+  50732,
+  "226359bf35141796801c046d5aad6a0b9baebb35baa53c3e85b891bb25afd785"
+ ],
+ "voice/court2.mp3": [
+  50444,
+  "818c978f516656f2ba8c6fcb2cffbd85f53291f493373835ae56ed3f95940f07"
+ ],
+ "voice/court3.mp3": [
+  55052,
+  "84c86bdec5af2fcb6f948d620ebd76c0f16fc3a2d41c952de4f01744ee1fa143"
+ ],
+ "voice/court4.mp3": [
+  57356,
+  "e785415f4ac03e08ccea6f3319e7b470d329fb50ebe4938eb6c8136dd57a3af0"
+ ],
+ "voice/court5.mp3": [
+  55340,
+  "0dc6e55660ac975d75390673f4d4c74cf8d86dda4b2ddd67406ae24e9b93f332"
+ ],
+ "voice/court6.mp3": [
+  55916,
+  "cb44abb83bc0c853dd509de15bff1d203020eb9e3a78ea81b7c4d79576d5c48b"
+ ],
+ "voice/defend.mp3": [
+  21932,
+  "a26e385823d16bd58f6313f338e5cabd09004dcf10a179a2a9666c0c226884dc"
+ ],
+ "voice/describe.mp3": [
+  33740,
+  "f23de242b6b59784a484f705251c3ea5b65dd67a038ee87370b17b1d480f49e2"
+ ],
+ "voice/detect.mp3": [
+  24236,
+  "afa1bec2a703f86093fc921cea2a47500b3b2839a741cbc2ac5b1311d7c4ab07"
+ ],
+ "voice/double.mp3": [
+  33164,
+  "04e12cd8fb3990915d40d200ce2d1b58772795d5f191ea9de0f870f814986865"
+ ],
+ "voice/draw0.mp3": [
+  26828,
+  "c7843e749702e1a339dcbe36536d0f4d20b2823996c150a4d4281d9a28da034e"
+ ],
+ "voice/draw1.mp3": [
+  26252,
+  "c0fb759a523a45c95ad236dff65b9b4ad6fdabad0f1a3b733a93509b65e73801"
+ ],
+ "voice/draw10.mp3": [
+  22220,
+  "a071ec6a75a5e3c14eb4680c8211b79e388a98ef4eccd5f09a44a906857dfd08"
+ ],
+ "voice/draw11.mp3": [
+  28556,
+  "0245aabf96b609f1c0fd59f2ca83f10589f3a0b683b1f2caf488615fa548e8d3"
+ ],
+ "voice/draw12.mp3": [
+  19052,
+  "12b8b74d437a8a75ed8a0734184255d08d12e98f9cd9f4fed86455ccd10868fc"
+ ],
+ "voice/draw13.mp3": [
+  22508,
+  "3afefc9f6f6c4f3185996931cb50c462c3fb6f8844370835c4a287917948037f"
+ ],
+ "voice/draw14.mp3": [
+  27404,
+  "4102c830273317d93d9fd318ae8673820cd6b448e68fc3eaa010a0479865f5bb"
+ ],
+ "voice/draw15.mp3": [
+  28268,
+  "3e29039eefb5030e99a4d34f8b76ce8a761026882ad0d77dd72a90bb6b292a83"
+ ],
+ "voice/draw2.mp3": [
+  29420,
+  "711eb4ff718715681f9237b2abbb81735b2157ebe12a873d5604ad3e283773c0"
+ ],
+ "voice/draw3.mp3": [
+  28556,
+  "42eef5d24123ffa600f05e25bfab5aa20265aedac957e2bb92e24b795492d62f"
+ ],
+ "voice/draw4.mp3": [
+  27116,
+  "de2baab392663e40566700d921995f61d424b3f612a8a079dd61c5f17d6b5fbf"
+ ],
+ "voice/draw5.mp3": [
+  23660,
+  "8b218dc362df1a1ba49277f916f7bb2b9b9f5acac5c9204e564879d3c94852aa"
+ ],
+ "voice/draw6.mp3": [
+  25964,
+  "666ba4e5968b1ef7a4c0b993e26a73d78ab9e5dab4517b87874c5181a127fd6e"
+ ],
+ "voice/draw7.mp3": [
+  24812,
+  "3e23ef608495e618200e0d9ecc9977b5aa515a20ce78d32e0422098807ba76da"
+ ],
+ "voice/draw8.mp3": [
+  25388,
+  "bdd4f942e23990a6fd9304c8099bc9be6eac3762302f86de223cc2405fb8cf22"
+ ],
+ "voice/draw9.mp3": [
+  27116,
+  "61c02aa087161d27e790a6b4e5c695d6cd8ae49ff583a14f3175c541c8aab3b3"
+ ],
+ "voice/dub0.mp3": [
+  34028,
+  "5c952022e4301b74962c1cf52fced92b373892e11e43dbcf475c4b6225430748"
+ ],
+ "voice/dub1.mp3": [
+  37772,
+  "0c9456bf2e986c198e9f594e26fcb2177cd964c3e0a992b59dd08c40f282f62a"
+ ],
+ "voice/dub2.mp3": [
+  37772,
+  "c42817c302d039e81b32a49ef0e30bd6f82986886440007fcac3a27730854b3a"
+ ],
+ "voice/dub3.mp3": [
+  33452,
+  "7bc0ccdbcc83cf1afd8eca1090466ad4eef598c090cb8c325f8a75fd03d0b306"
+ ],
+ "voice/dub4.mp3": [
+  35180,
+  "1e50a580a92e00450e727fa16d1fb6b36dd0e9e8d3fea6c62dfa79777748f923"
+ ],
+ "voice/dub5.mp3": [
+  33452,
+  "91b713e54e03f07d9305bd2e612837befac4e676b86ab2595bfd72301802ce39"
+ ],
+ "voice/dub6.mp3": [
+  36044,
+  "2ce60017661e9175065350f324eebe047d7fb59c6112b62f711e18cf34b1637e"
+ ],
+ "voice/dub7.mp3": [
+  29996,
+  "77fd3ac3c41a4088b93797f6873bd599300f8107e05e46674bba0a542504946b"
+ ],
+ "voice/final.mp3": [
+  32300,
+  "abaa7177901dc2353d67b233b75077ec40312f2c92d81f770ba73d68073b56c6"
+ ],
+ "voice/free.mp3": [
+  27404,
+  "8ed70faa6a0b63d7c035a5b63076d3be75fe266676e2771ea5ae59644768c49d"
+ ],
+ "voice/gallery.mp3": [
+  21932,
+  "16d944daffd353ccab6dbf40115aba99e041c3e70dc3aff6129346615b274893"
+ ],
+ "voice/guess.mp3": [
+  33740,
+  "9a0ffab0ed435ab62ec10aadce0af5b80cdc72872b7cf562133ce9af0aa26a26"
+ ],
+ "voice/guilty.mp3": [
+  33452,
+  "2b6e47bd45a82d8802eb7edc249054232f0a264bea03b5fb9e6e19cebc23dcbd"
+ ],
+ "voice/joke0.mp3": [
+  25964,
+  "a5a8ec461bb16f5c5b7dcb3e6a3995d0624005b08b9cd76752b1d218727498ad"
+ ],
+ "voice/joke1.mp3": [
+  40940,
+  "31c8cac01a5edbc24e66ef178bb49e446fe3738138ffb6d3674978d05c228ee1"
+ ],
+ "voice/joke10.mp3": [
+  35180,
+  "e3566ed8c570db8ba2e52fa4113a2625198c946541f1ddae9ad8b290fe866f28"
+ ],
+ "voice/joke11.mp3": [
+  41228,
+  "e3ad859268bc73771437d3df066c6a2d4f07273d1304717d5c47e8f7c7c40323"
+ ],
+ "voice/joke12.mp3": [
+  29420,
+  "b99b242707f9420a16a116deca8003561fe5c8f294e46db7e04f42d02a89610a"
+ ],
+ "voice/joke13.mp3": [
+  34316,
+  "343ea441bf3231bf35d2112c14594c88d9d8904c942a9be484f0e25eeb2460be"
+ ],
+ "voice/joke14.mp3": [
+  38060,
+  "ea6b7c0405d7623c2a86d211ba31aaa11cdbebabad9f6463c31733e7f03289f2"
+ ],
+ "voice/joke15.mp3": [
+  24236,
+  "749ddbbf234ac90e7312c557aeb1c48cc281148f06848079697cd595bc514d90"
+ ],
+ "voice/joke16.mp3": [
+  23948,
+  "6e4a4b0c24766da73505522303aa26e8b1379a864c579f3adf9aed73597d8b6c"
+ ],
+ "voice/joke17.mp3": [
+  30572,
+  "749958dd4a233586da5c63fb5905cd7fc75911c063cc2118bc0fab19b4911cff"
+ ],
+ "voice/joke18.mp3": [
+  25964,
+  "79f2b73af1fce6736a097d184bc555debd2441c11ac79d77f6b6e7660bf60472"
+ ],
+ "voice/joke19.mp3": [
+  32876,
+  "2312f545f56a1e229b73ef8d242fa720954f3ffb121426682558471dee04d64c"
+ ],
+ "voice/joke2.mp3": [
+  36044,
+  "73a8a1004f2eae6b00532cefde2c01cda3cc759732aa1472c06dbfc610a292b1"
+ ],
+ "voice/joke20.mp3": [
+  37484,
+  "7f114a5588e6229d7bf0d721d7399cfde9056c06bcedad0e515cf6e19ec57549"
+ ],
+ "voice/joke21.mp3": [
+  27404,
+  "46f5e2de360a9e220be409b0b8515253d5658b014b11caa599d9c3975774eeea"
+ ],
+ "voice/joke22.mp3": [
+  36332,
+  "3580645a4de98bb01c0751b5f0ced3bb3a9162f125a10feb4418c2bec47e436d"
+ ],
+ "voice/joke23.mp3": [
+  40364,
+  "75f2475cab240ca423e364b237d6a9b55495480df33cf7ced0f6997799f1f51f"
+ ],
+ "voice/joke24.mp3": [
+  23660,
+  "e348e153a9a042086d070f01a0a736754b59a8f6bd18b96fae285d86488ca4e8"
+ ],
+ "voice/joke25.mp3": [
+  33740,
+  "fec25f4a22bf8d36e67169734ae943ce097b1c49e467f6282b926a043038346c"
+ ],
+ "voice/joke26.mp3": [
+  25964,
+  "04e6368c0d9dfc713b9efff0a6dfd389f7b05660eabee465dfd2af160170617f"
+ ],
+ "voice/joke27.mp3": [
+  31148,
+  "735e3bad1501fccf38aab6cb6478c2d9cf66a8d6a280523d4572464ddc0b4e00"
+ ],
+ "voice/joke28.mp3": [
+  36908,
+  "b8684dfdaed22173bec7edebeda5d590853987ab5b2ab32451b0721fb20f3514"
+ ],
+ "voice/joke29.mp3": [
+  40652,
+  "1a1a3cc9238e8b4707ef3519179644d5e963a34d2668fa6f771c382a95ce5091"
+ ],
+ "voice/joke3.mp3": [
+  28268,
+  "4df80c6921c5b28c081740eb67542f63abcb33e635089e76a1349dc721023936"
+ ],
+ "voice/joke30.mp3": [
+  35756,
+  "a2338c1433a102e37bb9e76439daaddbf27abdfc508b1661fcc1355a1e36c145"
+ ],
+ "voice/joke31.mp3": [
+  27692,
+  "a5381ed7ff08b63588193fe9621b1cea3e7f924c63264e1220cdcf338cedfb15"
+ ],
+ "voice/joke4.mp3": [
+  23372,
+  "af42ffdb9b069a4a205abfa9f61d8083fe408d16d154ea697594fda79f9c2f82"
+ ],
+ "voice/joke5.mp3": [
+  26540,
+  "6f698c7f3a218e304420ce10e25660a3a60ed9a806426425c072cd0ab208c66c"
+ ],
+ "voice/joke6.mp3": [
+  37484,
+  "f63448a8baa078e47311d9b155499561d91de78901bb015b49cfe4597c4e23ce"
+ ],
+ "voice/joke7.mp3": [
+  26540,
+  "e021c77deffa82300765b7fe52c14638800194151bdd0a55e3ef5d32a11495e9"
+ ],
+ "voice/joke8.mp3": [
+  37196,
+  "9cdfd2787c37444c08364bd67c02f0b39a2f4665cecff9d0c2b9b7f8c86e17e6"
+ ],
+ "voice/joke9.mp3": [
+  25676,
+  "11296f7165fdd1d78a507e847794016d7c7d26029a301fc522faaa071d4cf333"
+ ],
+ "voice/meme.mp3": [
+  32876,
+  "264fd0ef5900f6aa3f74bfaf227183710dd6faa51384af20ee2c7fd629a40f5f"
+ ],
+ "voice/meme2.mp3": [
+  31148,
+  "e5bc30e30c3c64f1b2af5d414a0c35e6a80792d9bf4ce813f769419821fc7ff0"
+ ],
+ "voice/nadvice0.mp3": [
+  51020,
+  "d9efa2c94e39aa38d2cb4ab3271245779e2a3988fc49bdf375d4d090843d7402"
+ ],
+ "voice/nadvice1.mp3": [
+  35756,
+  "31ed3259ca582c128cf7022c4138e5c24882c93294a64b734a00e3b0360a921e"
+ ],
+ "voice/nadvice10.mp3": [
+  39212,
+  "7185246d997483985b4c954879e09bf8c6359f8c4a2cede5d50b4631c98c2b79"
+ ],
+ "voice/nadvice11.mp3": [
+  37772,
+  "c1b21521d879f5ac27d59d562eb6b486cca5a73d7da31cbacefa81eb7fe8668a"
+ ],
+ "voice/nadvice12.mp3": [
+  44396,
+  "49b0a0eb0b66577ebd3c1a236218efe343735470c52301c290742bd7e2af5332"
+ ],
+ "voice/nadvice13.mp3": [
+  38924,
+  "d16c6310d21a05be1659356177b4598335cc872191b4d989483d01f6f2aac83a"
+ ],
+ "voice/nadvice14.mp3": [
+  36908,
+  "37d389dba8e55d0c291ceb4778abb442936141b9a60de7667e74a0cb9dc95e86"
+ ],
+ "voice/nadvice15.mp3": [
+  36332,
+  "08fd34cea0af1fa05d78b5f2bfe9da70cebbdb5d714a3b2a1d606200d21bd682"
+ ],
+ "voice/nadvice16.mp3": [
+  42956,
+  "c856720283aa38a328f7aa65f5c83c99588ecf3be104a573fab1f6460af9f152"
+ ],
+ "voice/nadvice17.mp3": [
+  33452,
+  "3e01f379cbc40b4ec8a958fb138b0fc11e0033e1937ebcd22177da22f76c7c87"
+ ],
+ "voice/nadvice18.mp3": [
+  37772,
+  "ec6f0cd98a3b6c910b0d099370abe6308bfd9d2ddad37364fb5935f753053e91"
+ ],
+ "voice/nadvice19.mp3": [
+  41516,
+  "3fa47e7eee0f69f1567d3b50f5e1a7b41c5ee5dc8c38785be7923bfa6324eb45"
+ ],
+ "voice/nadvice2.mp3": [
+  31436,
+  "dfd114ed8a3fad3b3f515e3304ab0bfe432468b5994f8ebe85b94b8a6b4d971f"
+ ],
+ "voice/nadvice3.mp3": [
+  51020,
+  "1b3fdb7824f4ac1a43f1b69211ca0cf20e99845890cfb0e1f2fb2fbeab55c9ed"
+ ],
+ "voice/nadvice4.mp3": [
+  45260,
+  "5d6706fe427bf78d59e968b5a5f1b7e4269c66254f5daa61772956b554c0ab33"
+ ],
+ "voice/nadvice5.mp3": [
+  33452,
+  "16273b7bc244bfcd865aba8c7ccec636d386aa5ff6e8ed34ec5a9f374c590085"
+ ],
+ "voice/nadvice6.mp3": [
+  49868,
+  "d4abb502c515360f8fdb0a3174b236ff10cd07257012ef39f0971f3771c566e3"
+ ],
+ "voice/nadvice7.mp3": [
+  37772,
+  "e4815b73486ac57ee1f1e4065ecbc34ceeb1dd5f8d17c5d62a5d18233202ca76"
+ ],
+ "voice/nadvice8.mp3": [
+  39788,
+  "4d95b33c029a6d886ea19df33a0f925075c2dc9d07cb6633834a8af204136346"
+ ],
+ "voice/nadvice9.mp3": [
+  31436,
+  "587f85512135746307103e2acd092a14fb4a66d45e6587424dc29e9453860340"
+ ],
+ "voice/nchain0.mp3": [
+  21644,
+  "c7395bfbb28b3d6c32b534119ea92e78795cc5cf4827f204bf9c5a75a3216cc4"
+ ],
+ "voice/nchain1.mp3": [
+  31148,
+  "85fe5063369d8f4636eb11cc73231fcbd82cb5e8de69fc1c0ceae240125f9ea6"
+ ],
+ "voice/nchain10.mp3": [
+  24812,
+  "fc50171d808ae1a594328710d2b75ddc6496b99e11f0564d1b62c5aa2d50a3c4"
+ ],
+ "voice/nchain11.mp3": [
+  24812,
+  "f6036e804e5a0863a1cf88d827f76371b0636fca57714a061f9cca05f1d78019"
+ ],
+ "voice/nchain2.mp3": [
+  25964,
+  "2bc11ce16d22809cd42db00bbe4c79ef3453d5d264dedfa14a1fa4642d5d3127"
+ ],
+ "voice/nchain3.mp3": [
+  22220,
+  "37d95dad552ca64404ca0044c0c0e67e84f7e8410035b3cc260bf4bf361cf221"
+ ],
+ "voice/nchain4.mp3": [
+  26828,
+  "98f3e8b8f82c477bad242226910fdb7038f81d6a5b56ff9ded74a7dff16080bf"
+ ],
+ "voice/nchain5.mp3": [
+  24236,
+  "c5e1c67a4f2083e667777bf84f8f488c53eabe69a4be8bdabfb474ed648fdb50"
+ ],
+ "voice/nchain6.mp3": [
+  26828,
+  "eb15f1adc240a09f3783d6e60fb57c02ea8c8b9b3c5714e6473471540f796d16"
+ ],
+ "voice/nchain7.mp3": [
+  28268,
+  "38215767c6ee87621769083e7cc2630a6de0960d71138ef708dbfd35981868d6"
+ ],
+ "voice/nchain8.mp3": [
+  21356,
+  "d53ca08570a5f9226a2ec827b64df24788430c0fdb6bf14540cc4ae8ddb70394"
+ ],
+ "voice/nchain9.mp3": [
+  24812,
+  "71da3f1e0c4e4c7b8f597b8c5fc068c673ca931a9b8d4e004f778d1d8928798b"
+ ],
+ "voice/ncourt0.mp3": [
+  54764,
+  "bea6c7b781b99ff9b39459e1041b51b5e519f04ec7d6fa669fc7d4f4e383ed25"
+ ],
+ "voice/ncourt1.mp3": [
+  45836,
+  "12a11662ffd572a7baaa986cc8520a78e36f7b65c20ef03de32e14854f91ee74"
+ ],
+ "voice/ncourt10.mp3": [
+  38636,
+  "1dae836cab236f1f7acdabaa55cff3814e463210a38a2f2837626bba58089555"
+ ],
+ "voice/ncourt11.mp3": [
+  50444,
+  "a655df81c444dd2676a6b750656a1bc1eaafc9df0d80d65e7269071959cb996d"
+ ],
+ "voice/ncourt12.mp3": [
+  46412,
+  "de7691218b1d6dfd0e73cc55dbac819ce6b100be44c794bd26f6e600089b911d"
+ ],
+ "voice/ncourt13.mp3": [
+  42668,
+  "032dd186f2d83a83e1b5bf2f5ed125deea0d8983270871b8726bbc0d258a9d1b"
+ ],
+ "voice/ncourt14.mp3": [
+  48428,
+  "40409935c4cc6a5fe0d0d75be6c1fc478b75f2a472fed26b1f640384a1fa97ff"
+ ],
+ "voice/ncourt15.mp3": [
+  41228,
+  "801c53fcad39bea3701e639b40423089d6d12b9acf56bb1bb16079297a1dab4f"
+ ],
+ "voice/ncourt2.mp3": [
+  47276,
+  "da99b8e045caf219404297c9c24fa4f6486ce9b3412c5bd60452f2761a48eb69"
+ ],
+ "voice/ncourt3.mp3": [
+  52172,
+  "9a7f66ce7f27fbd4cbbb10dcc0b7e9bf1eeabee68130f16a28704e4727fdbc96"
+ ],
+ "voice/ncourt4.mp3": [
+  45836,
+  "d4adbd0b174d1a9bd845067a2846e029fc503220db564bc6bd2aa8dacaad53ec"
+ ],
+ "voice/ncourt5.mp3": [
+  50444,
+  "1f0dd0807a751328f14ea281b9b6fc8cf1eb946abaae86a98ff7aba2be92cb93"
+ ],
+ "voice/ncourt6.mp3": [
+  60812,
+  "b80f372b0fd55192dfc14572a44f9283abf63bd4bda16b9a008857b258a0e635"
+ ],
+ "voice/ncourt7.mp3": [
+  47852,
+  "69f8e1139156f5163e580d5d6531ba27b43f562a1323107d7a4d202c8a11c564"
+ ],
+ "voice/ncourt8.mp3": [
+  42092,
+  "5b85f197a7aed0abd0c09fca7aa49cbd33314ccd04f6f50820efc4218f8363f7"
+ ],
+ "voice/ncourt9.mp3": [
+  52172,
+  "4ef46afa2360b08e9e74a9b723ed58729ff049424c66edef16c02465badecebf"
+ ],
+ "voice/ndraw0.mp3": [
+  29708,
+  "37516c7779e2e5821af3b197abaa504d1c6e7334e931c2698a2891f23d3510e3"
+ ],
+ "voice/ndraw1.mp3": [
+  36908,
+  "ec8ab8786c7943996f5fd98bbaafd4f715ec3bc8e78688e1e900025748e193cd"
+ ],
+ "voice/ndraw10.mp3": [
+  30572,
+  "f6a8ad1533968966fc0288edeb71211a5118aff47e60b5f276f102c4aabefb89"
+ ],
+ "voice/ndraw11.mp3": [
+  32012,
+  "c89d147a0d30367d2bc8ca870745d00de984eea67253fc0d572d4aeacb02624f"
+ ],
+ "voice/ndraw12.mp3": [
+  26252,
+  "171a3715ea7f922c8e1a8721984ef235a20c2d8ea0ebaa6b95fb4d12fd5e3b68"
+ ],
+ "voice/ndraw13.mp3": [
+  24236,
+  "a5832a64f0d99b46321c9f303de1ddfdfe251c73d9ac4e4db95c54d167c4f9b5"
+ ],
+ "voice/ndraw14.mp3": [
+  23660,
+  "2bed5f96be95a017528aa94124dd6a2eee78ab45d5c5d6a9f3566e21c65b1a41"
+ ],
+ "voice/ndraw15.mp3": [
+  26252,
+  "5acf4c43fb2d916dd1e30cc54f4417768c42a380e7ecf9f72f84c9ed06e2d019"
+ ],
+ "voice/ndraw16.mp3": [
+  30572,
+  "326bada6acb8b3acaaa83391d2f8da86393efa4b1e27153673d2ed0616ff9b38"
+ ],
+ "voice/ndraw17.mp3": [
+  32012,
+  "203f17993eec724f4a5529d8296ce77c23d78042b6cca95be60d7c9dfb77d559"
+ ],
+ "voice/ndraw18.mp3": [
+  30284,
+  "1baa84377e6cec42d0f279d0bf241346108ad559638eb6261798386af84a6862"
+ ],
+ "voice/ndraw19.mp3": [
+  32300,
+  "defeb613dbd0ff0fe1df5927a56deb6f0f3a0556a7d3b2a5014128dc5a71d8a2"
+ ],
+ "voice/ndraw2.mp3": [
+  26828,
+  "2832027e418731ad27ad127aa211a0c9ae1e08f2815ce13dd26580020b6c33d9"
+ ],
+ "voice/ndraw20.mp3": [
+  27692,
+  "40b7a1b465258be1ef8c2e8e8ac87c958a9162b625f7ca6f6fafdee5bf982f05"
+ ],
+ "voice/ndraw21.mp3": [
+  22508,
+  "7b90884eae44f231b0bd266c27d88a95e53ea8247d3cb74198a736162a21ad83"
+ ],
+ "voice/ndraw22.mp3": [
+  28556,
+  "e00f3c80dec0e89b5173ee7dd9ee0f3205675414b6d1cbdcb855d0eb79db7d34"
+ ],
+ "voice/ndraw23.mp3": [
+  28556,
+  "5849ad918fb6b27add553213ff5a75fd7b12e2a7459b49de7ce1c35bb2c97463"
+ ],
+ "voice/ndraw24.mp3": [
+  38348,
+  "f8690a51940754073009d0b352969f7c244f1f86b6085c8a16f6b6782d90e4c7"
+ ],
+ "voice/ndraw25.mp3": [
+  34316,
+  "72c2187bcd5c0e9a73ab53dca541910efae84b5747fda9dd325458b7a15eb7a7"
+ ],
+ "voice/ndraw26.mp3": [
+  27404,
+  "a7745c3066dd05f0786e257c80687f796c769fe882faeeb5c113fbe23af2b231"
+ ],
+ "voice/ndraw27.mp3": [
+  35756,
+  "bc8977a50e78701164b1c054f20c6f1b9841a3f4b06fa5c03e42e3990518448c"
+ ],
+ "voice/ndraw28.mp3": [
+  34316,
+  "50ae2b30552cde6d49123b513dbbc559a556d965a7f6d67046a7870815c82a12"
+ ],
+ "voice/ndraw29.mp3": [
+  28268,
+  "6f1178511a3f9c8b01ca2ded368852da86f8d8a62bb84eb7ccf031da2a5488c6"
+ ],
+ "voice/ndraw3.mp3": [
+  29708,
+  "b7b483b4087c3c6eecafa21e06be6a7fb74db6203bd5895f0750e256b09a7fbc"
+ ],
+ "voice/ndraw30.mp3": [
+  32876,
+  "ed47619bacb1e1406f56362cb33dd37de5ad6ffeaf7ff3d11ab1185d1dc6075f"
+ ],
+ "voice/ndraw31.mp3": [
+  29996,
+  "e68af1568b36126004fec5d019d29d0784c134b15b5404aeed9f63d0aefb5164"
+ ],
+ "voice/ndraw32.mp3": [
+  25676,
+  "f9bebdef9348b3ecc60cbd4de7d0115b1f8783f1664186145e9af44327947045"
+ ],
+ "voice/ndraw33.mp3": [
+  29996,
+  "bfba76109ca8bd293a149b97eccc41b72ee2e3a0088529ee25edb57cf9812865"
+ ],
+ "voice/ndraw34.mp3": [
+  27404,
+  "e9fd2bb3699b37c403dec9714bb01114f64f6257fd40467204562c8bdbe2a054"
+ ],
+ "voice/ndraw35.mp3": [
+  34316,
+  "2fc16eb0cb8d6220ab405b09ed52c7ffe07e24956435bb4cce90cc180f50b36e"
+ ],
+ "voice/ndraw4.mp3": [
+  28268,
+  "13362ec43a00b872476851aadc9344297fc57ab49b228b997869c30625b77b5f"
+ ],
+ "voice/ndraw5.mp3": [
+  33740,
+  "83d1c0ce0c18e7a42d8e5a667696c648d85e228de4480ee97afb6ad9ca0b4066"
+ ],
+ "voice/ndraw6.mp3": [
+  32876,
+  "78b5774c67079829b8e09a07bc328952b772c84543cec15df832399a25c63af9"
+ ],
+ "voice/ndraw7.mp3": [
+  29996,
+  "6afb3c1b6c9968b2c8803284067837915f7779c8f358ab5f020983e58aadd2c5"
+ ],
+ "voice/ndraw8.mp3": [
+  25676,
+  "85850ea853b0074d1e7ea0c3846bcfe4cfe6fbff8d6f52d09c3f6a9046c05548"
+ ],
+ "voice/ndraw9.mp3": [
+  29708,
+  "4db3f00bf2992210b68184faf63155da52d23f8c02b4cd4d20aaab3036357089"
+ ],
+ "voice/ndub0.mp3": [
+  47276,
+  "acf85e1007bd85bf5d2b83a0ce01505daf7ea629da5ee8cb9cdc0b40a49c3725"
+ ],
+ "voice/ndub1.mp3": [
+  48716,
+  "85c4cc57e65137d7b8b8307a2b0e55a38cb9f34171c584736e77aaaea2ec1e04"
+ ],
+ "voice/ndub10.mp3": [
+  45836,
+  "4129b37bc13cd70375f242aa83226b696cec490501ef8e6b3d6902d108956010"
+ ],
+ "voice/ndub11.mp3": [
+  38924,
+  "eb2dad534cb8afabf0e7477737536412322f5df00b53f86676276670fbe84141"
+ ],
+ "voice/ndub12.mp3": [
+  40364,
+  "c9d0d4dcd1835548af40b064dcb0e3f2d90b4ed9655aaf92d597adbf55d2dc0c"
+ ],
+ "voice/ndub13.mp3": [
+  41228,
+  "eaa9f379e82b024dccb13e25ade020d5115d86c9450bc4665616fe9a60fdf8c1"
+ ],
+ "voice/ndub14.mp3": [
+  36332,
+  "44093246e2b12aa60a1e3c3cec1fc3c1e50efec280973638cc314e466a190130"
+ ],
+ "voice/ndub15.mp3": [
+  47564,
+  "75bd519a85652f36b5721a6d8d6c41e9a9559dc6421cd5f949f3ee0ab578c028"
+ ],
+ "voice/ndub16.mp3": [
+  38348,
+  "cf115aacd0df5b0e0beb21ef4d760143441b866d0c2f2ee3c57a6db04231015e"
+ ],
+ "voice/ndub17.mp3": [
+  40940,
+  "c1d28834fb2a5b3635cf7fcb5e5b47fe65fd30892117afa42f4fc3d3a595fdba"
+ ],
+ "voice/ndub18.mp3": [
+  41804,
+  "5fc4f3c72debc1b04a2d0012cece54a4f0e4d9d66530803dcb24c8dfe41dd5b4"
+ ],
+ "voice/ndub19.mp3": [
+  45836,
+  "0d1844d27d90aa2c0545f7db83d26a6737506409fa8dc38203fcd648bf1621d8"
+ ],
+ "voice/ndub2.mp3": [
+  49004,
+  "398849d132921e6a332304e809bf30eb303edc786f2f416115961d8a2888182e"
+ ],
+ "voice/ndub3.mp3": [
+  40652,
+  "bec20e39a2388033c579eb60bd56a6bf3dd76954795d2d329d0070910a93140c"
+ ],
+ "voice/ndub4.mp3": [
+  39788,
+  "0ee1584945f2c439c706de6e1341e888f3959b52517ee16d3f71248d22e95819"
+ ],
+ "voice/ndub5.mp3": [
+  47276,
+  "1adbd5032a7554d237f66fec41fa2ee98e55c1a0ea21dd6bacdbd1845ed9517f"
+ ],
+ "voice/ndub6.mp3": [
+  37484,
+  "00c29bb357d3474067ee3934e59bc152f5f9e420b59e2c3d2b53ffd87518fb0b"
+ ],
+ "voice/ndub7.mp3": [
+  38924,
+  "aafff4345c87407b73bed343931edcdc9506dedae70cdddece5cdf21123ee203"
+ ],
+ "voice/ndub8.mp3": [
+  45260,
+  "4e38e4d72bb2db658fb08f16817788146b1939a0a3d1b9dac5a76fcf91763405"
+ ],
+ "voice/ndub9.mp3": [
+  41804,
+  "d32c715ff9f567ec1fad612ce57bf2b56416de5d0f3b1356e5bbcd4fdb053666"
+ ],
+ "voice/nhost0.mp3": [
+  32012,
+  "cf9d655bc1914d6bb765da763f175c50848ea3fcb91f6b3d493d397624526700"
+ ],
+ "voice/nhost1.mp3": [
+  26252,
+  "6b435b1d67d4d44dd75318cbee94ab31d56ebe36e5dbdc48b23064fd0969268d"
+ ],
+ "voice/nhost10.mp3": [
+  26252,
+  "352665d8e5ffad414c3856fea7af1462fe00f8d35820913388dc5c831f3811cf"
+ ],
+ "voice/nhost11.mp3": [
+  35468,
+  "3bfdea9fa8c9f65d0c02e64118166a575ad6c6717e2b1640aa0085dad9738874"
+ ],
+ "voice/nhost12.mp3": [
+  25388,
+  "fee14deafe10328c3be56d5504ee4713ed5334dfe77605d0ec43fb48becff945"
+ ],
+ "voice/nhost13.mp3": [
+  36332,
+  "43f6cbb16c656c9c801b1503693ded06c33bd1dae6b7196aec0728483b6c967d"
+ ],
+ "voice/nhost14.mp3": [
+  24236,
+  "6d8e40643c2f358a27fc893e473b61821d72edb58db0442770c29d6e4c21ba2a"
+ ],
+ "voice/nhost15.mp3": [
+  22220,
+  "4aa05c8097e83e6ceadfc947586b9cb30c8321d799c7518055e0a80674b20aab"
+ ],
+ "voice/nhost2.mp3": [
+  25964,
+  "d2a3379c75fae5458005e74b64e8fa3070cc8aaca6803a0f88431d774c56da45"
+ ],
+ "voice/nhost3.mp3": [
+  32588,
+  "38466d9807066eab0ddbde49dfa1d5b2046ce202183d93de45640fc5a0118e4b"
+ ],
+ "voice/nhost4.mp3": [
+  29708,
+  "17059b9f5639971aea762b01f27b9eb64e5fc1b42bb175971d9457c64d716de0"
+ ],
+ "voice/nhost5.mp3": [
+  32300,
+  "1de6383d52ba4ee3a166d02c290f98c6c078829bda09c4d66937338169af88a1"
+ ],
+ "voice/nhost6.mp3": [
+  37484,
+  "b800a10373fa243172af2eb0c21d1fcff8d95dd46c1309684834282502da7e32"
+ ],
+ "voice/nhost7.mp3": [
+  38924,
+  "d57a4f17e7e91e17c450fdfbb91611e3f3715897e563d111079d8c3db99ec438"
+ ],
+ "voice/nhost8.mp3": [
+  27404,
+  "a51d730631038ca86fbb38d55abd94df3abf8cb388fb3de8be364d1655067a15"
+ ],
+ "voice/nhost9.mp3": [
+  31724,
+  "2205f116a3d18b253b119d215a682a031e82de4421e4a77806029f58d8ce0878"
+ ],
+ "voice/njoke0.mp3": [
+  44396,
+  "d7392d2abfc1253931557cd123f8a7aaa303c6efa672ef1044a6f960c13ed07c"
+ ],
+ "voice/njoke1.mp3": [
+  35756,
+  "5ece78ef65047703aff1c0f10ad341b3efa62be3e59fe30321782bbfd44d21d6"
+ ],
+ "voice/njoke10.mp3": [
+  42956,
+  "e74b4abed7edb3fb4d9a66575caf9ea003a87a99ae335d91c20f1400f7e856d0"
+ ],
+ "voice/njoke11.mp3": [
+  39788,
+  "0ffdfc48bc2f5dbe9523130007c52eccacddb5a1e0f39f5eada1430f0ca4bda6"
+ ],
+ "voice/njoke12.mp3": [
+  35180,
+  "e127d87fab8b47d690509288a15ffc877af5b6aac5a9a4da59c0244e4975267e"
+ ],
+ "voice/njoke13.mp3": [
+  37196,
+  "21af965827699fa379af5ef33d70430e935771914b5c86de073d787ba1e4f9f8"
+ ],
+ "voice/njoke14.mp3": [
+  33740,
+  "4572012702d92cbef64124454978f087bb42bf6955f1d6509c437e02b4cf2976"
+ ],
+ "voice/njoke15.mp3": [
+  38060,
+  "a8a123d76f50c146aac07a52ea3f8b7cb3bb1b55d26217e5c987f866653fe5a0"
+ ],
+ "voice/njoke16.mp3": [
+  37484,
+  "7ada568ac54ca775c423c32230b79021d6399dc8e42cbe59c984a3e8f8572e10"
+ ],
+ "voice/njoke17.mp3": [
+  41804,
+  "305b692e1dbde5cc097ed54d6d5ca0fd46b566b8f66f678ba3a9b8f4f1500c27"
+ ],
+ "voice/njoke18.mp3": [
+  47276,
+  "36375da7038d42e5b94270045e42f9c4bf4246387526720452ed27740e0f89d2"
+ ],
+ "voice/njoke19.mp3": [
+  38060,
+  "549eb0b34c5268854ffdefd18edc467a095fbb9043b5d56df6b0f12414ad4a76"
+ ],
+ "voice/njoke2.mp3": [
+  41228,
+  "d198c03ec5176e99d103f95c4d948f2bbf6349ffb37b4115625bdae4b2d8e4a7"
+ ],
+ "voice/njoke20.mp3": [
+  44108,
+  "4e02b34818925ab50f3e6c9922269eea575b7b97b4755e76e8a8202b550e69e2"
+ ],
+ "voice/njoke21.mp3": [
+  46412,
+  "1fc90308484661d2a6c404eceedb754ac168243afa812d1dff33eb5559abc312"
+ ],
+ "voice/njoke22.mp3": [
+  38924,
+  "7f68db8ce0eb058bdf2a93a0ea6650fac258e0eb326471accdd06ed22c0d482e"
+ ],
+ "voice/njoke23.mp3": [
+  33452,
+  "9dec52bb1d064cee3060c978b083323b8a9b97f5d3596d2fea2686b06a4ab92f"
+ ],
+ "voice/njoke24.mp3": [
+  36332,
+  "5de223ed39fbbbb4785244ba19188222e60fe14bd73a3c1320c1eb234bf8235b"
+ ],
+ "voice/njoke25.mp3": [
+  43244,
+  "40cdc67b5e7c877c75e06cbb0ecd013e87f170107fc6acb878843e9cddc55f68"
+ ],
+ "voice/njoke26.mp3": [
+  36332,
+  "b35338494e6a4bfe64378d17179aa99cb435d25823160ae93fa003a6106264dc"
+ ],
+ "voice/njoke27.mp3": [
+  28844,
+  "ec506f624ab19886dcd9f5aa5c6fbff72c6c181198b43b7b968c5ea30b6bd564"
+ ],
+ "voice/njoke28.mp3": [
+  43244,
+  "312f0967d4c3fd350350b7635f38808299b5261aaf790f08a6661107a4fa2da4"
+ ],
+ "voice/njoke29.mp3": [
+  33452,
+  "3c343817ef8030f69437b6d8fdcc842d60881765e7051afb54e542daa188087b"
+ ],
+ "voice/njoke3.mp3": [
+  49004,
+  "3297b92bcc97593920d0ccdddb899c68da09bc3cfb1a8ce7592e58c3f0745fe2"
+ ],
+ "voice/njoke30.mp3": [
+  49868,
+  "b040491b219213185eca7ca9005b0bd0cdb79fa52c71834b55928c8e12dcf911"
+ ],
+ "voice/njoke31.mp3": [
+  27692,
+  "ff16ee61a0e1c14750bdfe031e2e48a761f26230a9f91fe7ca74baf2419549a3"
+ ],
+ "voice/njoke32.mp3": [
+  36620,
+  "3a2402bec0bed6c11567eb5f1a2dcceaaf00213eb818e7c353bfcbe8f19c183c"
+ ],
+ "voice/njoke33.mp3": [
+  39212,
+  "2a784ad3ec446d47103e31b74f8103ee1ada6dc0ee9ff234c2b5f74209754e21"
+ ],
+ "voice/njoke34.mp3": [
+  37196,
+  "48f3a1d911c739aac2dd4522f5c4c41f53f79ee190c4c3cf6f38157fac3fbcc8"
+ ],
+ "voice/njoke35.mp3": [
+  45836,
+  "a95ec2e1d5ede7a810f502e7d7d8c8e673384a2a79d66200a77de1f19b683ea8"
+ ],
+ "voice/njoke36.mp3": [
+  40364,
+  "4dd5bfd32828d98733ab14b26a407bd8535dc57eb8ddf80161eb8b98c4b7d4a8"
+ ],
+ "voice/njoke37.mp3": [
+  44396,
+  "c315ada3a8ef26223d0ec231341b923be6c5ff67661356eb2b9ef3b4eafa475a"
+ ],
+ "voice/njoke38.mp3": [
+  30860,
+  "885bd3f21c8c6c2d195ae907413e67dd8597c0ea467a6ab62846289cc910acd0"
+ ],
+ "voice/njoke39.mp3": [
+  49004,
+  "88b54fe9ff1d6644c8031903866ead1a6788a7fca2655133f320019327a65c2d"
+ ],
+ "voice/njoke4.mp3": [
+  38060,
+  "0232c6984a22c0df246d97443ba76622dc0df8812d6b0e6518788ed9c57688f0"
+ ],
+ "voice/njoke40.mp3": [
+  30860,
+  "bc1cc6ef2e373f91259d73667782032b0175ea2a0496796cefa5c432d94e7a1e"
+ ],
+ "voice/njoke41.mp3": [
+  40364,
+  "ef08e79aa463e068c0a49162c85757ebb39c1bbd8c19ca1957cb08bbbc26652b"
+ ],
+ "voice/njoke42.mp3": [
+  32300,
+  "c621830e3e88f0440ee712ed4936371bfbd70a32182b43ed55cda1046f80f075"
+ ],
+ "voice/njoke43.mp3": [
+  55628,
+  "edcdcd585a93b19a786aedbb9ce3b658921533bd3b9a83e920e22f1f67eb40de"
+ ],
+ "voice/njoke44.mp3": [
+  39788,
+  "244eae5a87bc7f58476e693d798e14c94858f256101b26ef8b8d0ac39c0266e5"
+ ],
+ "voice/njoke45.mp3": [
+  30860,
+  "a15101753cee9040fd8920b15d299a6f3e66aeb189701d9acc8402446ddfd86f"
+ ],
+ "voice/njoke46.mp3": [
+  46124,
+  "ba53e9fe06c3be2a5bc3f6538ac1bc9c34a00ec47ca601e0f92ce5b26529c410"
+ ],
+ "voice/njoke47.mp3": [
+  38060,
+  "c7547de1ebd443661dc96af638d9f6789b4f7170059485be30adc120ab3f4ba0"
+ ],
+ "voice/njoke48.mp3": [
+  32588,
+  "4449372d75746cde90ff14a781beddcd2312f48a82d99038ac9d24a9ecdea26e"
+ ],
+ "voice/njoke49.mp3": [
+  40652,
+  "c8c6da970ba0ffca39a962c10d2b30ead94e5999fd483f1f927f23282e7524ee"
+ ],
+ "voice/njoke5.mp3": [
+  41804,
+  "04c2d4ab02ebba8a985b8ba328958548aafb11829a64d1c5ff06a50f7f5b8298"
+ ],
+ "voice/njoke50.mp3": [
+  38636,
+  "44530b5dd638819494f80501e8439c9bada47896f7e23233882811df7be10512"
+ ],
+ "voice/njoke51.mp3": [
+  40076,
+  "25b568588009a4a72382aa4c7c53e8076d911502773d211b500abb25c0e82ee3"
+ ],
+ "voice/njoke52.mp3": [
+  36332,
+  "011aff07d8a144eacae5b93dc55e1b12be4413da8e0fe8eeb1982c8a99658604"
+ ],
+ "voice/njoke53.mp3": [
+  43244,
+  "a416c6904a2b116e63147fa201f2fabd2d630900988a599afe0d8fb883c52f3a"
+ ],
+ "voice/njoke54.mp3": [
+  38060,
+  "2ef75377b42b7bf67aa9796c7ef0099436319963cbe22a065d7e9159f8bb5473"
+ ],
+ "voice/njoke55.mp3": [
+  37772,
+  "dbfb4b8a0badc2a307cf7c40a745becfb7caec82dc179301de32e641b41062cd"
+ ],
+ "voice/njoke56.mp3": [
+  37484,
+  "158136f46c8e16d3884043303ff16061730287afff7f2be86541c14641306b25"
+ ],
+ "voice/njoke57.mp3": [
+  38348,
+  "d2b025e147cb289b2affea5c3264c7c3fe5019bf94382b1d291dbdbab004dabf"
+ ],
+ "voice/njoke58.mp3": [
+  38924,
+  "922e27693bbbd882be7e980380e76008229054f66ced270f1145a6f07717a320"
+ ],
+ "voice/njoke59.mp3": [
+  40076,
+  "aab17e763ff08db8d0be0990fb0be77f1a71cea92e0c039b316ceef0e9be223a"
+ ],
+ "voice/njoke6.mp3": [
+  39788,
+  "df7cae91d82f4ab5b9bc25f67cbb890554a146e8aea6eca4a8df2998ee02adbf"
+ ],
+ "voice/njoke7.mp3": [
+  39212,
+  "be6b985eea8f145ec06f9964d912a870f88a63e92ed9e5f90edc4d475708e931"
+ ],
+ "voice/njoke8.mp3": [
+  37772,
+  "64724442b45ca553e1237233e53f38916eb5693b3c94a28e95a72102e71fc3b2"
+ ],
+ "voice/njoke9.mp3": [
+  45836,
+  "0d1eace81b0bec342663eea3a109da60359b557e12e6b154aa6958d13ec0c9e8"
+ ],
+ "voice/nmeme0.mp3": [
+  19916,
+  "b009909fb73b484f7c0c4b8b745735812225746656773371273be1c1d0ecc934"
+ ],
+ "voice/nmeme1.mp3": [
+  20492,
+  "ad5dac79f5d3a00780631761a871ac129f9d7fe247fc3bedd333fb3552d38893"
+ ],
+ "voice/nmeme10.mp3": [
+  22220,
+  "d8a13d066ea78f46651345eafa0287298617381c6645c3f175ade819a70b1124"
+ ],
+ "voice/nmeme11.mp3": [
+  22220,
+  "87c8be152c130aa635f6c2be0f647cd39482c3de9bb30c9eee24f8dba3ee997a"
+ ],
+ "voice/nmeme12.mp3": [
+  19052,
+  "1a0a682a2b520f4a0022ab4e625a16fac06b4914fa873324e816ac0926aefe4a"
+ ],
+ "voice/nmeme13.mp3": [
+  22508,
+  "13c160d6d07905ec61ec631c00722b1c6c17c8b9d72af5863f39d0da7c5f182e"
+ ],
+ "voice/nmeme14.mp3": [
+  17612,
+  "6fb896c3a5c934de0a4fd595627ce1af7ce2b0d94d2b15dc8c9cef3411d199b3"
+ ],
+ "voice/nmeme15.mp3": [
+  28844,
+  "f4791e30cc67ed3cdb4a401786d416433d41f687d0d00886b60d5296f92ea434"
+ ],
+ "voice/nmeme2.mp3": [
+  22220,
+  "8cddabb6ed232c4150e2af849d2b6e24deb24c36cb31c76c5ebf120c1582650b"
+ ],
+ "voice/nmeme3.mp3": [
+  15596,
+  "060e624c687bffb639443dcf04264e6e15d1cf85a1fc83a765508f0ee5105be9"
+ ],
+ "voice/nmeme4.mp3": [
+  19628,
+  "cce05e24a48ae380c8360223c667fd609576ec693a34facd1a7a48939bba0673"
+ ],
+ "voice/nmeme5.mp3": [
+  20492,
+  "a2fe57257d82f93cf10015c195210bfc776b21b1932afb8bf2e9ffc91d3d9d57"
+ ],
+ "voice/nmeme6.mp3": [
+  20780,
+  "08a0a3b67d64bce5b3adb2b80700883dbe9ad62195897a4eaede964a0e5064f7"
+ ],
+ "voice/nmeme7.mp3": [
+  16748,
+  "71811318582b248aff8d61ceb1ff92ee4d90a3408ca86c070deef290b6a5d757"
+ ],
+ "voice/nmeme8.mp3": [
+  20780,
+  "d573e50b676f8b3b6ea17303d819892f393951a40089b4507751aadeac54134c"
+ ],
+ "voice/nmeme9.mp3": [
+  21644,
+  "97bf810623c0b16e9d3be093a4b3846cd3975bf41d9a8b07f3c48be65d4e949a"
+ ],
+ "voice/npuzzle0.mp3": [
+  54476,
+  "a603a24f99df9bafb0a664e34475adf44670222245ddc83c0177ed4553536d7e"
+ ],
+ "voice/npuzzle1.mp3": [
+  43820,
+  "d852a8ee954b9260fdcd9dc97622ed2f06e029c423fc9a8a79c365b0cf9ed844"
+ ],
+ "voice/npuzzle10.mp3": [
+  40364,
+  "5d91aa2baef45e309fdd5ba007adf3f42c9938533e89354aae21f4ffe1702b09"
+ ],
+ "voice/npuzzle11.mp3": [
+  53324,
+  "f3c440c5e7066757234457c7ccd113f435282c3ba4793258bcfe283d1e6343de"
+ ],
+ "voice/npuzzle12.mp3": [
+  51884,
+  "5d78af2e6f0e1dff1b088104504b89a141860817defc5a8d4d6171ff06fefdce"
+ ],
+ "voice/npuzzle13.mp3": [
+  57068,
+  "2f6070e510416b9243e2ed6210c67399f51557235f89c1e1204f86628e5de1f6"
+ ],
+ "voice/npuzzle14.mp3": [
+  65996,
+  "449dd4ac0735ef7d61f8c613cded54cb8e1773c0a5530bd309e32c180b21fbf5"
+ ],
+ "voice/npuzzle15.mp3": [
+  30860,
+  "35185e7482eaed6b9fbe39a748c0ed41b99aae11740d4fc916d0cbd123dc788d"
+ ],
+ "voice/npuzzle16.mp3": [
+  45260,
+  "f17c13bbdcf4dbe905092eebdcfc6c50a694093e9f4633917f9bcdc89319fcdb"
+ ],
+ "voice/npuzzle17.mp3": [
+  31724,
+  "74565969388c2e33ff25391bba82b81b25dbe997782f039378b62f7e77ae5f0c"
+ ],
+ "voice/npuzzle18.mp3": [
+  46412,
+  "0eccbbb61a234dc9363000da74fe4fb663f9bfc7cabe998ebb69bc593674effa"
+ ],
+ "voice/npuzzle19.mp3": [
+  46412,
+  "7c37aa80b950619a9e17331b380696c13a8e9a6d7206b849e53d12e433a69277"
+ ],
+ "voice/npuzzle2.mp3": [
+  41804,
+  "dae248379759ace47255b837949ac4d4b0769919448b3a6415e946be83c9208e"
+ ],
+ "voice/npuzzle20.mp3": [
+  49004,
+  "b3c081084990f8ba2684804bc338b07be77878e320dd5d6fa050fc001f90ca7c"
+ ],
+ "voice/npuzzle21.mp3": [
+  58220,
+  "3414220f9e20b3e5e8e03e85af6a723c61364b9360b4faebd21be709fc54e839"
+ ],
+ "voice/npuzzle22.mp3": [
+  55052,
+  "bc073162a1cdb88da65d4dba242dcb2823f11bced5f581eb8d5eaa2776f56ba3"
+ ],
+ "voice/npuzzle23.mp3": [
+  72044,
+  "7f62b71f843e09597df04d032866f471dcafeae76846b884f0f5529197edcf14"
+ ],
+ "voice/npuzzle3.mp3": [
+  57356,
+  "e57f0d7eafbaaa090420cb503361713c37aa90ca10f58e39dfedbdf2b5cf1ccc"
+ ],
+ "voice/npuzzle4.mp3": [
+  47852,
+  "e28110a6a0d445ad7b5fd20952790c480462261734aef13204be026bc69c0995"
+ ],
+ "voice/npuzzle5.mp3": [
+  56780,
+  "702857d57fac37466b3a8a91d136ec82c6a51f215bd4b54c6fa04cf07a31a703"
+ ],
+ "voice/npuzzle6.mp3": [
+  47564,
+  "f9d1276e4f4572af49689e070ed76b3d83eb2b4a1ef8f51866b88c1f48ed1a82"
+ ],
+ "voice/npuzzle7.mp3": [
+  49868,
+  "1af708f1c79f340fff48d20f6eed36a728d4ef7a7f40c0e03022de914c6100ef"
+ ],
+ "voice/npuzzle8.mp3": [
+  56780,
+  "810bf06398d1b7b9d82a830e3f98d473fa83d92159306aa7488a0d78d8a566ac"
+ ],
+ "voice/npuzzle9.mp3": [
+  41228,
+  "4ad30b31809730701ea52a1fab8aa40c7079e791e1d49ccde0e3585b9dd41840"
+ ],
+ "voice/nquiz0.mp3": [
+  27116,
+  "68ad077cd7f86ea303166270823013be9f47c16644fa4e35d5fb2ffc0226dc54"
+ ],
+ "voice/nquiz1.mp3": [
+  19916,
+  "d225b5144146aea10cf4476ffb38b4475a6278f52ee80fdc027a9f83acbef852"
+ ],
+ "voice/nquiz10.mp3": [
+  32876,
+  "16b1693225c04a0fd4b7c84c2453c87b91db3fc119af3758d7fe013f8b24461c"
+ ],
+ "voice/nquiz11.mp3": [
+  40364,
+  "321cdca238823433df7fb3578d415bb17742450f20c693c5fc4aba4182db1483"
+ ],
+ "voice/nquiz12.mp3": [
+  27116,
+  "9a6869867dc73aa7c1ffe190a3e17e53c715a446e0c7a689ceda81e01966e78d"
+ ],
+ "voice/nquiz13.mp3": [
+  32876,
+  "74d5334299b1dd81b6078f7823df4f13986d5162de96565f5ad2d468bad98ab5"
+ ],
+ "voice/nquiz14.mp3": [
+  27404,
+  "cb29dadbeb347e86833cd85b1ee83a5a01c7385cfdd81f23ffb78da07848047f"
+ ],
+ "voice/nquiz15.mp3": [
+  17036,
+  "568ffae95a5c8b60fdaecf9c2d9c9bef0862d2d3c5aef6ac61d67d262d51b00b"
+ ],
+ "voice/nquiz16.mp3": [
+  28268,
+  "75353ede090793874842c155760f7d6da2f48c76730c815157dd61bc6f56e5dc"
+ ],
+ "voice/nquiz17.mp3": [
+  23660,
+  "c850205bb3a9f68f7781e63a828cc6b807483273e0c9e6a0dc122fad80a87d39"
+ ],
+ "voice/nquiz18.mp3": [
+  25676,
+  "c71a442c493bde85c955f0948965e361734abad3a003e1fc4deb52aac66a930c"
+ ],
+ "voice/nquiz19.mp3": [
+  36620,
+  "b919c5568be3caba03f0f8a228b0ca4a3d088836fc0fab1e2147ca48991d789d"
+ ],
+ "voice/nquiz2.mp3": [
+  28268,
+  "41748da050ac1fb3f9f1999556cef20d8be3f1d6202ba784a8780eb46f961103"
+ ],
+ "voice/nquiz20.mp3": [
+  30284,
+  "b3739cedb70ae27e041d38382a0fcd17b26c6c1cbc97db86e0e955b596d4bc1f"
+ ],
+ "voice/nquiz21.mp3": [
+  28268,
+  "6a58abf912205fa0435466b2ed701e8ee9b96cfa8db5ac5cb792b72fa5797750"
+ ],
+ "voice/nquiz22.mp3": [
+  31724,
+  "b7af462dcc77dd1e7c572c83e9dee0d550e607eb5c6571a1cbc5ae12c121dada"
+ ],
+ "voice/nquiz23.mp3": [
+  25676,
+  "7085aa2fbe5f834dd3858aa671230c30f3c107c88d26f5cf95407decf21fd9e5"
+ ],
+ "voice/nquiz24.mp3": [
+  28556,
+  "6f5668b39a68f78c506c6016b11db6fe06c47974af7e74f8ab458586d9358ec5"
+ ],
+ "voice/nquiz25.mp3": [
+  27404,
+  "b6222ae3b1fc2a2b80005a0d158c9831ce9374e58e042fd8cd2a931aedd1b589"
+ ],
+ "voice/nquiz26.mp3": [
+  29420,
+  "35a47883ecd3228cfe9dd3c28c85852e78bb9d1cd4af6804b82c4a2a2ca505ee"
+ ],
+ "voice/nquiz27.mp3": [
+  25964,
+  "054c2af8656d1bd3875d9e6c1bf81dd9b129a20652734b3b22e1bdf191b9cca0"
+ ],
+ "voice/nquiz28.mp3": [
+  38348,
+  "7c4b5d49522aacdffb1b4939b501c1c1c1d0477b33d377ee52b3523d36425a7e"
+ ],
+ "voice/nquiz29.mp3": [
+  30860,
+  "b535d8670078535a758a39bbfd0314feff8f6cd3a21b6422d2488f18d9d93d8f"
+ ],
+ "voice/nquiz3.mp3": [
+  27404,
+  "a6998009a5d7eed640e467771bd7af9fe60b35db4c920ba9412ca42f3d789e1b"
+ ],
+ "voice/nquiz30.mp3": [
+  18764,
+  "cf02c81f800b79342c80de9f34eb46b3ae3a06d0a1b0ed6bc2d2b8e0436e0676"
+ ],
+ "voice/nquiz31.mp3": [
+  30572,
+  "a3c3bcda02ab39ed2739e32012f619096b5460b6652dd1a46fc155ff05872d2d"
+ ],
+ "voice/nquiz32.mp3": [
+  39500,
+  "6ff91aed7a278e770c6799bb7bd5505d1cad0bd28900995de2dd9549fe6e793e"
+ ],
+ "voice/nquiz33.mp3": [
+  28844,
+  "83464b7354b7cd9f35210fa3adcb25ce346ed7fb4fa73f930c6a2b072a57c0ba"
+ ],
+ "voice/nquiz34.mp3": [
+  39500,
+  "0cb268c763b394586802820d10890c939574d1f570a3e3dfec90fe9934bb2148"
+ ],
+ "voice/nquiz35.mp3": [
+  30860,
+  "6eb60869a2fd70198acc54e26e82aa0fdc6c5bf33e380d4055e72e58243a9ca2"
+ ],
+ "voice/nquiz4.mp3": [
+  19340,
+  "6674d83f20ba5c4e4ddeee56d470bac4501a6b5b595281539a4214d03a04882d"
+ ],
+ "voice/nquiz5.mp3": [
+  27116,
+  "bc2034f3c6f3d30bf0d6e758a8fd08b9239cc9cae470110cfc75241e687ff270"
+ ],
+ "voice/nquiz6.mp3": [
+  33740,
+  "445b485d6d2a2cf1a9c7ba3b03a20aec5083263347ed4d37e7bfa313b0986a8b"
+ ],
+ "voice/nquiz7.mp3": [
+  27116,
+  "b782b11d929901eb105754c64d5aa7429ee930ba9fb095603fd22cff1dc80935"
+ ],
+ "voice/nquiz8.mp3": [
+  28556,
+  "4ce43e1fc296e08d76261a729a3993c92c71f88aede1ded895f375e563df05e4"
+ ],
+ "voice/nquiz9.mp3": [
+  41516,
+  "32206a27ba1b55f06f6b9ab984e91a7ad1c5056c732993ecfd7460f175828b35"
+ ],
+ "voice/portrait.mp3": [
+  36908,
+  "8f5b9c52af9557afd68650f1e9d9dc953549bcbbf4b1eb3a4ed4cbe1a648249f"
+ ],
+ "voice/puzzle0.mp3": [
+  33452,
+  "6bd550d8668a3a5061b722b4cd6ad247e11781bb45c9b3b3b7d0963b6a1f893f"
+ ],
+ "voice/puzzle1.mp3": [
+  16748,
+  "bfbb2376a598b6daef998f6a595042d5fe251553f47c97c9db72af7fad7b1fc7"
+ ],
+ "voice/puzzle2.mp3": [
+  24812,
+  "7871d3b5064aa51b9c5c53360b0ef68ed82799b1f459e7da4e66da00f1dd107d"
+ ],
+ "voice/puzzle3.mp3": [
+  47276,
+  "361dbd4e8d039f9a369b68850cd409067f99c802e1559af2eaa6dec01c382344"
+ ],
+ "voice/puzzle4.mp3": [
+  51884,
+  "0214f26e1bd4b39b0a26e447ed02873e88a62c4bb10292a9e35091eef588cf57"
+ ],
+ "voice/puzzle5.mp3": [
+  28556,
+  "950e587359210e404a1f5e0c3cecb8db61b98a4ebd397c06f3f049009c86c15c"
+ ],
+ "voice/puzzle6.mp3": [
+  46412,
+  "5d6207e6f43952927e77442f82ecf62ccd3c12a0c41fdcfb6db157c761b20503"
+ ],
+ "voice/puzzle7.mp3": [
+  46988,
+  "41e997cb4ff1a795e1657233347ac93bb6a5447d361a61d8adbcd0bf7ea6439e"
+ ],
+ "voice/puzzle8.mp3": [
+  36044,
+  "634ba29baa8541a68a328c713a2f6242fea1329d99bf0aa07a008627cecde9e2"
+ ],
+ "voice/puzzle9.mp3": [
+  48428,
+  "6d2ffe506c9692f730c4a76f151192c9434e7f449f1be62f96d8e0de34326051"
+ ],
+ "voice/quiz0.mp3": [
+  25964,
+  "c0a44011f141cd99e93bafc61cb9cdc1a256300bf387f4bf9145b84bf7127bee"
+ ],
+ "voice/quiz1.mp3": [
+  29132,
+  "a2d1ffeb829f2f63ae0d9770eb71f59149ba0c5617a5529aab8c76d1c105c2cd"
+ ],
+ "voice/quiz2.mp3": [
+  23084,
+  "5ba17f8568d73cf7cdf079171084f5c6fe686ab0217bcb6ea6d22a7cb4c158fe"
+ ],
+ "voice/quiz3.mp3": [
+  27692,
+  "2dfef46a20243a83c54f055976bdd61ebea4ee246d7e98965dc9ebeb8ad690df"
+ ],
+ "voice/quiz4.mp3": [
+  27404,
+  "75d21d279604000389fe00ed0b00779455b3d3999d07fb069bf11555337e9058"
+ ],
+ "voice/quiz5.mp3": [
+  36620,
+  "ea9673fcd593ab5f28cb82b98b23deb8e8aaf59bdb6ee0b0968dc9293e924158"
+ ],
+ "voice/quiz6.mp3": [
+  17900,
+  "b6fbf9f59d94c264aa1ba3e7c67328d655e7cb9fce2c73671ca99a28a4971fb4"
+ ],
+ "voice/quiz7.mp3": [
+  22796,
+  "9595bd590524699a40b5cef5bda6115aeb6db585ed61930481d9fa4c18ea725c"
+ ],
+ "voice/quiz8.mp3": [
+  25676,
+  "d92ef052ed5c989a4a77722ea4254f7118a15c418835491662abfe1e4501d07e"
+ ],
+ "voice/quiz9.mp3": [
+  20780,
+  "7f4093849d7f981b5b34888641ded8dde73d92f3d1e75881cbec6147872236dd"
+ ],
+ "voice/redraw.mp3": [
+  28844,
+  "8886bdda22ecd2e7df055e8bf3c3a1bb62a8b6646fcdd39001d7d100e9648001"
+ ],
+ "voice/right.mp3": [
+  14444,
+  "b09cdfa9af1dd2bbd0be8d72207ab956bf61768bb5d7995d708d8d0e25d0f51f"
+ ],
+ "voice/rim.mp3": [
+  13004,
+  "8c070a3bf1c8a22f318a53754630a593a589a78c34b3df223d9814fef92e0521"
+ ],
+ "voice/risk.mp3": [
+  49580,
+  "dcc7ee6f8ddcfacd4259230577a0f49e45e2ca44a400b1802ebd38cd9f2dc211"
+ ],
+ "voice/roll.mp3": [
+  23084,
+  "6ed71b154ea60036b0a3c78a19e2ab475865350cd8fb80c29d8bcdf9e74cc620"
+ ],
+ "voice/show0.mp3": [
+  27404,
+  "f7c457c3ecd97a807e797fab2a34dabf01074eaeb9d9c35deffac529ad47be9d"
+ ],
+ "voice/show1.mp3": [
+  30284,
+  "ec86a0808fc296370d9d4ed79e3200e38e2a64f2ab718a34e398d90e78d89ed3"
+ ],
+ "voice/show2.mp3": [
+  20780,
+  "81e6dc1c4a2b6d1be2c2aad839b38a84ae0fd1130ac8ca69e5a41c9ffc59adca"
+ ],
+ "voice/show3.mp3": [
+  32588,
+  "38466d9807066eab0ddbde49dfa1d5b2046ce202183d93de45640fc5a0118e4b"
+ ],
+ "voice/show4.mp3": [
+  25676,
+  "b7ee8ce6c36560144af5665b4085e19b9387043232ae8f51b02c413ca6e6b2b9"
+ ],
+ "voice/show5.mp3": [
+  28844,
+  "226e2fa2533c48d4b9a79505e731b58b7e9970a43807da44acb929e5d331c1fe"
+ ],
+ "voice/sketch.mp3": [
+  32876,
+  "611afe8dc03c5779d3debd88d7db136e4a6010abee18d03233a29951d2c140e5"
+ ],
+ "voice/test.mp3": [
+  36908,
+  "c1ef323662dbb960519ff4c7d6eb191d0fe43aaba2d91bce01e1c4c9bc5514eb"
+ ],
+ "voice/testadvice0.mp3": [
+  23660,
+  "140327fbce06f59d45bb0309079685ef5ce2332e400591f8060754f7ec4fcc05"
+ ],
+ "voice/testadvice1.mp3": [
+  26540,
+  "b197d9903c3487188f8cfa965d9153b948bf08152988c00da692d3f7465a3496"
+ ],
+ "voice/testartist0.mp3": [
+  13580,
+  "343da74863df70d3c2afa06d6e4cfc442eaf4a7e9f983116f707ffbe12bd360e"
+ ],
+ "voice/testdraw0.mp3": [
+  25964,
+  "666ba4e5968b1ef7a4c0b993e26a73d78ab9e5dab4517b87874c5181a127fd6e"
+ ],
+ "voice/testdub0.mp3": [
+  35180,
+  "1e50a580a92e00450e727fa16d1fb6b36dd0e9e8d3fea6c62dfa79777748f923"
+ ],
+ "voice/testdub1.mp3": [
+  29996,
+  "66be4acaba18f3013055bce204bc947ff1c7de7d70de40f29ff77c1f375dde92"
+ ],
+ "voice/testjoke0.mp3": [
+  39788,
+  "731ddad3ccf5ccb87976759a50da98edad97270aee317e562c9e8365e950196b"
+ ],
+ "voice/testjoke1.mp3": [
+  21932,
+  "8035cd9c5b1edc0c27c066205ee55ef974801fa66012608f3ba76b46e7071c5a"
+ ],
+ "voice/tie.mp3": [
+  28556,
+  "728c2626a3c6696b0b169045abc69ade32f6cd193d9814fb49019ebfe20dda01"
+ ],
+ "voice/verdict.mp3": [
+  25676,
+  "f3b3640bfb6593efb3fa23ead44777cc4371da7ed1a74e6d4fc4fd20d5e13717"
+ ],
+ "voice/vote0.mp3": [
+  25676,
+  "b538fd0a57299e2f1fcd7e6c912ee363ab20b725883372e699e274eda463a1da"
+ ],
+ "voice/vote1.mp3": [
+  17324,
+  "800401337dd898d8170a292d40c4b711343feee27c07eb6fe5f1e2c1ae569c29"
+ ],
+ "voice/vote2.mp3": [
+  30860,
+  "d263748ab32d6c7112d2198f2121d6308d4cea03760e90854ea6001e8ed77dee"
+ ],
+ "voice/vote3.mp3": [
+  21356,
+  "939d2ff8bffa96f42513944199ed5ebd3f5fa6bb1ac8ba466021ca2002ceb560"
+ ],
+ "voice/vote4.mp3": [
+  23084,
+  "06af3db37dfd177247964f21d09512729233e88e141a5fd26440394da11778c1"
+ ],
+ "voice/wait.mp3": [
+  32588,
+  "1827354b47de926326b0e732867ec707276bb5d9883dcd450a97119916aa0a86"
+ ],
+ "voice/welcome.mp3": [
+  46412,
+  "9b12f694328918d87653fbe0142c18ed2a500c475716fb99ef49f97e9f6d4c8c"
+ ],
+ "voice/wrong.mp3": [
+  25964,
+  "e93d07386acf7ce3d0471e93c5a167233f40dc2e1f1511400314065046dee433"
+ ],
+ "santa/artist.mp3": [
+  41228,
+  "f0e911880728f300c4e45703c563b235f1d3d65ce76fb64dd5a94322b8f6969a"
+ ],
+ "santa/bet.mp3": [
+  47276,
+  "51607abd74d82f366284109ab201226aa5b6447cd6db3b61e730d210972a2cf5"
+ ],
+ "santa/blank.mp3": [
+  41228,
+  "53c05532f8c265f801e33dca08388641ce6212924072dbb7a72ad3d4d1f7d607"
+ ],
+ "santa/caption.mp3": [
+  36908,
+  "851783e145bc5f7e56a586483d95da4db99ed0d7e39522e92de9c9011bc1e411"
+ ],
+ "santa/chain.mp3": [
+  37772,
+  "faf686911787f2187c1a81bf460b41d16e233d0c13318a2e99efff5bed84cae3"
+ ],
+ "santa/defend.mp3": [
+  27980,
+  "fac422da4365dbde494d2991319614c883a76f3ca5f58b6a89865a2301b11bd3"
+ ],
+ "santa/describe.mp3": [
+  34892,
+  "a40963e719271d44aa9899b29b94a7336c860c127b47f6fb0330f5a2f734dfda"
+ ],
+ "santa/detect.mp3": [
+  32876,
+  "da261ea5660ab0e9dd5281dbcb0384297da1db70bae5be26e40cfc781b5aaad7"
+ ],
+ "santa/double.mp3": [
+  42668,
+  "c0ae04c9bd3d1514aca2f4a970b15b0bce774d6405faad6e739d01c7848cca01"
+ ],
+ "santa/free.mp3": [
+  34892,
+  "18365d7e208d2a6676ffc2a92613ad508813a5785c7488843ff8f831daf58bbf"
+ ],
+ "santa/gallery.mp3": [
+  32300,
+  "8533d9974a43f7c7ea4ae4ae1922dd1cb595d8f96c64fc7616ec26db91a53957"
+ ],
+ "santa/guess.mp3": [
+  41804,
+  "4768242ead44c4d961e02cc8f0d4d44b2fc688df3fe1a8b74672ebe481d0114b"
+ ],
+ "santa/guilty.mp3": [
+  42380,
+  "173397eb9818c817a0e6f427ccfb9fd0c1bc48dabe4818ed5c4bbb0dbb18b757"
+ ],
+ "santa/meme.mp3": [
+  32588,
+  "3c1bf6b6ece129faa0bdb2968fcf478fc7aa1ef5b851d5a684328b7a2519355f"
+ ],
+ "santa/meme2.mp3": [
+  24236,
+  "1c3c5072e099ed0550c1702e0eef342da7767283c8dbc872cb03dc940c1382fe"
+ ],
+ "santa/nadvice0.mp3": [
+  59084,
+  "3e28ff4de96e7ec87b9699e01fc21373eb1b8a443dcd86334fd6a06654fb4933"
+ ],
+ "santa/nadvice1.mp3": [
+  40940,
+  "b0dd6865181f202a3027514cd199d3c28059a84f19774bd3b863bb44cdaaa6f4"
+ ],
+ "santa/nadvice10.mp3": [
+  45836,
+  "1cb2b46a072630242dff9edba0b33154731350a1272fedfe988a7d31f54e014c"
+ ],
+ "santa/nadvice11.mp3": [
+  41516,
+  "aef750af3995c8c58dfb24af9ceb36e54dcc7dca943273f90a3aed64c3c3d1d9"
+ ],
+ "santa/nadvice12.mp3": [
+  48428,
+  "a095d6a3e239618967158cd1ae272f6d2a2e850e9564b1476838ea26cc24d023"
+ ],
+ "santa/nadvice13.mp3": [
+  44684,
+  "ebcb60b506b0f5a584aaf4730f3b499d9d05bf5debf1b569ea52fd62b71b66b3"
+ ],
+ "santa/nadvice14.mp3": [
+  42668,
+  "7cb67c06f1d88c43cdc3fb0b304bba92cadfa23720970a6d02780228ee663385"
+ ],
+ "santa/nadvice15.mp3": [
+  40940,
+  "f8f98972616619c8529c3cd06db4fc1ea0f2ad697644426b9a9248b008e06d63"
+ ],
+ "santa/nadvice16.mp3": [
+  51308,
+  "f500947d0029de1f23bb8228ed9b956483119751251d5df8140fca05876723d2"
+ ],
+ "santa/nadvice17.mp3": [
+  36044,
+  "63af9c47676b03c199010aa2a875a17a3c83aa1462977c27c5ecd0d34b378383"
+ ],
+ "santa/nadvice18.mp3": [
+  44396,
+  "780ccd16d95edf41f6723f2175726467dbcbada5df4b8185c77c55cc61dabb82"
+ ],
+ "santa/nadvice19.mp3": [
+  45548,
+  "3a97810b04b2aeac3cc9db1cef3c4f34598821656499f07046486841608e9471"
+ ],
+ "santa/nadvice2.mp3": [
+  34604,
+  "32f2675cdff011fac16d229b39f5331b9bec62aae040944226cc54829310af38"
+ ],
+ "santa/nadvice3.mp3": [
+  59372,
+  "e824f39efc4c58674997af1d91a24215047bd39054a49d7f98d91cf2cb62546a"
+ ],
+ "santa/nadvice4.mp3": [
+  53612,
+  "f1dcb44d958fb672a25cfc4815dcc8cab5252d6e863785de500eb202b6b9e1a7"
+ ],
+ "santa/nadvice5.mp3": [
+  36908,
+  "7f6e6d0e5034f0016dd00de18ebce897da75fc89da56ce276131e4a4c2b51b5d"
+ ],
+ "santa/nadvice6.mp3": [
+  57644,
+  "5f9a37f320468922ada57d2bd329c9a7cd3e5a1f20170fbf6c5a780992fb3f20"
+ ],
+ "santa/nadvice7.mp3": [
+  44972,
+  "f7778b3c084cf3748fe6792e936a234549e21cf3d52273e3aaeed2e337932b90"
+ ],
+ "santa/nadvice8.mp3": [
+  46124,
+  "baab7a4788c5619473d2b1697f2428a011771b804b70b123f636414251e0592b"
+ ],
+ "santa/nadvice9.mp3": [
+  37196,
+  "014e2d9bff4f432024fc15497288262c7a2c40ee2527f19b0dd01276d3707e85"
+ ],
+ "santa/nchain0.mp3": [
+  25388,
+  "c53997bab6b596812cb5133a81851a26238a2347ce0b84e7152b9d82f2a8b4d0"
+ ],
+ "santa/nchain1.mp3": [
+  36620,
+  "b0cb76a1e246e1e2749d34b73fd4ed850282d08a268288f037ad72f3422ae059"
+ ],
+ "santa/nchain10.mp3": [
+  30284,
+  "64494c39c89133d30b78b472826a521619ee49c6b6c9285668e98a94d697c67e"
+ ],
+ "santa/nchain11.mp3": [
+  30284,
+  "e53b7d0600416d0ccd9288ef3a5b06723712129d012dcc8162cb707be445ab6a"
+ ],
+ "santa/nchain2.mp3": [
+  29132,
+  "9ec781d059ac0aac03de548fe5907f8653fc30ba506ce5cc983bff4a32993f74"
+ ],
+ "santa/nchain3.mp3": [
+  27692,
+  "8147f44d7420b7e1865e51d5ddc56a06b4dd59974b4f87c882a241a6ffec5b74"
+ ],
+ "santa/nchain4.mp3": [
+  31724,
+  "a8a3016945a6b8fcfd68b7d0b44b78a605aa75227d7be600df4b24c0e8a24503"
+ ],
+ "santa/nchain5.mp3": [
+  29708,
+  "12b011fb17b18ab35c92ad16f6588e5687e85e5ab97220b80220de0928a5d9f9"
+ ],
+ "santa/nchain6.mp3": [
+  31724,
+  "6f5532c4746024beb935e5432c3369b797a47c34253fedc57b33d3d18cad15ec"
+ ],
+ "santa/nchain7.mp3": [
+  32300,
+  "8ccf7355d953e55bc10f5eed5f19665a00df0455af3e1eab71dda668a8c7487a"
+ ],
+ "santa/nchain8.mp3": [
+  25100,
+  "77728f3b28ba4e39446bfce23c1e17efe25e6afd810c853dff2e0fdd44475b5d"
+ ],
+ "santa/nchain9.mp3": [
+  29708,
+  "4833eeded025f495681ba4df9de604518a74e4176d8fe3bdb1701f77a7b39628"
+ ],
+ "santa/ncourt0.mp3": [
+  64268,
+  "e4419890e4c07b427807cdd31832a9a451bbb05e63c8b5a804725f48aad30867"
+ ],
+ "santa/ncourt1.mp3": [
+  55340,
+  "680cd951dfddb0eed740657d5d2b2c6769202437db7c5df812e1702fd1b2b6fb"
+ ],
+ "santa/ncourt10.mp3": [
+  45548,
+  "2a87f4a2a48e421901ab38084b3d9baad1c761a98ea417116d5354638151f545"
+ ],
+ "santa/ncourt11.mp3": [
+  61676,
+  "2f056fee1961750412bd916e6c8ee775db7f2a67bc238fa4c2c9dcb426c93ac8"
+ ],
+ "santa/ncourt12.mp3": [
+  53612,
+  "4f64ed65176ff68c8bc2580bc02b06b74523ca704a85748cc71d8209230c4d46"
+ ],
+ "santa/ncourt13.mp3": [
+  51308,
+  "0dc48d98f0ed984cd82faa1e11d338b4f23f2b5416c81ff2838a8310c3fb26ee"
+ ],
+ "santa/ncourt14.mp3": [
+  61100,
+  "1e26bfc86f479a7ed3e2afafc6b06040e567965c1696ebb5a0b90642e52ac1ec"
+ ],
+ "santa/ncourt15.mp3": [
+  48140,
+  "862f8e7f0b960b781c5345548a33219285b471f89875f87b4239e781ddd80938"
+ ],
+ "santa/ncourt2.mp3": [
+  58508,
+  "fe3bd39218d7b1dd960215b93f50bc00b7d71de48ff0fc5fc28ad45721809194"
+ ],
+ "santa/ncourt3.mp3": [
+  60524,
+  "a87efcd6a2cfd128c846ba85acb8d09591a074f7e3f71c1994ec3c1d788e7907"
+ ],
+ "santa/ncourt4.mp3": [
+  54764,
+  "c8b6b52f0ad83f38968d41db8d62ace27f493c2d913f5792315db5dd395c24c4"
+ ],
+ "santa/ncourt5.mp3": [
+  63404,
+  "06bb133f0a887d23d60f61416e77f14ea3b82b3d72eeac36b8a7023b55b34b61"
+ ],
+ "santa/ncourt6.mp3": [
+  71180,
+  "e600e41ee6cbd361570c350684c4fd9025ea400f4ce334c8366ca4497816e5cf"
+ ],
+ "santa/ncourt7.mp3": [
+  57644,
+  "4fad2e73ac3b25b9671cbad8d5f8f1b604e108c17c709c72bcd407e8837fcf1e"
+ ],
+ "santa/ncourt8.mp3": [
+  53036,
+  "4f98731d0ccd40bb7306a78d7845d1f8d16131c24af4d3495ecca9015328179b"
+ ],
+ "santa/ncourt9.mp3": [
+  61676,
+  "51a5a55f81d3ba64e47eb1582af8b1173d4280c6a17e815c6e0ce9047d5eb7bb"
+ ],
+ "santa/ndraw0.mp3": [
+  34028,
+  "1bf3bc12a591708fbe95e4f09e724295380c2d5f93d500e816a817073ae32cea"
+ ],
+ "santa/ndraw1.mp3": [
+  47564,
+  "e1f2d9d1093b2230fdfbaab1a7a9ac91805e6affb87e29c116582663d2499e38"
+ ],
+ "santa/ndraw10.mp3": [
+  37772,
+  "d24b8c28e172ebbe47f61d2815f56ea02025117197cb2d5b91cec49ff6dea4e5"
+ ],
+ "santa/ndraw11.mp3": [
+  39500,
+  "0f9b378ffa6efe1cc0649d9de2d472e0e86d2161c6da4fe19d2ed55745a0c2de"
+ ],
+ "santa/ndraw12.mp3": [
+  31436,
+  "8194cd5e656e6bacfdbadf8c9f3d67b47317fa41df17f031c62c2c5318426397"
+ ],
+ "santa/ndraw13.mp3": [
+  34604,
+  "d35e589252d9dd552486f1980fab6f60b1f74dafa1e432ff62cc2a9bf9f2a7a3"
+ ],
+ "santa/ndraw14.mp3": [
+  28844,
+  "6273ff443cc17404c0274f23e3446b58a07963a621a8bd19ee0c7a2f328bb8fd"
+ ],
+ "santa/ndraw15.mp3": [
+  32588,
+  "808d498faea11b08541d37c5b3c8ce7ea1ee6242f9d620e346ac92626c728aa9"
+ ],
+ "santa/ndraw16.mp3": [
+  36908,
+  "9e27b94c3fed8cd3baf775f4b7ff0655abe0763a3d62926b8d8910c0aecbb218"
+ ],
+ "santa/ndraw17.mp3": [
+  43820,
+  "91226534d86724e6ac35acab96fdd0e2a0f916455add306ec290eb81b0b051a7"
+ ],
+ "santa/ndraw18.mp3": [
+  37484,
+  "65bf22b38ca993851334c5d74dd51ad4b61cab27d2a2d948b43fb4a15f10fcd0"
+ ],
+ "santa/ndraw19.mp3": [
+  40076,
+  "3ff64a3e7624ca7745dfc7341d819efc7089a2eb78245ddc70676de898deded4"
+ ],
+ "santa/ndraw2.mp3": [
+  33452,
+  "fe804ad83339fd79b4c53039b5fb07b1cb0acf90038a70a43fc3414d5a582377"
+ ],
+ "santa/ndraw20.mp3": [
+  31724,
+  "5b54de1dc59d966e03b9cc2d7c10579991920393a4b9d5e9cbc3da2df2be2dfe"
+ ],
+ "santa/ndraw21.mp3": [
+  31148,
+  "24265837e1b4a02848fb130a22848bafe80c9a0b6c92089163e66364234fd847"
+ ],
+ "santa/ndraw22.mp3": [
+  35468,
+  "541b7407dc981ccd8dc1e3a6d6cc77b366d6678cb39c14ca319dd5ba88754d85"
+ ],
+ "santa/ndraw23.mp3": [
+  36044,
+  "2c20db3fd79aaa40d0d564a9f3026614f9cd5c4b92774ab9aa36cc5407f79727"
+ ],
+ "santa/ndraw24.mp3": [
+  44108,
+  "4e10d4a1034e24eb890b0ae6b45dd9bd83c20ac44fc5ec1be1aafed947a0c004"
+ ],
+ "santa/ndraw25.mp3": [
+  46124,
+  "77286ddce04934356000b3b2b6bcce6c4f5fa3b125b3597ab651c952ec8f3457"
+ ],
+ "santa/ndraw26.mp3": [
+  33452,
+  "9d914f5cb7d9a3d6b1bd7edd664dbf6dc3a514dc2918f93f87a9441d18ea8dbc"
+ ],
+ "santa/ndraw27.mp3": [
+  45548,
+  "9bad8c58567e46f5e514ea20b96d9a06e8b0925f51226cf8b8f71ee960276c7e"
+ ],
+ "santa/ndraw28.mp3": [
+  42092,
+  "66c9f85f86ebf6b22e059c0d1f88646d9138e069a2621efa77dba66a1114b669"
+ ],
+ "santa/ndraw29.mp3": [
+  38060,
+  "bf6985084ff021c0576b96ed882b097ae8cf79252f86cfb8c3123994e37277f1"
+ ],
+ "santa/ndraw3.mp3": [
+  37196,
+  "0179ef185ccc11a634b2bf6d5d9d19ac066e1af3ac3e6bc62f064b3033668f30"
+ ],
+ "santa/ndraw30.mp3": [
+  40364,
+  "5a98ce11d1d340099da76a0204c32eef966fcb8d3e54c28a82543fde471885e1"
+ ],
+ "santa/ndraw31.mp3": [
+  36620,
+  "96759b2d5597c2572fc4830ed5d129a30599a9f74ea2e5db15bec0661541f5f5"
+ ],
+ "santa/ndraw32.mp3": [
+  29708,
+  "1fbcb616a73b1c2ee5b2d608ac774971cb923eab826df0737139df3c67de2da6"
+ ],
+ "santa/ndraw33.mp3": [
+  40652,
+  "5c9992a57c9b3bc51c9dbac71a42e0d2e0c96f602277533c47780b5804e8e2fc"
+ ],
+ "santa/ndraw34.mp3": [
+  33740,
+  "000c72c74e9f6e3ab5c137948120ee109f6079ca441b30dfead6024747769386"
+ ],
+ "santa/ndraw35.mp3": [
+  42092,
+  "2fa3d5420dd5574d106cedf805389c139376174440faa261258b77fd6914fbf2"
+ ],
+ "santa/ndraw4.mp3": [
+  33164,
+  "0714240add02f1381f806500f6bb8d81647348400d1b2352630a717aea6e4678"
+ ],
+ "santa/ndraw5.mp3": [
+  45260,
+  "f7e9a799d11684a6fb3f48ee465516039b653b9dacc1275c825d76149ba8f096"
+ ],
+ "santa/ndraw6.mp3": [
+  39500,
+  "6ed84e85674384e551b5d604dbf6da1b98f920d18fb675adfe093beed743e179"
+ ],
+ "santa/ndraw7.mp3": [
+  36908,
+  "7dc39e4d547c1628e652c75103f8670aa2a99723da81f8b03398f4674019265b"
+ ],
+ "santa/ndraw8.mp3": [
+  29420,
+  "bdb81b44919a16487062568588726c93d5c0375da14216c9a6991661e34d3bee"
+ ],
+ "santa/ndraw9.mp3": [
+  40076,
+  "e91c8638b1ef0e2b3efbbb427fc10cbeb063e8000f1e73f10dbf071cd1b89c8f"
+ ],
+ "santa/ndub0.mp3": [
+  55052,
+  "7145fab94d11cd3ec59f3e6a6cbbba0cab1bff61b2ae3a5fc0eacb120593f57b"
+ ],
+ "santa/ndub1.mp3": [
+  59372,
+  "c4a6309c74a0f0ef1cd61803b9f009b9f1ab645ae524120bd61a48698a3a150a"
+ ],
+ "santa/ndub10.mp3": [
+  52172,
+  "c1876e2c59d5cc80d76d41b7767781d55ad752d30c2484185ca813488a84d13b"
+ ],
+ "santa/ndub11.mp3": [
+  46700,
+  "a0acb548df2762a616cb535d561ed9c06c39cfe79b16e02e2c3d3a0755967e28"
+ ],
+ "santa/ndub12.mp3": [
+  48716,
+  "1aeed75872b2783c5dc80256d63659e85f73dfdad4fc67d2a77cf810aa989fbc"
+ ],
+ "santa/ndub13.mp3": [
+  46124,
+  "09a11f5513d5ed474b7783bc038b6f674559b14ebd9b4b897c009ce5e30cc435"
+ ],
+ "santa/ndub14.mp3": [
+  41516,
+  "039ba916f0a6fa46fcb972aa9f17cdcc04e1127a81f91fc2a4880178823bbfb4"
+ ],
+ "santa/ndub15.mp3": [
+  53612,
+  "84ee9fa3582bd04d48275ff207689d707d2ef1dacfd3d14ba660b59257733c0b"
+ ],
+ "santa/ndub16.mp3": [
+  45260,
+  "45433b43a56922451570a6b0eb73e4cb47e34f61cbba3f1564d42b8c18d493b3"
+ ],
+ "santa/ndub17.mp3": [
+  48428,
+  "cf2e322bb75ad4af0274be71b407f6f0b83f5917f58cad616c0e418721360110"
+ ],
+ "santa/ndub18.mp3": [
+  47852,
+  "a70b684a794ceaec9f171b28991b223bd5952d9236b72a4c2415b02c94170e3a"
+ ],
+ "santa/ndub19.mp3": [
+  53612,
+  "e1ff126e9301fb292d6fb89a0dc24d825bdd147d356fe4ee88d46a9ff87eeddc"
+ ],
+ "santa/ndub2.mp3": [
+  56492,
+  "f9141dac48df8ffbfdff70d260abb6f117c04acd43d1a3c72b4f20eab65d46e0"
+ ],
+ "santa/ndub3.mp3": [
+  48428,
+  "c392f36c773acf55864d457d79f277dfbd558e12a03d32ced117a0d1778d1300"
+ ],
+ "santa/ndub4.mp3": [
+  46412,
+  "54c0843d0cd63b095adffdd7e3a7b1ce2478ac6f1a36d76919680801234f46fa"
+ ],
+ "santa/ndub5.mp3": [
+  54476,
+  "a52f7579e6665f3032f061e15417812298c43766e70f64ea637a7ea99cca46ed"
+ ],
+ "santa/ndub6.mp3": [
+  44108,
+  "481171224d8b51e06cbd818aa64353b51105d53adb746708f8d552dd783bf4c5"
+ ],
+ "santa/ndub7.mp3": [
+  44972,
+  "3108dd76a3c8ff6d6db169094360df3a7932fcd7bba72b72164448bc8fb322c3"
+ ],
+ "santa/ndub8.mp3": [
+  49868,
+  "f3f383577fabcceaed6a119655173a60a45de23a0d85337899c8fc6365bfccdf"
+ ],
+ "santa/ndub9.mp3": [
+  47852,
+  "08f31ad34c645e4b101fbdf01fd392a2e912e770cbe6fb16386d0f429ce017dd"
+ ],
+ "santa/nhost0.mp3": [
+  29132,
+  "b71c3196771046f79b60ad9fd58830e589b0103d4e4c931f25156945b7c6fd01"
+ ],
+ "santa/nhost1.mp3": [
+  27980,
+  "224973a99cf7714555a4426c99003a7ec2fee6915f5ccc679e633eb6fb334c2f"
+ ],
+ "santa/nhost10.mp3": [
+  38060,
+  "6390bf6ea0a0e67296a324bde8363b98d1ceb35382d9edf8ea612f01fad636c5"
+ ],
+ "santa/nhost11.mp3": [
+  41516,
+  "2edc07e0513d1249fa66ff474d7cce2adb961fa37a369f44a952ee432ef559cb"
+ ],
+ "santa/nhost12.mp3": [
+  34316,
+  "a7d0bc2f07aed5d9b71543df43ba15e501cef42f3fa194dba06879037290be9e"
+ ],
+ "santa/nhost13.mp3": [
+  46700,
+  "53cadfc292f8fc123d2de7a3dee7b4d6dacbae9b5f47ef67a0ef9f841ee0be0e"
+ ],
+ "santa/nhost14.mp3": [
+  32588,
+  "28ba34f63d46987f8774570ed917cb42919d8fd6c24f74739ee6d0a109513928"
+ ],
+ "santa/nhost15.mp3": [
+  33740,
+  "a590748793e3aab29594c78776ae1b6710801e31c546e8930780e7f798e1bc6a"
+ ],
+ "santa/nhost2.mp3": [
+  38348,
+  "f1679493910ff077c7275a0d32c7f633da7e8ff14708c6c2a7e716277054ef04"
+ ],
+ "santa/nhost3.mp3": [
+  44108,
+  "2464941f253fc138f7e20c9956bad90a0b8446a913b164074af4466e113b4d95"
+ ],
+ "santa/nhost4.mp3": [
+  39788,
+  "6e42bf904555c1c65b51ee3f1779a9208672876e8e1e0a74448d6a53c578dc10"
+ ],
+ "santa/nhost5.mp3": [
+  46124,
+  "b7954a34093daa70fbda64b3aac4e29d5cdcf0c2ca132601eb5f21459833dcec"
+ ],
+ "santa/nhost6.mp3": [
+  52172,
+  "a43ae45e9fb679f0f118c8dde3183d32e0cc77093475f1050a23d5a0ecce9115"
+ ],
+ "santa/nhost7.mp3": [
+  42092,
+  "e1104148db11869eba05f131faf3d008cab13deac96d7b233a9350842f5171f0"
+ ],
+ "santa/nhost8.mp3": [
+  38348,
+  "c6b783c4362828902d351fa2b0b11e9e304efe2c5698bef7c792055ef68217ab"
+ ],
+ "santa/nhost9.mp3": [
+  36908,
+  "225bd9c9f5d08d0d94dbc693367286577873a80acf58200e80e67d5766361136"
+ ],
+ "santa/njoke0.mp3": [
+  48140,
+  "0b71906b03a20c753b7e5542d234f05c03041a89f9a728db6711d27c8ba6d285"
+ ],
+ "santa/njoke1.mp3": [
+  38348,
+  "a76722dc5c30eb7718f86c8f3dfc9723d26d333b4d274a5631f1cb711ff5a841"
+ ],
+ "santa/njoke10.mp3": [
+  50732,
+  "9f7b0d326dad11f8562192915e8e89a8d128cf11f6aa450f406bf6918cda27a8"
+ ],
+ "santa/njoke11.mp3": [
+  44108,
+  "447ff77c3eb66fd0a2a9a6799eb64c372644fda858526fda7dbb45cb97579c19"
+ ],
+ "santa/njoke12.mp3": [
+  39788,
+  "07a3a7990a73db7b6fb03106193d2a61bf2b5e65a62f771ba9a3452d7408dcbb"
+ ],
+ "santa/njoke13.mp3": [
+  42380,
+  "007d4bbd964b6d282e5f2a402bcc1855427d4cc37ccf61dffb3082eec74beb85"
+ ],
+ "santa/njoke14.mp3": [
+  40076,
+  "e22386525ae0e2a6af52909842d54447c10cd8ffb4016975df8e42968a845da2"
+ ],
+ "santa/njoke15.mp3": [
+  44108,
+  "6eaf77480bad9ea7b57249620905ca81465b2e965d1cf1ebb8ddaf48899a1730"
+ ],
+ "santa/njoke16.mp3": [
+  44972,
+  "d4782e27be1b6892aa71e49d0aa618ef4a884219fb1baf39b0d082dbbe3f1ca8"
+ ],
+ "santa/njoke17.mp3": [
+  46412,
+  "4c84b146c28bf3376138c86f1fffc35595de3965b5926834dbc9c83d0750c5ee"
+ ],
+ "santa/njoke18.mp3": [
+  53612,
+  "8823e9d482083a13b12b247fe487e2084e1b66375bcbe182de3a204a7442e704"
+ ],
+ "santa/njoke19.mp3": [
+  44396,
+  "c5faeed91525961f38a162d25aeccb301769900e51d510e0f4cd1ccf44a8b12c"
+ ],
+ "santa/njoke2.mp3": [
+  47564,
+  "82264eb547036f350d5d4444659edbff733f40b985c65e2cf65c80ad8bec85ef"
+ ],
+ "santa/njoke20.mp3": [
+  49868,
+  "7c96434a2191aae5e0c36cbb9f2d281f2f156bf9a7c2b66f7e23d9a4172d9412"
+ ],
+ "santa/njoke21.mp3": [
+  52748,
+  "fd0d0cdd329f02a2e72c16b1e8a4014e8632162dec3a3f9eddc5de0f347320df"
+ ],
+ "santa/njoke22.mp3": [
+  43820,
+  "886c2b022ed40c8395200881e1b6d497a797469fe67845847bc51c135bb40ad8"
+ ],
+ "santa/njoke23.mp3": [
+  40076,
+  "9fb7489ca128fbfa8cdb814da334a521c6c1470d2010c5802755e794ca1d97e3"
+ ],
+ "santa/njoke24.mp3": [
+  42956,
+  "ff8ee1935ce6866c547a076ccf18e548809045b2dbef367899c614b375898aff"
+ ],
+ "santa/njoke25.mp3": [
+  50444,
+  "49b8e6f800a7e14f3c3c9dff0a1d436e8a80d5464845b0f74e55c94b6efb8c8b"
+ ],
+ "santa/njoke26.mp3": [
+  42956,
+  "77972fe9462aee4e3496b3904c0836ee485bc8b3d8d82e7213a5b67b1a644381"
+ ],
+ "santa/njoke27.mp3": [
+  36620,
+  "08f962adb06b66b94fd66178eed627c2ea613fa16a3f052113c2aaf06c016074"
+ ],
+ "santa/njoke28.mp3": [
+  51020,
+  "8e6c643bce769037bc876a546015b7cfecdb00978059b2d81737a3cd87f568af"
+ ],
+ "santa/njoke29.mp3": [
+  39500,
+  "0e40e536d698529fd299ffe36e82ab703b7f6c0b8e6487d50d6a81cbf83c5b15"
+ ],
+ "santa/njoke3.mp3": [
+  55052,
+  "b50c983d6bd71200083e91409ae861a76478fa1ecbb7339e9a7f730651eaccca"
+ ],
+ "santa/njoke30.mp3": [
+  57356,
+  "39657488b0ed784b80a4ace293d8742dbefe59466e42663764c9d8bca0eae025"
+ ],
+ "santa/njoke31.mp3": [
+  33452,
+  "898d6be28221b616dc77c1969a44bef241e53c98d4bbbae7e305919bb241370b"
+ ],
+ "santa/njoke32.mp3": [
+  43820,
+  "fc610cf5190bfa3266600b2d5ba4ce7582f975c6336aff7cdb05b665e6176adc"
+ ],
+ "santa/njoke33.mp3": [
+  46412,
+  "90e1bebc3c0a3499a36b3226c7d0a85623c8d5b34f0819a28ec6b024558e27e4"
+ ],
+ "santa/njoke34.mp3": [
+  44972,
+  "1548ca62c399fb86c2bde886010edd3194918e079baf1cb12460a7fa3eb4706d"
+ ],
+ "santa/njoke35.mp3": [
+  52172,
+  "a7973f7694f197217c1c21dea98c59d46e22e8bf9932a1c5a828f847254a68a2"
+ ],
+ "santa/njoke36.mp3": [
+  46412,
+  "86ec7bd1fab649b4d106757f7a872a1df5a271587a41111d0efc344f329e5c9b"
+ ],
+ "santa/njoke37.mp3": [
+  51308,
+  "5733ae7954f445c65046b8352f330e22c9141193260cd42aa7bd542b0af7b2f1"
+ ],
+ "santa/njoke38.mp3": [
+  36620,
+  "ee54e58b23043f255529336828e27d094e04150374720bcf923ddf62d52ddc39"
+ ],
+ "santa/njoke39.mp3": [
+  58508,
+  "e02d1494b0efd6233f3c14839cc6aa135d96d27aad36eba6ae1dd00019a56c0a"
+ ],
+ "santa/njoke4.mp3": [
+  45260,
+  "0a1ee1e67de9efcfef2e52b6297bef02a216171c33ce20a5a81b098f066675e4"
+ ],
+ "santa/njoke40.mp3": [
+  36044,
+  "090c2f5b9fdd0d24c660cbd2a57efe843bbcd2d6f6c656cbb7a9493bf0eda4ef"
+ ],
+ "santa/njoke41.mp3": [
+  47564,
+  "c895b0ca1b4df98d60f26f910b7daff1daffa2ffedf365482f034ccac5260749"
+ ],
+ "santa/njoke42.mp3": [
+  38636,
+  "5ad09292f549d6429ee08340ee1c7d67a1129fe08de9ca18a7b44cc22771e13a"
+ ],
+ "santa/njoke43.mp3": [
+  63980,
+  "d0e5a403ad4830e7d5807b565f1afe06eeb3fc8d10aca1d5b7e345887d36eb64"
+ ],
+ "santa/njoke44.mp3": [
+  46412,
+  "b220f7b15ef8de5aed4649b72ecc7f2358585885fd5ffc6b45f578408d206777"
+ ],
+ "santa/njoke45.mp3": [
+  36908,
+  "8ed1b576aba59fb0e125d3f9bf7865046da55b7128fe3e795a38c48d779bc9a3"
+ ],
+ "santa/njoke46.mp3": [
+  51596,
+  "8eba8a89b1de1b7a64e6fd7afd3fee0d440e9147b1c2758d9bb6aac1e7096a8b"
+ ],
+ "santa/njoke47.mp3": [
+  44396,
+  "b4c04ddeba3f04a7cd7496d3dce0ab00cfc85e42d0f75ecf200bc50b9240a35d"
+ ],
+ "santa/njoke48.mp3": [
+  39212,
+  "c453db78ce093294cbd6c55bb39aa28d5a7148e5973ec6333b3c962bd9dba92d"
+ ],
+ "santa/njoke49.mp3": [
+  49004,
+  "3b79c0df59328247edd35a1a75417b039e843d66c5ddaa2e326576347229bc17"
+ ],
+ "santa/njoke5.mp3": [
+  47276,
+  "ec1b1a0b9770b26673ed492f47b7810e483b798c0c0b4b9d465903fefe129719"
+ ],
+ "santa/njoke50.mp3": [
+  43820,
+  "3b89ae608213483b6ff73c25383b8bc2558434b51dcebd43457d01424258fb15"
+ ],
+ "santa/njoke51.mp3": [
+  45836,
+  "f3664910b0efebcb0b0d1fe41af8792bf648ae33a6f6ec93f0a62055cd1f59ba"
+ ],
+ "santa/njoke52.mp3": [
+  41516,
+  "066f117c275c4d441ddf1e539bb1cc9a421b05e25ccd04f4850a495ea9df4cd0"
+ ],
+ "santa/njoke53.mp3": [
+  51308,
+  "b84c587def0b5702f8a858530648fc6c401ff5dbdb4bf8b6d9ce15d6f5c4d353"
+ ],
+ "santa/njoke54.mp3": [
+  45548,
+  "6c46f3b3f4c1ec6aab38f0c3276a94a0287ba2017f132b4a7463ae9333a99274"
+ ],
+ "santa/njoke55.mp3": [
+  46124,
+  "649371b30ce6e96783a057ff9a8af95d7c1b94ba16d4cae8fead1cedcf23580d"
+ ],
+ "santa/njoke56.mp3": [
+  46412,
+  "c0699597669e56aecf2e1f7cab803a723b1ed3915c79056501797408af9561a7"
+ ],
+ "santa/njoke57.mp3": [
+  44972,
+  "66a3def534bd1dbfb681aff9074a3ee93e7b64a9e76cadd14246f89658c9e07e"
+ ],
+ "santa/njoke58.mp3": [
+  45260,
+  "5d343006017b69ab521044144b28e667296bce00572033f03a7e9c1d005f7e6c"
+ ],
+ "santa/njoke59.mp3": [
+  45548,
+  "b18c09676770002ee91db99f85fe10c7826c0b16a48629a5b8cc182cb637a5b9"
+ ],
+ "santa/njoke6.mp3": [
+  46700,
+  "cdd2b1a1557220d125e5ed7c4b75492e9ea1fec9c0be1eb6024c441512b2bf2f"
+ ],
+ "santa/njoke7.mp3": [
+  44108,
+  "0f53670f0e0a02b350664e84661a280c5931d48a7af9faa38813c71bc1da597d"
+ ],
+ "santa/njoke8.mp3": [
+  44972,
+  "389d213bfd3d01a4a35848ab7bb4bbad7ac891df6cce8a92c8b238fb7a8ba422"
+ ],
+ "santa/njoke9.mp3": [
+  51596,
+  "ae61e349df3afa9040f09f102165608ebc358b3dd652ef504481b9a22b4aa1a0"
+ ],
+ "santa/nmeme0.mp3": [
+  23660,
+  "c64de4ce426d99fffad1c5f3d91f3bf46035fc003f14830c565cdd4f62548080"
+ ],
+ "santa/nmeme1.mp3": [
+  25388,
+  "ba805b89b94a83e911aa027bda8c632f1f47dd4f4aa69172866136f464bddead"
+ ],
+ "santa/nmeme10.mp3": [
+  27692,
+  "e490fc2d350d87dfca01a0dc7287fd2fe299b955185a7d1465e13417225e0b88"
+ ],
+ "santa/nmeme11.mp3": [
+  26828,
+  "db54d380d8603b2ab202ce8c51e0bffe8fc22b88f3022227965a66536ccb13c4"
+ ],
+ "santa/nmeme12.mp3": [
+  22508,
+  "5cf564ce79d8e7604c4b2cf190286103a89a0bbdca2203671ab4e32682e77c12"
+ ],
+ "santa/nmeme13.mp3": [
+  27116,
+  "2988935ebdc98e1c807ce16b811e9ad2aa2dcc6b7a75105dfe5a14e886b1fdd9"
+ ],
+ "santa/nmeme14.mp3": [
+  21644,
+  "c7b32ba46e8ef79d1380b86483491b473cf3d5dcddfbb67ccb9af36817962cdf"
+ ],
+ "santa/nmeme15.mp3": [
+  34316,
+  "eb61626e2af119961831c0080555d05540e1da2eb4c2698eff7408c0e0898406"
+ ],
+ "santa/nmeme2.mp3": [
+  25388,
+  "6646424dc30e803dffe9ba4d72cc8aa0ec1ef2af9314c40d14f4e3cf456fe677"
+ ],
+ "santa/nmeme3.mp3": [
+  18476,
+  "262a086aee9061868741a73af8f5d0bc1a881ddb065406fe8ddbf92069eedaf0"
+ ],
+ "santa/nmeme4.mp3": [
+  24236,
+  "fd69bb47253946c11283cda984e5b154d6eaa95a05e39c788fc0be73c1096444"
+ ],
+ "santa/nmeme5.mp3": [
+  24236,
+  "5d53af5580fbb01bee181593592e380014f8693cb17a14a8de90f7d35b0bbf9b"
+ ],
+ "santa/nmeme6.mp3": [
+  22220,
+  "d98ef314960bc5b162680e74bb55d72114f0fb90c5b0ce6d899dc15fefb097eb"
+ ],
+ "santa/nmeme7.mp3": [
+  19916,
+  "1548829d64eae6bca8f6dc5783bd50690b7d3496e93c9a215bdb2a1036f74fff"
+ ],
+ "santa/nmeme8.mp3": [
+  24236,
+  "304c1c1a318832f1a206ae4897397e7b127fb1ef9a180584792b6a25df4cdb33"
+ ],
+ "santa/nmeme9.mp3": [
+  23660,
+  "ffb11747011099a188ff1ee3a396d3635ce8cc62b0d3889ea9e91a3306083b8e"
+ ],
+ "santa/npuzzle0.mp3": [
+  60524,
+  "326197047bfc2f191d3be2136893d38ee48fa0bfda02bf49cf678f9bd4b5ee3c"
+ ],
+ "santa/npuzzle1.mp3": [
+  50444,
+  "47eb607fdb57cdbfd2fa2c6fdba0197250bac783cdbe58eb1afb4ba611eaa226"
+ ],
+ "santa/npuzzle10.mp3": [
+  45548,
+  "5701881fce3d0db7bbc8fc091b90526e888149dc2e74b6069f894eafbac3a05b"
+ ],
+ "santa/npuzzle11.mp3": [
+  61388,
+  "87fa87746993a1f319ee2f2be727d6f77b477ff799e05d9b00e27ddf087d9c48"
+ ],
+ "santa/npuzzle12.mp3": [
+  58220,
+  "dfceab4b5edea36a0930e9b5c332b03d2a3843e49df0b034d99277d249afb03e"
+ ],
+ "santa/npuzzle13.mp3": [
+  68588,
+  "2713917472ca9ce96e70e80736252fb5b0a34e51e6ee1511cd3f12956827b1f7"
+ ],
+ "santa/npuzzle14.mp3": [
+  77804,
+  "d052cbca2b6c0292585ed0dcbc4c004bf93cea9f7b0a7bcf17d278700095422a"
+ ],
+ "santa/npuzzle15.mp3": [
+  36908,
+  "53bcdb372b8aca2ca7b560a0182864292f2b8a91ead79b1bdf369fe4bc0d0133"
+ ],
+ "santa/npuzzle16.mp3": [
+  51596,
+  "0511f27a7715cff7cbb007bdd9a3d60b7759fa936290696af647d40b36e0ef6e"
+ ],
+ "santa/npuzzle17.mp3": [
+  36332,
+  "c1f9218d2bfe2290543d6c2fa7efe6ad6cbba435393754a7b4b74544db757487"
+ ],
+ "santa/npuzzle18.mp3": [
+  54188,
+  "afd20c26032ee561fb1b2cd9b82e0b2ca933b03a9ea95e179917819f5a1adfe4"
+ ],
+ "santa/npuzzle19.mp3": [
+  52460,
+  "341f0efe64b7d815627547d4c5c2459fbc5d800cd7082c2682fb8ba2207335ab"
+ ],
+ "santa/npuzzle2.mp3": [
+  46988,
+  "ac9da631b4e0ea60b30fe5f0b82fe01a5ed7f101823dcd4c00e891105dde058c"
+ ],
+ "santa/npuzzle20.mp3": [
+  55628,
+  "c4f7e5622d5a08869f58a2833c7dc997c97582c72b034e80c3de4d0cf0246e1f"
+ ],
+ "santa/npuzzle21.mp3": [
+  67148,
+  "6cfa7334adf90f1c677c92358f15ea557098676a63bb71d92c051925476b1f1c"
+ ],
+ "santa/npuzzle22.mp3": [
+  60812,
+  "78da07683817fb9bf68ceca55653bf2b69528d757b5fe5f6cdf56483ffa71bfc"
+ ],
+ "santa/npuzzle23.mp3": [
+  82988,
+  "918187beb58ed7f6a627b6488d2988386b166bae7e0dc43be16263cf3d7ddb69"
+ ],
+ "santa/npuzzle3.mp3": [
+  62252,
+  "449adeb86b0c7feefcc8560df8985f3f58026c6b8691254a13c6e231fbb22278"
+ ],
+ "santa/npuzzle4.mp3": [
+  55340,
+  "bc69e02c5cb37a7faf8086a95034968c2a08ee601fe42b69102f93fbabe15b26"
+ ],
+ "santa/npuzzle5.mp3": [
+  66860,
+  "1246d3b927364c7263cde2ccca070489905f586db2918e9cca7fb4f2abd39d7f"
+ ],
+ "santa/npuzzle6.mp3": [
+  51884,
+  "f6721d1d2500b6c2e7ff57573f02b1217ce51f5c173b572d38250a3f7d3fc263"
+ ],
+ "santa/npuzzle7.mp3": [
+  56492,
+  "f3384ae6b6ed015b02995b650632386b69dd371050d572704145fc0eb71c9d59"
+ ],
+ "santa/npuzzle8.mp3": [
+  65996,
+  "4a949cf657bf4d713e29ec61355837f551c108b197b9b4b7a4a4f14224f83475"
+ ],
+ "santa/npuzzle9.mp3": [
+  46412,
+  "97bf5ddf66f8f4b8cd557ce62c80bcaa52e7f86487a3da8fc9dada9137dc0520"
+ ],
+ "santa/nquiz0.mp3": [
+  33164,
+  "7ada40d1e9fc7a65b5e0e295f159eeae35603f98d0b9a8ae9d04dbba213ef874"
+ ],
+ "santa/nquiz1.mp3": [
+  25676,
+  "63610e9f4a11ec5107aa23b2f94f972b5d8adee2dee72638bcbead9e23c10ee4"
+ ],
+ "santa/nquiz10.mp3": [
+  39788,
+  "8461e14faf61d84604459403e98b54f4ac7be793deba75e0b0fbec64ba50a73e"
+ ],
+ "santa/nquiz11.mp3": [
+  48428,
+  "1a597e5a55da5d3b66055d3d446d07bfd5404168d59b2241cbba18f53285ccbd"
+ ],
+ "santa/nquiz12.mp3": [
+  32588,
+  "34b52f91ad8e2c0b93f9fe38f20dda3bb45c12c1eeb3843e5763b8fc463c1ec6"
+ ],
+ "santa/nquiz13.mp3": [
+  40652,
+  "4452742790961d42964553ae7c101cffe5085dac26a77238225ad6e213c48051"
+ ],
+ "santa/nquiz14.mp3": [
+  33740,
+  "b83017ee8e1d40203e519487fc38a8185223c85f4620dd7edf347a9cbf0679b9"
+ ],
+ "santa/nquiz15.mp3": [
+  21356,
+  "37e0a9c730014d2fae4ecaa17d3a5509c4139a5db9bfcf61f2d22fbebaafa6fd"
+ ],
+ "santa/nquiz16.mp3": [
+  35180,
+  "681e827e66f2abbf5076a4b8930c552d30cbed06c3fefe6654734fdd3516f72c"
+ ],
+ "santa/nquiz17.mp3": [
+  28556,
+  "fb452a5f8462bdefbfe86029ed389d53f0fa55c45eb68eda99e00a66bdcfe7d1"
+ ],
+ "santa/nquiz18.mp3": [
+  31436,
+  "632c779c1f7cd94de2ec049a111e1c1f60ea7d007f15f2a61c771814125a2ea9"
+ ],
+ "santa/nquiz19.mp3": [
+  44396,
+  "953bf710a11b6f523d205230fb6a866814d23e2d1a3e1d83968be1ab8799887b"
+ ],
+ "santa/nquiz2.mp3": [
+  34316,
+  "0e28d0e46efba7e40091f44be03b1f26d462284f4a4bcda7fa62cb9897c61eef"
+ ],
+ "santa/nquiz20.mp3": [
+  35468,
+  "ed396acc5aaef67cca78fd7362bbf318cfa0f5720dd8477a93be8ac91cff67ca"
+ ],
+ "santa/nquiz21.mp3": [
+  34604,
+  "71857c9f502bd8c87576f19e55f20f2955d2724b26b0cf5ac38dffe290f1c859"
+ ],
+ "santa/nquiz22.mp3": [
+  36908,
+  "58c9fb7567f1bfe4be44afe9920923cac919291b9494ac3f74fe1f19713edb7b"
+ ],
+ "santa/nquiz23.mp3": [
+  29996,
+  "0d971b4f6a8512cab93d3816f4c7a8a80add1425d622fdc7eac5877858bd913e"
+ ],
+ "santa/nquiz24.mp3": [
+  34604,
+  "909c000549f3f59747f9b02c10c88fba56dd713f180f38047c3192c3843207d4"
+ ],
+ "santa/nquiz25.mp3": [
+  32876,
+  "9b1e093834c594f47aa7022128a897321e1cc5e75c912ca4b34570515a8be13e"
+ ],
+ "santa/nquiz26.mp3": [
+  35180,
+  "26c7018ae3610e5c4059f8514799bf7fd5e1bbf5be2ad2d8c4b20dbd46dc1bf2"
+ ],
+ "santa/nquiz27.mp3": [
+  31148,
+  "2aa4fed82b0fe2250ec26934c0a39f27b9623064194407bdd0cf7b1b60217569"
+ ],
+ "santa/nquiz28.mp3": [
+  46988,
+  "e1d19382b5f6d6a8b25ed9800b95159979cbb8093d475b39135e0ebd140df0ef"
+ ],
+ "santa/nquiz29.mp3": [
+  36332,
+  "d9bda915f93bee423cf16b9d894641abece9ed3716dc605577b898999ff10b2e"
+ ],
+ "santa/nquiz3.mp3": [
+  32588,
+  "541879739ff8e031ad073c1a90210462fa892de25bca3e9554cfd0d879291bdc"
+ ],
+ "santa/nquiz30.mp3": [
+  22220,
+  "9e98d6de31be916cf06c342985f659792580bb458dd03150624af3b5512a9425"
+ ],
+ "santa/nquiz31.mp3": [
+  36332,
+  "8d30d59a2ccd6f8ac4c936d26c0eda6a2cc915fae6e8fd0ee3e7e089ce1c77ce"
+ ],
+ "santa/nquiz32.mp3": [
+  47276,
+  "e7871046101c0c5b35374a84954d8f86aea2c82e49ba8c9078a3548a0a2cadb2"
+ ],
+ "santa/nquiz33.mp3": [
+  34892,
+  "a92336d2a850854bc59f3d9556349c97b21eadee8557014e6bbf02f0ec3f2cf4"
+ ],
+ "santa/nquiz34.mp3": [
+  48140,
+  "8e69829a154602978e4ac696fd16397fe8339b8f2dd796e280c5c2cf4df4eee0"
+ ],
+ "santa/nquiz35.mp3": [
+  37484,
+  "36e65337a8cdc0300a63addc0334672c7d770070aa0ac17efb73ff646476b4ef"
+ ],
+ "santa/nquiz4.mp3": [
+  23084,
+  "9cf7d9961d2e8cd8c75506daa9b0514c915885406c0ddc838621700050ce3cc0"
+ ],
+ "santa/nquiz5.mp3": [
+  33164,
+  "b5f0511e04791fae323a13ac45031305b6665cfbdbf2287950678e59ea1801de"
+ ],
+ "santa/nquiz6.mp3": [
+  40940,
+  "4231b82bce13a784592a2c0bb9eb3ae925781f2e5dc810d7c0341a753225fca3"
+ ],
+ "santa/nquiz7.mp3": [
+  32876,
+  "eb7534dd9081bce0357a4cff326f219861429f6a7135259be43a54e66444eb5b"
+ ],
+ "santa/nquiz8.mp3": [
+  33164,
+  "511223384a7a00e34f3d4e361d4600f6e79f09b7ab115d0b9725cffa59326c9f"
+ ],
+ "santa/nquiz9.mp3": [
+  48140,
+  "4cf3e9155e8df8f81cf85b863165c743768c375219a6a72d00c9c0b7e634e072"
+ ],
+ "santa/portrait.mp3": [
+  48140,
+  "8604702aa23c7ee28a955f52c3e1c7ea3993a2ad6b7b0dc168100e37701c4565"
+ ],
+ "santa/redraw.mp3": [
+  36044,
+  "41239c1cadb65d254daf1a893aa3202a16feec54d46e12ac01a025bfc2a5d892"
+ ],
+ "santa/right.mp3": [
+  32300,
+  "09dc7c02694f8f422f115c7324bdc7da0a25f74b82f8b658d6906a801a9fb5a2"
+ ],
+ "santa/risk.mp3": [
+  49580,
+  "5e3337783f357d44ff76267bc2019c5d5fe6d8853cc798d9124546936ca84619"
+ ],
+ "santa/sketch.mp3": [
+  42092,
+  "73e01032e2549ad668a8b19acbe58fd08b7a188b68ee9051e440ccc67e1986d3"
+ ],
+ "santa/test.mp3": [
+  47564,
+  "81cdc3aa856ac6188c73e59da920d39652499c793217e5ba9e3c496c5e4f0162"
+ ],
+ "santa/tie.mp3": [
+  49292,
+  "c6f50e136374632c7864237c7d1e454f7a5a93a1fe5a39718e861a25c21d762d"
+ ],
+ "santa/verdict.mp3": [
+  42092,
+  "7de757154851d34cfa8bfc6f18c8926f0f769ee84a5479c07566c5c177636a25"
+ ],
+ "santa/vote1.mp3": [
+  37772,
+  "efba9b058bba9f07e62731648c04e926e72ac0fb0711c115bea8648d275d44b0"
+ ],
+ "santa/vote2.mp3": [
+  41516,
+  "ab215434fe33af3285256dd37f81a0736cb9102bcdcf965e7ad34121fbda6c42"
+ ],
+ "santa/vote3.mp3": [
+  35468,
+  "f71645654df652d8ba44a19ce0dd48ec8083b4861e9beb742228edd0fccae65f"
+ ],
+ "santa/wait.mp3": [
+  41516,
+  "4ec2428e024ab4ed2e5bef15a44943c0717b441ee2fd13fe8247adf8aceda936"
+ ],
+ "santa/welcome.mp3": [
+  52172,
+  "1cdcfd0d746b2665b20c61e9558123eb73225b65589549f022e2e7af2d3900dc"
+ ],
+ "santa/wrong.mp3": [
+  32588,
+  "3625a1ac487042897baffc4f19a5cccdc0035521c7379ca1ee760fe7f637cf87"
+ ],
+ "photos/10160029.jpg": [
+  63338,
+  "5d28a1d315fc24d3ed3663f7a8140a12deb759382abca8997a32400ae951aa45"
+ ],
+ "photos/10220311.jpg": [
+  76839,
+  "e443ebca32a5b8c5a796d3c69a0db428670aa6b1d923706eaa4020c1110e8aaa"
+ ],
+ "photos/10677964.jpg": [
+  62094,
+  "449dc5d0198bfacf3f03cbae0d479170d037ba819f25e319a3a506f1fd778313"
+ ],
+ "photos/11340435.jpg": [
+  68856,
+  "378df4ec377a9721d6e3653356a96e4301e0fa1da4eef986070f40595819d297"
+ ],
+ "photos/11556738.jpg": [
+  156288,
+  "879c38a0f760f109f2d457881cab8391e72bd01f42bafa7d9f09c663684ff099"
+ ],
+ "photos/12955914.jpg": [
+  35050,
+  "920f7e0ab187c28dcaf70730558e58098c22c79fa49829f5788870c92b51fbef"
+ ],
+ "photos/13529141.jpg": [
+  22830,
+  "c1260136b13f63c3835921e0b589107d511acc52994c477aae43646161ab95e0"
+ ],
+ "photos/14588926.jpg": [
+  67502,
+  "1ca5536ee7ae89c08c12ea6b1a4f3e5ee804f4d2f680ecd716479c828e36368b"
+ ],
+ "photos/14714712.jpg": [
+  53436,
+  "1534bb087954949452326a180fe9c045a366ca0e4031ebb19c1c8a46af8f06e3"
+ ],
+ "photos/16417902.jpg": [
+  58841,
+  "9563aa177054dc5c206679f55f7735cf45c32817be0740c619ec5f9700024458"
+ ],
+ "photos/16589528.jpg": [
+  69296,
+  "5c81f66601779ddb58e5f9e04c73d0edcd1f79fe3f7271a10bb2f2c014b540c4"
+ ],
+ "photos/16733331.jpg": [
+  52514,
+  "cdd4807ecd69adad60f67437a246f31415529c9c5fb9c65b4818fa5598f1d42a"
+ ],
+ "photos/17813000.jpg": [
+  74715,
+  "ff21a2e6ab8c63412a1a20b542267634db9e6516e078db8e53b010aae5b14e49"
+ ],
+ "photos/19139243.jpg": [
+  112600,
+  "33267fd77e9adc4c40e302e6736e836c7446ccfd342e5cdc0fbc853f84f12dc6"
+ ],
+ "photos/19554848.jpg": [
+  78087,
+  "9f05b9f1c054a356c4506233e19af8fe122dce08b7cebf408609b1317e3f1000"
+ ],
+ "photos/20179574.jpg": [
+  52280,
+  "ca01ff757c4bac72ad31d39f8f30c652474f6afb7a02a8f330f57c1d3eb3940b"
+ ],
+ "photos/20376039.jpg": [
+  97845,
+  "2ce29015d8c8f55452a6ae0489266072667737e70f22f8b5cdd97aae20fe6c09"
+ ],
+ "photos/2315712.jpg": [
+  52201,
+  "1fc1c4ac24f4477ef64e17bc23aec8ff30e6f79dbe3ebb4d333da501c292480b"
+ ],
+ "photos/29013595.jpg": [
+  44039,
+  "1bc276e106af2dc12563c950933b761a7f54c91ca4f5e8830a4d6cca6cb3404a"
+ ],
+ "photos/29209426.jpg": [
+  42429,
+  "74c73e12acf8928fb7d304b9c4c525dde34f69bea74cfec79de0078341f3ae6c"
+ ],
+ "photos/29952135.jpg": [
+  222444,
+  "b67e7cd1cc32a2f618609fb3222b582f77ac675c81c97ca187aa0417b3c14e3b"
+ ],
+ "photos/30258556.jpg": [
+  161928,
+  "55da41dbefdb6f053bc711227f0e8c5e1e32059d08e7901904a1ca7df3f4876b"
+ ],
+ "photos/32230182.jpg": [
+  47999,
+  "00af1abeedf922eaf8591e4ca4bbf67c59b92a3defa2734b1f127b67f83c1991"
+ ],
+ "photos/32919409.jpg": [
+  34231,
+  "c0fac0dd59cf55a04522e06fa649d00adb4485f59b49a8ae64f0064433bd5189"
+ ],
+ "photos/3319894.jpg": [
+  47126,
+  "b91e83df538354cbfa5fd71cbd1e4170ff55ea0dd963a24cfe42ad26cf95d9dc"
+ ],
+ "photos/35371032.jpg": [
+  85397,
+  "2425b63d228a9cea566843c05c9d46ed86a7c5a087a8f2a90a9f68f03a87fef1"
+ ],
+ "photos/36763328.jpg": [
+  36716,
+  "34a8eb2d57775aa432653045218342cffc1d1859e4da3b25a80d7857db4d9e61"
+ ],
+ "photos/36812990.jpg": [
+  65134,
+  "2ba9062a50bf48b361581b0d33b6a6d2ffcfff83a4432c169f336c6a17579b5c"
+ ],
+ "photos/37477829.jpg": [
+  88812,
+  "295c4288afbdf6f244c7a64376732aeb516bcb6dbb09bd4cf413d62b721f25e9"
+ ],
+ "photos/3760809.jpg": [
+  32610,
+  "2f661fb509c0c58254e92c623b5b5c25561367dfa084130cc6551a3f3e93a5ee"
+ ],
+ "photos/3961063.jpg": [
+  104877,
+  "7d1e09b697ab594f2f673a514eb67513741a5eba902c5f4a4f3835659f7c8ca6"
+ ],
+ "photos/40567252.jpg": [
+  192188,
+  "d6b7a84344f7e1de5975d19d4319a3905454c3706184f4195aa3311ac7a93c77"
+ ],
+ "photos/40854277.jpg": [
+  158996,
+  "5ae25f22fb63591e66d4ffafe17fd140d0e3a5e8ed9d7039d872db29bd9e99c5"
+ ],
+ "photos/40894992.jpg": [
+  29310,
+  "8dac67224616e85733fa96bde7464e145aa4b3635f6d0b917f875c16286ec7a8"
+ ],
+ "photos/4329921.jpg": [
+  109577,
+  "31e79a8ad1a8ccda9909bef42f67a44c2c76a65d0ddfcd5ae4b5fcc267742abe"
+ ],
+ "photos/4669909.jpg": [
+  46776,
+  "a9eb7914febf405c28c67b6abe9ad20666c2a7f7bee6eb0ad999b3a4dc5a5b1a"
+ ],
+ "photos/4670593.jpg": [
+  73116,
+  "7373c6ea2334b7bf580f6f4543e2a5d5d498e7acd175b897a13b5785fac161c7"
+ ],
+ "photos/5257822.jpg": [
+  120378,
+  "fb1115371af3e12894d2366202a7cdcf079a8cb5e72e4d3a98c80951362868be"
+ ],
+ "photos/5480700.jpg": [
+  125173,
+  "34df0c0393af35c71e2a9afd8b672b504288619d5272ed5c72b6c9b042b8f7cc"
+ ],
+ "photos/5900037.jpg": [
+  89996,
+  "841164daebe1823abb6c9fabb2ae0ccad93394bda3cdaa09bb16009bc053b58a"
+ ],
+ "photos/6113547.jpg": [
+  70735,
+  "95acdf7affb6b5e75d97c210bca6038b2bf268bc7e1157353ed265684d67dd0f"
+ ],
+ "photos/6194157.jpg": [
+  103232,
+  "6c0e473ec3cce1f96557d0ea5e92b574e621838da893387980f6046a9ac2d945"
+ ],
+ "photos/6260625.jpg": [
+  112973,
+  "5e130c80434f3c5b1fd4f2433e5bb4b75b21b42c78ea3f8f6850ba1a9320b54b"
+ ],
+ "photos/6517189.jpg": [
+  59959,
+  "eb9b1792af65908bd7fff710f06523974b902c7f3b5d4cb0e48ca7f3c713b829"
+ ],
+ "photos/733835.jpg": [
+  94307,
+  "665fbf1517e1c218a7c72fc702043a4187c8e2fbc92c70368a454fef5c09e0a0"
+ ],
+ "photos/7447043.jpg": [
+  59699,
+  "f2a67f5d0510246c23d0a21077002431e446bc3b4d097fd4f1fa402864cd513f"
+ ],
+ "photos/7455191.jpg": [
+  76556,
+  "aa4eae4e8e5b855dbb7ea392e5352a6e14b04b46f8b0e588ff1c0965b7d6513c"
+ ],
+ "photos/7544706.jpg": [
+  51327,
+  "7240b291249b7341c5f4148cb1f03062c692820346f9fe5ac36de4fc283dd379"
+ ],
+ "photos/7620776.jpg": [
+  86615,
+  "804a76ab8eb6ed954e82ef4d817142f2886f6cecb74f7a01a3aeedf2f1010b79"
+ ],
+ "photos/7710217.jpg": [
+  77741,
+  "45197db725d61799a4b4205061dec712824eb0bb6c51f3bebc19fb77221294a1"
+ ],
+ "photos/7867634.jpg": [
+  33860,
+  "83b6b2dc9bab907c2e15f5eb2d375d4f86f580df3a5c16f8140efb321b368ed9"
+ ],
+ "photos/7926730.jpg": [
+  96649,
+  "a6ef4b2647e87d0faf20df8d74da2dc7de1e42db6e209c881cd06fc3e6b6d258"
+ ],
+ "photos/7927358.jpg": [
+  61744,
+  "72435d37d6cfb6be94ead5b249b550f80bdc149eb20ad651eb42036524bab82a"
+ ],
+ "photos/8237003.jpg": [
+  61778,
+  "06b2dade7c6b3c192ccb882359ad99f1d06fe6f598ee699078ba2ea31edd71d9"
+ ],
+ "photos/8416234.jpg": [
+  28957,
+  "6382292321c64cf41be54cd94c1789f5563426693d75de1b1d34427367d11d44"
+ ],
+ "photos/8559963.jpg": [
+  51946,
+  "2b1ebd97406e115121fa7c96b4a278b699d2c4bf1646c2e9b5b25816f7b63d24"
+ ],
+ "photos/8638845.jpg": [
+  91675,
+  "a65b53d457f429b2ffe80079771cdff0b249a300b9c2339cabf045cce8fb67de"
+ ],
+ "photos/8885504.jpg": [
+  67979,
+  "95f7c01bf8c94b55e8897291c64a561312bbbe317c5eb0c7f1cbc51d3205f35d"
+ ],
+ "photos/8907170.jpg": [
+  57541,
+  "b99d93ec1e077fa3dd034c666e3a0e2d859d44be73a2f252f58606e5afcac184"
+ ],
+ "photos/9969407.jpg": [
+  66921,
+  "f107263a7ac7a0665001f9944f67c5590ef18d9bec895974cb394a253e284bd5"
+ ],
+ "montserrat.woff": [
+  31840,
+  "1501b3ef953c3bd6f4503a12c96840611f2476f4e1260804917c4f2858dae1e2"
+ ],
+ "nunito.woff": [
+  30796,
+  "010666fa4d6d29f64dbc1160fa723e03d6dac6fc68d63f425d15c228c7c2611c"
+ ],
+ "russo.woff": [
+  14064,
+  "a46946ab2eaab79ea69a05f41470f5b8313dffe139005bb8c925dd173848a4f6"
+ ]
+}

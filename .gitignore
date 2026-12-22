@@ -1,0 +1,12 @@
+node_modules/
+.env*
+supabase/.temp/
+supabase/.branches/
+public/music/
+public/santa/
+public/voice/
+public/photos/
+public/audio/
+public/frost/*.bin
+public/frost/*.mp3
+public/*.woff

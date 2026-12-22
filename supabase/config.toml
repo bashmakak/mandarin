@@ -1,0 +1,3 @@
+project_id = "mandarin"
+[functions.game]
+verify_jwt = false

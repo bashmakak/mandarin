@@ -1,0 +1,18 @@
+{
+  "name": "mandarin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "lucide-react": "1.31.0",
+    "@supabase/realtime-js": "^2.95.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0"
+  }
+}

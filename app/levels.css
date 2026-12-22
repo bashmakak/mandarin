@@ -1,0 +1,67 @@
+.lvBar,.lvTop,.lvTitle,.chosenLevel>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pickLevel{background:#443090;border:2px solid #9cfff0;color:#ecfffb}
+.pickLevel,.lvIcon,.lvGo,.lvSoft,.lvOption button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;min-height:44px;border-radius:15px;font-size:16px}
+.pickLevel{margin:6px 0}
+.chosenLevel{background:#321a74d6;border:2px solid #a492fc;border-radius:22px;padding:18px;width:100%;margin:12px 0}
+.chosenLevel h2{margin:8px 0;font-size:clamp(24px,3vw,48px)}
+.chosenLevel>div{justify-content:center}
+.lvShade,.lvConfirm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:15;background:#10062cce;padding:16px;backdrop-filter:blur(8px);text-align:left}
+.lvPanel,.lvConfirm>section{width:min(840px,100%);max-height:calc(100dvh - 32px);padding:0 25px 25px;overflow:auto;overscroll-behavior:contain;border-radius:26px;background:#2d1961;color:white;border:2px solid #9477e2;box-shadow:0 10px 0 #160e34;outline:none;font:16px Nun,Arial,sans-serif;scrollbar-color:#9784de #2d1961}
+.lvPanel h2{font-size:clamp(21px,3vw,32px);margin-right:auto}.lvPanel h3{font-size:22px;overflow-wrap:anywhere;margin:0}
+.lvPanel p,.lvPanel small{font:16px/1.35 Nun,Arial,sans-serif}
+.lvPanel small{color:#dfd6ff}
+.lvPanel button:disabled{opacity:.45}
+.lvTop{padding:20px 0 16px;position:sticky;top:0;z-index:2;background:#2d1961;flex-wrap:nowrap}
+.lvBar>b{margin-right:auto}
+.lvIcon,.lvSoft,.lvOption button{background:#4a3485;border:1px solid #8973c3;color:#fff}
+.lvPanel .lvGo{color:#221338;background:#ffda41;box-shadow:inset 0 -3px #ef9d2e}
+.lvPanel .lvGo svg,.lvSoft svg{width:19px;height:19px}
+.lvIcon,.lvOption button{width:44px;flex-shrink:0;padding:0}
+.lvPanel button:not(:disabled):hover,.pickLevel:hover{filter:brightness(1.13)}
+.lvLibrary,.lvRound,.lvList,.lvField,.lvTile{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-content:start}
+.lvEmpty,.lvTile,.lvRound{background:#21114e;border:1px solid #624ca0;padding:19px;border-radius:20px}
+.lvEmpty{text-align:center;padding:30px 16px}.lvEmpty h3{margin:10px auto}
+.lvEmpty p{max-width:440px;margin:0 auto 16px}
+.lvEmpty>svg{color:#7afade}
+.lvTitle{justify-content:space-between}
+.lvTitle small{flex-shrink:0}
+.lvTile .lvSoft{margin-right:auto}
+.lvGrid{display:grid;grid-template-columns:225px minmax(0,1fr);gap:16px;margin-top:20px}
+.lvSteps{display:flex;flex-direction:column;gap:7px;max-height:47vh;overflow:auto;scrollbar-width:thin;padding:2px}
+.lvSteps button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:14px;background:#432e7f;font-size:15px;border:2px solid transparent}
+.lvSteps button span,.lvSteps button small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvSteps button small{font-size:14px;margin-top:3px}
+.lvSteps button b{color:#ffe267}
+.lvSteps button[aria-pressed=true],.lvPhotos button[aria-pressed=true]{border-color:#79ffdb;background:#4c438c}
+.lvField{gap:6px;font-weight:800;color:#fff}
+.lvPanel input:not([hidden]),.lvPanel select,.lvPanel textarea{width:100%;min-width:0;background:#fffaf3;color:#211437;text-align:left;font:600 16px/1.35 Nun,Arial,sans-serif;padding:12px 14px;border:2px solid transparent;border-radius:13px;outline:none;resize:vertical;letter-spacing:normal;text-transform:none}
+.lvPanel input:focus,.lvPanel select:focus,.lvPanel textarea:focus{border-color:#44e8c5;box-shadow:0 0 0 2px #44e8c533}
+.lvPanel input::placeholder,.lvPanel textarea::placeholder{color:#79718a}
+.lvOption{display:flex;align-items:center;gap:8px}
+.lvOption button[aria-pressed=true]{background:#83f9da;color:#201240}
+.lvPhotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:5px;max-height:205px;overflow:auto}
+.lvPhotos button{border:3px solid transparent;border-radius:10px;overflow:hidden}
+.lvPhotos img{display:block;width:100%;aspect-ratio:1.35;object-fit:cover}
+.lvConfirm>section{max-width:440px;padding:24px}.lvConfirm .lvBar{margin-top:18px}
+.lvPanel .lvError,.lvPanel .lvDone{padding:12px 16px;border-radius:14px;background:#ffe0de;color:#821d32;font-weight:800;margin-bottom:14px}
+.lvPanel .lvDone{background:#94ffdb;color:#183956}
+@media(max-width:680px){
+ .lvShade{padding:6px}
+ .lvPanel{padding:0 12px 18px;max-height:calc(100dvh - 12px);border-radius:19px}
+ .lvGrid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+ .lvSteps{flex-direction:row}
+ .lvSteps button{flex:0 0 145px;padding:8px}
+ .lvList{gap:5px}
+ .lvList>.lvSoft{display:none}
+ .lvPanel .lvBar,.lvTop{gap:6px}
+ .lvPanel .lvTop{padding:12px 0}
+ .lvTop h2{font-size:17px}
+ .lvRound,.lvTile{padding:12px}
+ .lvPanel .lvSoft,.lvPanel .lvGo{font-size:14px;padding:9px 12px}
+ .lvTop .lvGo svg{display:none}
+ .lvIcon{min-height:39px;width:39px}
+ .lvRound .lvBar>b{font-size:14px}
+ .lvTile .lvSoft{margin:0}
+ .lvTile .lvGo{flex:1 0 100%}
+}
+@media(max-width:365px){.lvIcon{width:34px}.lvTile .lvSoft svg{display:none}}

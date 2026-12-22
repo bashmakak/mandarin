@@ -1,0 +1,118 @@
+.performer{--jaw:.16;--twitch:0px}
+.performer .dedMouth{transform-origin:100px 137px;transform:scaleY(var(--jaw));transition:transform 55ms linear}
+.performer .dedWhiskers{transform:translateY(var(--twitch));transition:transform 60ms}
+.performer .dedEye,.cast .santa .dedEye{transform-origin:0 0;animation:dedBlink 4.3s infinite}
+.performer .dedPupil,.cast .santa .dedPupil{animation:dedGlance 4s infinite}
+.performer .pom,.cast .santa .pom{transform-origin:145px 41px;animation:pomSwing 2s infinite ease-in-out}
+.performer .dedTilt{transform-origin:167px 194px;animation:dedListen 3.5s ease-in-out infinite}
+.performer .leftGlove{transform-origin:72px 272px}
+.performer .rightGlove{transform-origin:267px 261px}
+.performer.hello .rightGlove,.performer.salute .rightGlove{animation:dedWave calc(.54s / var(--pace)) ease-in-out infinite alternate}
+.performer.hello .leftGlove{transform:translate(31px,14px) rotate(34deg)}
+.performer.think .leftGlove,.performer.inspect .leftGlove{transform:translate(47px,-9px) rotate(36deg)}
+.performer.cheer .torso{animation:prizeHop .74s ease-in-out infinite}
+.performer.cheer .dedMouth,.performer.hello .dedMouth{transform:scaleY(max(.63,var(--jaw)))}
+.performer.inspect .rightGlove{transform:translate(-9px,12px) rotate(-17deg)}
+.performer.inspect .dedTilt,.performer.camera .dedTilt{animation:none;transform:translate(14px,1px) rotate(9deg)}
+.performer.inspect .dedPupil,.performer.camera .dedPupil{animation:none;transform:translateX(6px)}
+.performer.camera .rightGlove{transform:translate(3px,-22px)}
+.performer.paint .rightGlove{transform:translate(-29px,-2px)}
+.performer.shock .dedMouth{transform:scale(.62,1)}
+.performer.shock .dedTilt{animation:alarmTwist .39s ease-in-out alternate 6}
+.performer.shock .dedPupil{animation:none;transform:translate(-4px,-4px)}
+.performer .boot{transform-origin:0 0}
+.performer.walking .bootL{animation:stepBoot calc(.58s / var(--pace)) linear infinite}
+.performer.walking .bootR{animation:stepBoot calc(.58s / var(--pace)) linear calc(-.29s / var(--pace)) infinite}
+.performer.walking .torso{transform-origin:165px 300px;animation:stepBody calc(.58s / var(--pace)) ease-in-out infinite}
+.performer.walking .leftGlove{animation:stepHand calc(.58s / var(--pace)) ease-in-out infinite alternate}
+.performer .notes{opacity:0}
+.performer.reading .notes{opacity:1}
+.performer.reading .pageUnfold{transform-origin:162px 295px;animation:unfold calc(.82s / var(--pace)) cubic-bezier(.27,.94,.33,1.3) both}
+.performer.reading .rightGlove{transform:translate(-17px,60px) rotate(-10deg)}
+.performer.reading .leftGlove{transform:translate(23px,22px) rotate(16deg)}
+.performer.broadcast .leftGlove,.performer.broadcast .rightGlove{transition:transform .35s ease}
+.performer.broadcast.serious .dedTilt{animation:readNote calc(4.5s / var(--pace)) ease-in-out both}
+.performer.broadcast.serious .dedPupil{animation:lookUp calc(4.5s / var(--pace)) ease-in-out both}
+.performer.broadcast.serious .notes{animation:liftPage calc(4.5s / var(--pace)) ease-in-out both}
+.performer.broadcast.leanIn .dedTilt{animation:leanIn calc(.8s / var(--pace)) cubic-bezier(.22,.91,.2,1.32) both}
+.performer.broadcast.amazed .dedTilt{animation:amazed calc(1.05s / var(--pace)) ease both}
+.performer.broadcast.smug .dedTilt{animation:smug calc(1.1s / var(--pace)) cubic-bezier(.18,.75,.32,1.2) both}
+.performer.broadcast.salute .dedTilt{animation:dedListen calc(1.25s / var(--pace)) ease-in-out infinite}
+.performer.broadcast.salute .rightGlove{transform-origin:255px 235px}
+.performer.dedPaused *,.studio:not(.onAir) *{animation-play-state:paused!important}
+@keyframes dedBlink{0%,44%,47%,84%,87%,100%{transform:scaleY(1)}45.5%,85.5%{transform:scaleY(.08)}}
+@keyframes dedGlance{0%,30%,100%{transform:translate(0)}33%,58%{transform:translate(5px,-3px)}61%,83%{transform:translate(-5px,3px)}}
+@keyframes pomSwing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@keyframes dedListen{0%,100%{transform:rotate(-6deg)}48%{transform:translateY(4px) rotate(6deg)}70%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes dedWave{from{transform:translate(-8px,-21px) rotate(-18deg)}to{transform:translate(5px,-20px) rotate(32deg)}}
+@keyframes prizeHop{0%,100%{transform:translateY(9px)}44%{transform:translateY(-8px)}}
+@keyframes alarmTwist{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes stepBoot{0%,100%{transform:translate(26px,0) rotate(-16deg)}48%{transform:translate(-25px,0) rotate(14deg)}74%{transform:translateY(-25px) rotate(-9deg)}}
+@keyframes stepBody{0%,50%,100%{transform:translateY(5px)}25%{transform:translateY(-5px) rotate(-3deg)}75%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes stepHand{from{transform:rotate(55deg)}to{transform:rotate(-20deg)}}
+@keyframes unfold{0%{transform:translateY(12px) scale(.24,.06)}60%{transform:scale(1.05,.7)}100%{transform:scale(1)}}
+@keyframes lookUp{0%,68%{transform:translate(-4px,5px)}30%,60%{transform:translate(4px,5px)}76%,100%{transform:translateY(0)}}
+@keyframes readNote{0%,100%{transform:rotate(-3deg)}20%,62%{transform:translateY(10px) rotate(5deg)}80%{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes liftPage{0%,100%{transform:translateY(4px)}20%,58%{transform:translateY(-13px)}80%{transform:translateY(8px)}}
+@keyframes leanIn{0%{transform:rotate(-3deg)}100%{transform:translate(9px,7px) rotate(6deg) scale(1.09)}}
+@keyframes amazed{0%{transform:rotate(-3deg)}34%{transform:translateY(-10px) rotate(11deg)}65%{transform:rotate(-4deg)}100%{transform:rotate(1deg)}}
+@keyframes smug{0%{transform:rotate(-3deg)}60%{transform:rotate(-12deg)}100%{transform:translateY(6px) rotate(-9deg)}}
+.cameo{position:relative;display:block;flex:none;width:110px;aspect-ratio:1.28;overflow:hidden;pointer-events:none;user-select:none;isolation:isolate;border-radius:22% 25% 35% 35%}
+.cameo>svg{display:block;width:100%;height:100%;animation:dedArrive .64s cubic-bezier(.2,.82,.22,1.35) both;transform-origin:50% 100%}
+.cameo.rightSide>svg{scale:-1 1}
+.cameo.rightSide text{transform-box:fill-box;transform-origin:center;transform:scaleX(-1) rotate(13deg)}
+.cameo.dedRail{position:absolute;width:clamp(74px,min(10vw,11vh),132px);height:auto;bottom:1px;border-radius:0}
+.cameo.dedRail.leftSide{left:25%}
+.cameo.dedRail.rightSide{right:29%}
+@keyframes dedArrive{0%{transform:translate(-28%,110%) rotate(-24deg)}60%{transform:translate(0,0) rotate(7deg)}100%{transform:rotate(0)}}
+.invite{position:relative}
+.cameo.inviter{position:absolute;top:-41px;left:-42px;width:clamp(88px,9vw,142px);rotate:-24deg;filter:drop-shadow(0 5px #34165850)}
+.cameo.champion{width:clamp(90px,12vw,190px);margin-bottom:-16px}
+.cameo.breakTime,.cameo.welcomer{margin:0 auto}
+.phone .cameo.dedRail{width:54px}
+.phone .cameo.dedRail.leftSide{left:27%}
+.phone .cameo.dedRail.rightSide{right:27%}
+@media(min-width:901px){
+ .practice .cameo.dedRail{width:104px}
+ .practice .cameo.dedRail.leftSide{left:20%}
+ .practice .cameo.dedRail.rightSide{right:20%}
+}
+@media(max-width:1100px){
+ .tv .cameo.dedRail.rightSide{right:31%}
+ .tv .cameo.dedRail.leftSide{left:26%}
+ .cameo.inviter{width:79px;top:-33px;left:-21px}
+}
+@media(max-width:800px){
+ .tv .cameo.dedRail{width:55px;left:28%;right:auto}
+ .tv .cameo.inviter{width:70px;top:-28px;left:-10px}
+ .phone .cameo.dedRail.leftSide{left:auto;right:26%}
+ .phone .cameo.dedRail.rightSide{right:auto;left:28%}
+}
+@media(max-width:600px){
+ .tv .cameo.dedRail{width:46px;left:18%;right:auto}
+ .phone .cameo.dedRail{width:48px;left:auto;right:23%}
+ .phone .cameo.dedRail.leftSide,.phone .cameo.dedRail.rightSide{left:auto;right:22%}
+ .practice .testlabel{display:none}
+ .practice .cameo.dedRail.leftSide,.practice .cameo.dedRail.rightSide{left:20%;right:auto}
+ .cameo.champion{width:90px}
+}
+@media(max-width:365px){.phone .cameo.dedRail{width:39px}}
+.airShow{gap:1.5vh}
+.airShow>.studio{position:relative;isolation:isolate;width:min(100%,1170px,124vh);aspect-ratio:2;overflow:hidden;border:5px solid #201137;border-radius:28px;box-shadow:0 7px #241039;container-type:inline-size;background:#271357}
+.studio>.winterShow{display:block;position:absolute;width:100%;height:100%;inset:0}
+.station{position:absolute;top:7%;left:4%;background:#df2949;border:2px solid #201137;color:white;display:flex;align-items:center;gap:1cqw;font:1.68cqw Russo;letter-spacing:.03em;padding:.7cqw 1.2cqw;border-radius:.9cqw}
+.station i{width:1cqw;height:1cqw;background:white;border-radius:50%}
+.towerClock{position:absolute;right:4%;top:6%;width:13%}
+.flakeDrift{animation:driftSnow 6s linear infinite}
+@keyframes driftSnow{from{transform:translate(0,-20px)}to{transform:translate(10px,122px)}}
+.airShow .teleprompter,.airLocation{position:relative;display:block;min-height:3em;border:0;box-shadow:none;background:none;width:min(100%,1060px);padding:4px 12px;color:#fff9e6;font:clamp(1.25rem,2.1vw,2.35rem)/1.24 Russo;text-shadow:0 3px #241039;text-wrap:balance}
+.airLocation{color:#ffdc55}
+.airShow .teleprompter .revealPunch,.airShow .airDots{color:#ffde53}
+.phone .airShow .teleprompter,.phone .airLocation{font-size:clamp(1.05rem,4vw,1.45rem);min-height:6em;padding:8px 0}
+@media(max-width:600px){.airShow>.studio{border-width:3px;border-radius:16px}.station{font-size:2cqw}}
+@media(prefers-reduced-motion:reduce){.performer *,.cameo>svg,.flakeDrift,.cast .santa *{animation:none!important;transition:none!important}}
+
+.performer .dedBrow{transition:transform .28s ease}
+.performer.amazed .dedBrow,.performer.shock .dedBrow{transform:translateY(-5px)}
+.performer.smug .dedBrow{transform:rotate(-9deg) translateY(-2px)}
+.performer.broadcast.leanIn .dedPupil,.performer.broadcast.salute .dedPupil{animation:none}
