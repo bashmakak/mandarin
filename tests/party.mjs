@@ -15,7 +15,7 @@ for(const mode of ['mix','fun','art'])for(const size of [3,5,12])for(const lengt
   let v=view(room,'tv',t);stages.push(v.stage)
   assert.ok(stages.length<450)
   if(v.voice)assert(existsSync('public/voice/'+v.voice+'.mp3'),v.voice)
-  if(v.photo)assert(existsSync('public/photos/'+v.photo+'.jpg'))
+  if(v.photo)assert(existsSync('public/memes/'+v.photo+'.jpg'))
   if(v.stage!=='show')assert(!JSON.stringify(v).includes('"correct"')&&!v.target)
   if(mode==='art'&&v.kind!=='address')assert(['draw','chain','portrait'].includes(v.kind))
   if(mode==='fun')assert(['odd','address','joke','meme','advice','dub'].includes(v.kind))

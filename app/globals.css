@@ -97,3 +97,6 @@
  .hero .menuChoice{min-height:44px}
  .hero .altModes+small{margin-top:16px}
 }
+
+.round:not(.compact) .snapshot img{width:min(82vw,770px);height:min(41vh,520px);max-height:none;object-fit:contain}
+.phone .round:not(.compact) .snapshot img{width:min(90vw,540px);height:auto;max-height:34vh}

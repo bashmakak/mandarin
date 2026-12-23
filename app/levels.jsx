@@ -1,4 +1,4 @@
-import {media} from '../lib/media.js'
+import {picture,templates} from '../lib/memes.js'
 'use client'
 import {useState,useRef,useEffect} from 'react'
 import {Plus,Upload,Download,Play,Pencil,Trash2,ChevronUp,ChevronDown,Check,X,Copy,Bot,ArrowLeft,Layers} from 'lucide-react'
@@ -22,7 +22,7 @@ const examples={
 const example=()=>({title:'После курантов',rounds:[
  {kind:'joke',text:examples.joke},
  {kind:'draw',text:examples.draw},
- {kind:'meme',text:examples.meme,photo:5480700},
+ {kind:'meme',text:examples.meme,photo:photos[0]},
  {kind:'puzzle',text:examples.puzzle,opts:['Один','Два','Одиннадцать','Все двенадцать'],correct:3,why:'В каждом месяце есть 28-е число.'}
 ]})
 function readShelf(){
@@ -173,7 +173,7 @@ export default function Levels({room,close,launch,test,busy}){
  <input value={v} aria-label={'Вариант '+(i+1)} maxLength={44} placeholder={'Вариант '+(i+1)} onChange={e=>update({opts:active.opts.map((a,j)=>j===i?e.target.value:a)})}/>
  </div>)}
  <label className="lvField">Пояснение · по желанию<input maxLength={100} value={active.why} onChange={e=>update({why:e.target.value})}/></label></>:<small>Вместо @ появится ник случайного игрока.</small>}
- {active.kind==='meme'&&<div className="lvPhotos">{photos.map((id,i)=><button aria-pressed={id===active.photo} aria-label={'Фото '+(i+1)} key={id} onClick={()=>update({photo:id})}><img src={media+'photos/'+id+'.jpg'} loading="lazy" alt=""/></button>)}</div>}
+ {active.kind==='meme'&&<div className="lvPhotos">{(photos.includes(active.photo)?photos:[active.photo,...photos]).map((id,i)=><button aria-pressed={id===active.photo} aria-label={templates[id]?.name||'Фото из сохранённого уровня'} key={id} onClick={()=>update({photo:id})}><img src={picture(id)} loading="lazy" alt=""/></button>)}</div>}
  <div className="lvBar"><button className="lvSoft" disabled={draft.rounds.length>=maxRounds} onClick={()=>arrange('plus')}><Plus/>Добавить раунд</button>
  {icon('Скачать уровень',Download,()=>save(true))}</div>
  </div></div></>}

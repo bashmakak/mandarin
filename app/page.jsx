@@ -4,6 +4,7 @@ const gamePath=new URL('./',location.href).pathname
 import {useState,useEffect,useRef} from 'react'
 import {Modes,Host,useAnswerPage,Meme,Gallery,Highlights} from './show.jsx'
 import {modes} from '../lib/game.js'
+import {source} from '../lib/memes.js'
 import {OddRound,Address} from './newyear.jsx'
 import {Cameo} from './ded.jsx'
 import Film from './film.jsx'
@@ -83,7 +84,7 @@ function StandardRound({s,send,busy,voice,hold}){
  <p className="desc">{desc}</p>
  {show&&first.length>0&&<div className="bonus">⚡ {first.map(p=>p.name).join(' · ')} · +500 за скорость и ответ</div>}
  {s.stake>0&&<small>Твоя ставка · {s.stake}</small>}
- {s.photo&&!poolVisible&&<><Meme id={s.photo}/><a className="photoLink" href={'https://www.pexels.com/photo/'+s.photo+'/'} target="_blank" rel="noreferrer">Фото · Pexels</a></>}
+ {s.photo&&!poolVisible&&<><Meme id={s.photo}/><a className="photoLink" href={source(s.photo)} target="_blank" rel="noreferrer">Источник кадра</a></>}
  {s.gallery&&<Gallery s={s}/>}
  {s.relay!==undefined&&(Array.isArray(s.relay)?<div className="bigpic thumb"><Pic data={s.relay}/></div>:<div className="plea">{s.relay||'Сосед не успел. Импровизируй!'}</div>)}
  {s.pic&&<div className={'bigpic '+(vote||show?'thumb':'')}><Pic data={s.pic}/></div>}

@@ -1,4 +1,4 @@
-import {media} from '../lib/media.js'
+import {picture,templates} from '../lib/memes.js'
 'use client'
 import {useEffect,useState,useRef} from 'react'
 import {Prop} from './props.jsx'
@@ -73,7 +73,7 @@ export function VoiceTest({voice}){
  return <button className="voiceTest" onClick={()=>{if(!voice.enabled)voice.toggle();else voice.listen()}}><Volume2 size={19}/>{voice.enabled?(voice.preview?'Остановить пример':'Послушать · '+voice.title):'Включить диктора'}</button>
 }
 export function Meme({id,caption}){
- return <div className={'snapshot '+(caption?'captioned':'')}><img alt="Фото для мема" src={media+'photos/'+id+'.jpg'}/>{caption&&<strong>{caption}</strong>}</div>
+ return <div className={'snapshot '+(caption?'captioned':'')}><img alt={templates[id]?.name||"Фото для мема"} src={picture(id)}/>{caption&&<strong>{caption}</strong>}</div>
 }
 export function Gallery({s}){
  const [i,go]=useState(0),n=s.gallery.length

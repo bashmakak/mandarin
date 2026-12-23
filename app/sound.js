@@ -1,4 +1,5 @@
 import {clip} from './audio.js'
+import {newPrompt,promptAudio} from './prompt-audio.js'
 import {useEffect,useRef,useState} from 'react'
 import {lines,santaLines} from '../lib/lines.js'
 import {createFrost,playLine} from './frost.js'
@@ -41,10 +42,12 @@ export function useVoice(music){
   unlock()
   const c=ctx.current,token=seq.current
   if(!c||paused.current)return
+  const prompt=round.stage==='task'&&newPrompt(round.voice)
   const queue=names?(Array.isArray(extra)?extra:extra?[{text:extra}]:[]):[]
   const speed=round.speed||1
   const deadline=round.due?c.currentTime+Math.max(0,round.due-round.server)/1000/speed:Infinity
   const prepare=i=>{if(queue[i])prepareAddress(queue[i].text)}
+  if(prompt)promptAudio(round.voice,round.question).catch(()=>{})
   if(speed<=2){prepare(0);prepare(1)}
   fail('')
   if(sample&&queue.length)status('Загружаю голос…')
@@ -52,6 +55,20 @@ export function useVoice(music){
   try{
    for(let key of keys.filter(Boolean)){
     if(token!==seq.current)return
+    if(prompt&&key===round.voice){
+     let buffer
+     try{const bytes=await promptAudio(key,round.question);if(bytes)buffer=await c.decodeAudioData(bytes)}catch{}
+     if(token!==seq.current)return
+     if(buffer){
+      await new Promise(resolve=>{last.current=playLine(c,buffer,Math.max(1,deadline-c.currentTime),Math.min(2,speed),actor,mouth,resolve)})
+      if(token===seq.current){last.current=null;mouth.current=null}
+     }else{
+      // Substituted nicknames and network fallback use the actual text on screen.
+      const ok=await narrate(round.question,Math.min(speed,2),Math.min(15,deadline-c.currentTime),token,()=>{})
+      if(!ok&&token===seq.current)fail('Не удалось озвучить задание.')
+     }
+     continue
+    }
     const base=actor==='santa'&&!effects.has(key)?'santa/':'voice/'
     let buffer
     try{buffer=await c.decodeAudioData(await clip(base+key))}

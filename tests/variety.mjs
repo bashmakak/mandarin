@@ -21,7 +21,7 @@ for(const [kind,items] of Object.entries(sets)){
  count+=items.length
 }
 assert.equal(count,224)
-for(const id of p.photos)assert(statSync('public/photos/'+id+'.jpg').size>4000)
+for(const id of p.photos)assert(statSync('public/memes/'+id+'.jpg').size>4000)
 assert.equal(new Set(p.photos).size,60)
 for(const [tag,items] of Object.entries({...sets,photos:p.photos})){
  let room={},seq=[]

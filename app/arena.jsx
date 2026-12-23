@@ -83,7 +83,7 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
   return ()=>clearInterval(handle)
  },[freeze,finalComic,tie,s.speed])
  const pool=finalComic?[leaders[page]]:s.pool
- const intro=task?(comic?'Озвучь персонажа':stand?'Дай худший совет':'Придумай смешной ответ'):read?'Слушаем Деда':null
+ const intro=task?(comic?'Озвучь персонажа':stand?'Придумай реплику для Деда':'Придумай смешной ответ'):read?'Слушаем Деда':null
  const tag=count?(comic?'Дубль ':'Выход ')+(index+1)+' / '+count:''
  const result=solo?'Вне конкурса':!high?'Без голосов':tie?'Ничья!':comic?'Лучший дубль':'Есть победитель!'
  const help=s.screen?(comic?'Смешно? Жми ♥ на телефоне':'Выбирай на телефоне'):!s.eligible?'Твой выход! Голосуют остальные':s.sent?(s.mine===-1?'Пропущено':'Голос принят'):comic?'':'Нажми на лучшую реплику'
