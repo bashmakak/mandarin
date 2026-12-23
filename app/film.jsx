@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from 'react'
 import {Camera,Check,Images,ImagePlus} from 'lucide-react'
 import {filmNames} from '../lib/film.js'
 import {Face} from './cast.jsx'
-import {Host} from './show.jsx'
+import {Host,useAnswerPage} from './show.jsx'
 
 async function shrink(file){
  const url=URL.createObjectURL(file),img=new Image()
@@ -82,16 +82,11 @@ function Frame({id,s,auth,pixel=false}){
 }
 const stageNames={upload:'Без таймера',identify:'Угадай',write:'Версии',vote:'Голосование',show:'Итоги',unmask:'Ответ'}
 export default function Film({s,auth,busy,send,voice,hold,Ranking}){
- const [value,write]=useState(''),[page,flip]=useState(0)
+ const [value,write]=useState(''),page=useAnswerPage(s,voice)
  const {kind:k,stage:st,screen:tv}=s,battle=k==='battle',whose=k==='whose',story=k==='story',pixels=k==='pixels',remix=k==='remix'
  const upload=st==='upload',vote=st==='vote',show=st==='show',reveal=show||st==='unmask',guess=st==='identify',can=s.eligible&&!s.sent&&!busy
  const name=id=>s.players.find(p=>p.id===id)?.name
  const split=tv&&s.pool.length>6
- useEffect(()=>{
-  if(!split||s.paused)return
-  const timer=setInterval(()=>flip(x=>1-x),show?9000:7200)
-  return()=>clearInterval(timer)
- },[split,s.paused,show])
  let title=s.question,desc=''
  if(upload){
   if(battle||whose)desc=whose?'Выберите по одному фото. Остальные угадают, кто его прислал.':'Ищите по одному снимку в галерее. За каждый голос +100.'

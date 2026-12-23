@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {publicLines} from '../lib/narration.js'
+import {publicLines,pageOf} from '../lib/narration.js'
 import {createPlaylist} from '../lib/playlist.js'
 
 const state={
@@ -19,6 +19,15 @@ assert.deepEqual(publicLines(show).map(a=>a.text),['Аня. У меня лапк
 assert.deepEqual(publicLines({...show,kind:'story',by:'b'}),[{num:1,text:'Костя. Это снег'}])
 assert.deepEqual(publicLines({...show,kind:'odd',oddId:'a'}),[{num:0,text:'Аня. У меня лапки'}])
 assert.deepEqual(publicLines({...show,kind:'battle',pool:[{data:null}]}),[])
+
+for(let n=7;n<=12;n++){
+ const pool=Array.from({length:n},(_,num)=>({num,data:'Ответ '+num}))
+ const order=publicLines({...state,pool})
+ assert.equal(new Set(order.map(a=>a.num)).size,n)
+ assert.deepEqual(order.slice(0,4).map(a=>pageOf(pool,a.num)),[0,0,0,1])
+ for(const a of order)assert(pool.slice(pageOf(pool,a.num)*6,pageOf(pool,a.num)*6+6).some(x=>x.num===a.num))
+ assert.equal(pageOf(pool,null),null)
+}
 
 let played=0,stopped=0,status
 const audio={paused:true,pause(){this.paused=true},play(){this.paused=false;return new Promise(()=>{})},load(){},removeAttribute(){}}

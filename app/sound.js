@@ -80,7 +80,7 @@ export function useVoice(music){
     const remaining=deadline-c.currentTime
     if(remaining<1)break
     prepare(i+2)
-    const duration=sample?65:Math.min(remaining,Math.max(7,text.length/9+2)/speed)
+    const duration=sample?65:Math.min(remaining,Math.max(3,remaining/(queue.length-i)),Math.max(7,text.length/9+2)/speed)
     const ok=await narrate(text,speed,duration,token,()=>{mark(num??null);if(sample)status('Дед читает фразу')})
     if(token!==seq.current)return
     mark(null)
@@ -136,9 +136,9 @@ export function useVoice(music){
   unlock()
   const token=seq.current
   duck(true)
-  narrate(text,speed,seconds/speed,token).catch(()=>false).then(ok=>{
+  narrate(text,speed,seconds/speed,token,()=>mark("air")).catch(()=>false).then(ok=>{
    if(token!==seq.current)return
-   duck(false)
+   mark(null);duck(false)
    if(!ok)onError?.()
   })
   return true

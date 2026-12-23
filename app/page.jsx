@@ -2,7 +2,7 @@
 import {request,listen} from './transport.js'
 const gamePath=new URL('./',location.href).pathname
 import {useState,useEffect,useRef} from 'react'
-import {Modes,Host,Meme,Gallery,Highlights} from './show.jsx'
+import {Modes,Host,useAnswerPage,Meme,Gallery,Highlights} from './show.jsx'
 import {modes} from '../lib/game.js'
 import {OddRound,Address} from './newyear.jsx'
 import {Cameo} from './ded.jsx'
@@ -52,9 +52,8 @@ function Round(props){
  return props.s.film?<Film {...props} Ranking={Ranking}/>:<StandardRound {...props}/>
 }
 function StandardRound({s,send,busy,voice,hold}){
- const [value,write]=useState(''),[part,setPart]=useState(0)
+ const [value,write]=useState(''),part=useAnswerPage(s,voice)
  const split=s.screen&&s.pool.length>6
- useEffect(()=>{if(!split||s.paused)return;let id=setInterval(()=>setPart(p=>1-p),s.stage==='vote'?7400:6900);return()=>clearInterval(id)},[split,s.stage,s.paused])
  const {stage:st,kind,screen:tv,drawing:draw}=s,show=st==='show',vote=st==='vote',caption=st==='caption',bet=st==='bet',court=kind==='court',portrait=kind==='portrait',chain=kind==='chain'
  const player=id=>s.players.find(p=>p.id===id),art=player(s.artist),mine=player(s.id)
  const count=s.players.filter(p=>p.ready).length,total=s.players.filter(p=>p.expected).length

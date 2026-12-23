@@ -3,7 +3,7 @@ import {useEffect,useState,useRef} from 'react'
 import {Square} from './square.jsx'
 import {Check,Drama,Mail} from 'lucide-react'
 import {opening,instructions} from './frost.js'
-import {Host} from './show.jsx'
+import {Host,useAnswerPage} from './show.jsx'
 
 function Pen({s,busy,send,max,placeholder}){
  const [value,set]=useState('')
@@ -20,12 +20,7 @@ function Progress({s}){
 export function OddRound({s,voice,hold,send,busy,Ranking}){
  const task=s.stage==='task',vote=s.stage==='vote',show=s.stage==='show',tv=s.screen
  const name=id=>s.players.find(p=>p.id===id)?.name
- const [group,select]=useState(0),pages=tv&&s.pool.length>6
- useEffect(()=>{
-  if(!pages||s.paused)return
-  const timer=setInterval(()=>select(x=>1-x),show?9000:7500)
-  return ()=>clearInterval(timer)
- },[pages,s.paused,show])
+ const group=useAnswerPage(s,voice),pages=tv&&s.pool.length>6
  const oddAnswer=s.pool.find(p=>p.author===s.oddId)
  return <section className={'round oddRound '+(task?'':'compact')}>
   <div className="roundtop"><span>{s.idx+1} / {s.length}</span><b>Не тот вопрос</b><span>{task?'Ответы':vote?'Голосование':'Разгадка'}</span></div>
@@ -62,7 +57,7 @@ function Studio({elapsed,total,active,s,voice,spoken}){
  const hand=360-6*Math.max(0,Math.ceil(total-elapsed)-4)%360
  return <div className={'studio '+(active?'onAir':'')}>
   <Square {...{s,voice,elapsed,spoken}} freeze={!active}/>
-  <div className="station"><i/> ПРЯМОЙ ЭФИР</div>
+  <div className="station"><i/> ПРЯМОЙ ЭФИР{active&&voice?.reading==="air"&&<span className="liveMeter" role="img" aria-label="Дед говорит"><i/><i/><i/></span>}</div>
   <svg className="towerClock" viewBox="0 0 110 110" aria-label="Новогодние часы">
    <circle cx="55" cy="55" r="52" stroke="#351637" strokeWidth="5" fill="#ffc149"/>
    <circle cx="55" cy="55" r="46" fill="#271856"/>

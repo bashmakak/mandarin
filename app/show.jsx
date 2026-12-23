@@ -6,9 +6,21 @@ import {Check,Volume2} from 'lucide-react'
 import {Face} from './cast.jsx'
 import {Pic} from './widgets.jsx'
 
-import {publicLines} from '../lib/narration.js'
+import {publicLines,pageOf} from '../lib/narration.js'
 import {modes} from '../lib/game.js'
 const name=(s,id)=>s.players.find(p=>p.id===id)?.name
+export function useAnswerPage(s,voice){
+ const [page,set]=useState(0)
+ const split=s.screen&&s.pool.length>6
+ const current=split?pageOf(s.pool,voice?.reading):null
+ useEffect(()=>{
+  if(!split||s.paused)return
+  if(current!==null){set(current);return}
+  const timer=setInterval(()=>set(p=>1-p),s.stage==='show'?8500:7300)
+  return ()=>clearInterval(timer)
+ },[split,current,s.stage,s.paused])
+ return current??page
+}
 export function Modes({mode,change,disabled}){
  return <div className="gameModes"><div className="propShelf" role="group" aria-label="Режим игры">{Object.entries(modes).map(([k,label])=>
   <button key={k} aria-pressed={mode===k} disabled={disabled} onClick={()=>change(k)}>
