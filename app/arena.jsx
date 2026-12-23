@@ -59,7 +59,8 @@ function Sound({voice,s,freeze}){
    const high=Math.max(0,...s.pool.map(a=>a.votes))
    const winners=s.pool.filter(a=>a.votes===high)
    const name=high&&winners.length===1?player(s,winners[0].author)?.name:null
-   voice.speak([high?'rim':'boing'],name,false,s)
+   const quip=high&&s.stage==='show'&&s.arena.format==='stand'&&s.comment
+   voice.speak([high?'rim':'boing',quip],quip?null:name,false,s)
   }
  },[freeze,voice.enabled])
  return null
@@ -98,7 +99,7 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
  {comic&&<Panel s={s}/>}
  {task&&format==='duel'&&<Master voice={voice} paused={freeze} speed={s.speed}/>}
  {task?(format!=='duel'&&<div className="cueCloud">{stand?'Микрофон ваш!':'…'}</div>):!pool.length?<b className="noLine">Никто не успел!</b>:
- <div className="acts">
+ <div className={pool.length>1&&award&&!tie?'acts decisive':'acts'}>
  {pool.map((a,i)=>{
   const win=!!award&&a.votes===high
   const letter=letters[read?line:i]
@@ -122,7 +123,7 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
 
 export function Ranking({s,hold}){
  const prior=s.players.slice().sort((a,b)=>b.previous-a.previous)
- const now=prior.slice().sort((a,b)=>b.points-a.points)
+ const now=s.players.slice().sort((a,b)=>b.points-a.points)
  const [time,update]=useState(0),clock=useRef(0)
  useEffect(()=>{
   if(hold||s.paused||clock.current>=3000)return

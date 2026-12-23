@@ -534,7 +534,7 @@
 .toon.office{background:#85babb}
 .toon .face{position:absolute;width:25%;height:70%;bottom:0;left:1%;filter:drop-shadow(0 4px #211337);animation:toonRock 1.3s infinite alternate ease-in-out}
 .toon .listener{left:auto;right:2%;height:54%;width:19%;animation-delay:-.61s;rotate:13deg}
-.wheel{position:absolute;bottom:-13%;width:19%;left:8%;aspect-ratio:1;border:clamp(9px,1vw,25px) solid #251f39;border-radius:50%}
+.wheel{position:absolute;bottom:-22%;width:min(17%,20vh);left:9%;aspect-ratio:1;border:clamp(9px,1vw,25px) solid #251f39;border-radius:50%}
 .comic .acts{padding:4vh 8% 12vh 11%}
 .comic .act{max-width:70%;animation:popFrost .36s both}
 .comic .cueCloud{margin-left:31%;width:41%}
@@ -565,6 +565,12 @@
 .race small{display:block;color:inherit;font:.58em Russo}
 .race strong{font-variant-numeric:tabular-nums}
 .final .race{--height:clamp(54px,7.6vh,86px)}
+@keyframes takeCenter{to{translate:var(--dx) var(--dy,0%)}}
+.duel .decisive .champion{--dx:57.53%;animation:takeCenter calc(.54s / var(--tempo)) calc(3.21s / var(--tempo)) cubic-bezier(.2,.8,.24,1.1) both}
+.duel .decisive .champion:nth-child(2){--dx:-57.53%}
+.duel.triple .decisive .champion:first-child{--dx:110.6%}
+.duel.triple .decisive .champion:nth-child(2){--dx:0%}
+.duel.triple .decisive .champion:nth-child(3){--dx:-110.6%}
 @media(max-width:800px){
  .shell .round.arena,.shell .round.podiumBreak{width:100%;gap:13px}
  .arenaTitle,.arena .applause{font-size:.9rem}
@@ -580,6 +586,14 @@
  .arena .versus{font-size:1.03rem;top:50%;translate:-50% -50%}
  .arena:is(.reveal,.show) .acts{padding-bottom:71px;gap:80px}
  .arena:is(.reveal,.show) .versus{display:none}
+ .arena.duel .acts.decisive{display:grid;grid-template-columns:100%;grid-auto-rows:1fr}
+ .duel .acts.decisive .champion{--dx:0%!important;--dy:calc(50% + 40px)}
+ .duel .acts.decisive .champion:nth-child(2){--dy:calc(-50% - 40px)}
+ .duel.triple .acts.decisive .champion:first-child{--dy:calc(100% + 80px)}
+ .duel.triple .acts.decisive .champion:nth-child(2){--dy:0%}
+ .duel.triple .acts.decisive .champion:nth-child(3){--dy:calc(-100% - 80px)}
+ .arena.duel.vote .acts:has(.versus){display:grid;grid-template-columns:100%;grid-auto-rows:1fr}
+ .arena .versus{margin-top:-4px}
  .arena .byline{font-size:.84rem;top:calc(100% + 17px)}
  .arena .byline .face{width:2.2em}
  .stand .emcee{height:19%;width:18%;left:77%}
@@ -591,7 +605,7 @@
  .comic .acts,.comic:is(.reveal,.show) .acts{padding:38px 9% 155px}
  .comic .toon .speaker{height:38%;width:35%;bottom:3%}
  .comic .toon .listener{height:32%;width:28%;bottom:3%}
- .comic .wheel{width:26%;bottom:-7%;left:10%}
+ .comic .wheel{width:min(24%,9vh);bottom:-12%;left:12%}
  .comic.task .cueCloud{min-height:52px;padding:.3em;margin-bottom:16%}
  .comic.task .toon .face{height:58%}
  .comic .likeLine button{padding:.6em .72em;font-size:.95rem}
