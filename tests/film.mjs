@@ -106,21 +106,22 @@ for(const [right,wrong,skipped] of [[1,2,1],[0,4,0],[4,0,0],[0,0,4],[3,1,0]]){
 }
 {
  const m=practice('Гость',3,'film')
+ m.command('jump',m.kinds.indexOf('battle'))
  const wait=m.step(1000*60*30)
  assert.equal(wait.stage,'upload')
  assert.equal(wait.answers,4)
  assert.equal(wait.due,0)
  m.command('send',null)
  assert.equal(m.step(2000).stage,'vote')
- for(const i of [2,3,4]){
-  m.command('jump',i)
+ for(const kind of ['remix','story','pixels']){
+  m.command('jump',m.kinds.indexOf(kind))
   assert.equal(m.step(600000).stage,'upload')
   const passed=m.command('send',null)
   assert.equal(passed.stage,'upload')
   assert.equal(passed.due,0)
   assert(!passed.eligible)
   m.step(6000)
-  assert.equal(m.step(2500).stage,i===4?'identify':'write')
+  assert.equal(m.step(2500).stage,kind==='pixels'?'identify':'write')
  }
 }
 console.log('Film OK')
