@@ -1,18 +1,20 @@
 import {media} from '../lib/media.js'
 'use client'
 import {useEffect,useState,useRef} from 'react'
-import {Drama,Camera,Pencil,Shuffle,MessagesSquare,Volume2} from 'lucide-react'
+import {Prop} from './props.jsx'
+import {Check,Volume2} from 'lucide-react'
 import {Face} from './cast.jsx'
 import {Pic} from './widgets.jsx'
 
+import {publicLines} from '../lib/narration.js'
 import {modes} from '../lib/game.js'
 const name=(s,id)=>s.players.find(p=>p.id===id)?.name
 export function Modes({mode,change,disabled}){
- const icons={odd:Drama,film:Camera,mix:Shuffle,art:Pencil,fun:MessagesSquare}
- return <div className="gameModes"><div className="times" role="group" aria-label="Режим игры">{Object.entries(modes).map(([k,label])=>{
-  const Icon=icons[k]
-  return <button key={k} className={mode===k?'chosen':''} aria-pressed={mode===k} disabled={disabled} onClick={()=>change(k)}><Icon/><b>{label}</b></button>
- })}</div><small>{{odd:'У одного игрока другой вопрос. Найдите его по ответам! В наборе 72 пары.',film:'Пять игр со снимками из ваших галерей. Фото видны участникам комнаты и на ТВ.',mix:'Шутки, рисунки, суд, вопросы и загадки',art:'Рисунки, фотороботы и цепочки с подписями',fun:'Шутки, мемы, суд и дубляж без рисования'}[mode]}</small></div>
+ return <div className="gameModes"><div className="propShelf" role="group" aria-label="Режим игры">{Object.entries(modes).map(([k,label])=>
+  <button key={k} aria-pressed={mode===k} disabled={disabled} onClick={()=>change(k)}>
+   <Prop kind={k}/><b>{label}</b>{mode===k&&<Check className="pickedMode" strokeWidth={4}/>}
+  </button>
+ )}</div><small>{{odd:'У одного из вас другой вопрос. Вычислите его по ответам.',film:'Пять игр с фото из галереи. Снимки увидят все в комнате.',mix:'Шутки, рисунки, квиз и вопросы с подвохом',art:'Рисуйте друг друга и подписывайте чужие шедевры',fun:'Придумывайте шутки, подписывайте мемы и озвучивайте героев'}[mode]}</small></div>
 }
 function cue(s){
  let st=s.stage
@@ -34,14 +36,16 @@ export function Host({s,voice,hold=false}){
  const leader=s.players.slice().sort((a,b)=>s.stage==='show'?b.gain-a.gain:b.points-a.points)[0]
  const pending=s.players.filter(p=>p.expected&&!p.ready)
  const top=s.stage==='show'&&leader?.gain>0&&!['court','chain','portrait','odd'].includes(s.kind)&&!s.opts&&s.pool?.[0]?.votes>s.pool?.[1]?.votes
- const salutation=late?pending[0]?.name:top||key==='nhost6'?leader?.name:null
- const liveName=top?[salutation,typeof s.pool[0].data==='string'?s.pool[0].data:''].join('. '):salutation
+ const salutation=late?pending[0]?.name:top?name(s,s.pool[0].author):key==='nhost6'?leader?.name:null
+ useEffect(()=>()=>voice.stop(),[])
  useEffect(()=>{voice.pause(!!(hold||s.paused))},[hold,s.paused])
  useEffect(()=>{
   if(!voice.enabled||s.paused||hold||last.current===s.turn)return
   last.current=s.turn;setLate(false)
   const sound=s.stage==='final'?'roll':s.stage==='show'?(leader.gain>0?'rim':'boing'):null
-  voice.speak([sound,s.stage==='task'&&s.double?'double':null,key],s.film&&s.stage==='upload'?s.question:s.levelTitle&&s.stage==='task'&&!s.artist?s.question:liveName)
+  const replies=publicLines(s)
+  const extra=replies.length?replies:(s.film&&s.stage==='upload'||s.levelTitle&&s.stage==='task'&&!s.artist&&s.kind!=='odd')?s.question:salutation
+  voice.speak([sound,s.stage==='task'&&s.double?'double':null,key],extra,false,s)
  },[s.turn,voice.enabled,hold,s.paused])
 
  useEffect(()=>{

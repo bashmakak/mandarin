@@ -8,12 +8,14 @@ function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 export function useVoice(music){
  const mouth=useRef(null),frost=useRef(null)
  const ctx=useRef(null),seq=useRef(0),last=useRef(null),talking=useRef(false),paused=useRef(false)
- const [enabled,set]=useState(true),[names,setNames]=useState(false),[error,fail]=useState('')
+ const [sampleState,status]=useState('')
+ const [reading,mark]=useState(null)
+ const [enabled,set]=useState(true),[names,setNames]=useState(true),[error,fail]=useState('')
  const [actor,pick]=useState('classic'),[preview,previewing]=useState(false)
  useEffect(()=>{
   try{
    set(localStorage.getItem('voice')!=='0')
-   setNames(localStorage.getItem('readNames')==='1')
+   setNames(localStorage.getItem('readNames')!=='0')
    pick(localStorage.getItem('narrator')==='santa'?'santa':'classic')
   }catch{}
   return ()=>{stop();frost.current?.dispose();frost.current=null;ctx.current?.close();ctx.current=null}
@@ -23,28 +25,37 @@ export function useVoice(music){
   try{
    if(!ctx.current)ctx.current=new (window.AudioContext||window.webkitAudioContext)()
    if(!paused.current&&ctx.current.state!=='running')ctx.current.resume().catch(()=>{})
-   fail('')
+   if(!talking.current&&ctx.current.state==='running')fail(e=>e.startsWith('Нажми')?'':e)
   }catch{fail('Озвучка недоступна в этом браузере')}
  }
  function stop(){
   mouth.current=null
-  seq.current++
+  seq.current++;mark(null);status('')
   if(last.current){last.current.stop();last.current=null}
   if(talking.current&&(window.speechSynthesis?.speaking||window.speechSynthesis?.pending))window.speechSynthesis.cancel()
   previewing(false);duck(false)
  }
- async function speak(keys,extra,sample=false){
+ async function speak(keys,extra,sample=false,round={}){
   stop()
   if(!enabled)return
   unlock()
   const c=ctx.current,token=seq.current
   if(!c||paused.current)return
+  const queue=names?(Array.isArray(extra)?extra:extra?[{text:extra}]:[]):[]
+  const speed=round.speed||1
+  const deadline=round.due?c.currentTime+Math.max(0,round.due-round.server)/1000/speed:Infinity
+  const prepare=i=>{if(queue[i])prepareAddress(queue[i].text)}
+  if(speed<=2){prepare(0);prepare(1)}
+  fail('')
+  if(sample&&queue.length)status('Загружаю голос…')
   previewing(sample);duck(true)
   try{
    for(let key of keys.filter(Boolean)){
     if(token!==seq.current)return
     const base=actor==='santa'&&!effects.has(key)?'santa/':'voice/'
-    const buffer=await c.decodeAudioData(await clip(base+key))
+    let buffer
+    try{buffer=await c.decodeAudioData(await clip(base+key))}
+    catch{if(token===seq.current&&!queue.length)fail('Не загрузилась запись диктора.');continue}
     if(token!==seq.current)return
     if(!paused.current&&c.state!=='running'){
      fail('Нажми «Прослушать», чтобы разрешить звук.')
@@ -63,17 +74,22 @@ export function useVoice(music){
     await new Promise(resolve=>{src.onended=resolve;src.start()})
     if(token===seq.current){last.current=null;mouth.current=null}
    }
-   if(token===seq.current&&extra&&names&&window.speechSynthesis){
-    const ru=window.speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ru'))
-    const v=ru.find(v=>/yuri|юрий|pavel|павел|dmitry|мужской/i.test(v.name))||ru[0]
-    if(v){
-     const u=new SpeechSynthesisUtterance(extra)
-     u.voice=v;u.lang='ru-RU';u.rate=1;u.pitch=actor==='santa'?.76:.9
-     await new Promise(resolve=>{u.onerror=u.onend=resolve;window.speechSynthesis.speak(u);setTimeout(resolve,11500)})
-    }
+   if(speed>2)return
+   for(let i=0;i<queue.length&&token===seq.current;i++){
+    const {num,text}=queue[i]
+    const remaining=deadline-c.currentTime
+    if(remaining<1)break
+    prepare(i+2)
+    const duration=sample?65:Math.min(remaining,Math.max(7,text.length/9+2)/speed)
+    const ok=await narrate(text,speed,duration,token,()=>{mark(num??null);if(sample)status('Дед читает фразу')})
+    if(token!==seq.current)return
+    mark(null)
+    if(sample)status(ok?'Фраза прочитана':'')
+    if(!ok){fail('Не удалось прочитать ответ. Проверь русский голос в настройках звука.');continue}
+    if(i+1<queue.length)await new Promise(resolve=>setTimeout(resolve,350/speed))
    }
   }catch{if(token===seq.current)fail('Не загрузился голос. Нажми «Прослушать» ещё раз.')}
-  finally{if(token===seq.current){previewing(false);duck(false)}}
+  finally{if(token===seq.current){mark(null);previewing(false);duck(false)}}
  }
  function pause(on){
   paused.current=on
@@ -92,55 +108,67 @@ export function useVoice(music){
   if(!text)return frost.current.warm()
   return frost.current.prepare(text)
  }
+ async function narrate(text,speed,seconds,token,onStart){
+  const c=ctx.current,start=c?.currentTime||0
+  let timer,buffer
+  if(c){
+   const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),Math.max(200,Math.min(seconds>50?35000:8000,seconds*550)))})
+   try{buffer=await Promise.race([prepareAddress(text),timeout])}
+   finally{clearTimeout(timer)}
+  }
+  if(token!==seq.current)return false
+  const slot=seconds-((c?.currentTime||0)-start)-.24
+  if(slot<=0)return false
+  if(buffer&&(paused.current||c.state==='running')){
+   return new Promise(resolve=>{
+    last.current=playLine(c,buffer,slot,speed,actor,mouth,()=>{
+     if(token===seq.current){mouth.current=null;last.current=null}
+     resolve(true)
+    })
+    onStart?.()
+   })
+  }
+  return systemVoice(text,speed,token,onStart)
+ }
  function readAddress(text,speed=1,onError,seconds=10){
   stop()
   if(!enabled)return false
   unlock()
-  const token=seq.current,c=ctx.current
-  const started=performance.now()
-  if(!c)return systemVoice(text,speed,onError)
+  const token=seq.current
   duck(true)
-  let timer
-  const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),Math.min(4200,seconds*400/speed))})
-  Promise.race([prepareAddress(text),timeout]).then(buffer=>{
-   clearTimeout(timer)
+  narrate(text,speed,seconds/speed,token).catch(()=>false).then(ok=>{
    if(token!==seq.current)return
-   if(!buffer||(!paused.current&&c.state!=='running')){
-    if(!systemVoice(text,speed,onError)){duck(false);onError?.()}
-    return
-   }
-   const slot=(seconds-.45)/speed-(performance.now()-started)/1000
-   last.current=playLine(c,buffer,slot,speed,actor,mouth,()=>{
-    if(token===seq.current){mouth.current=null;last.current=null;duck(false)}
-   })
-  }).catch(()=>{if(token===seq.current){duck(false);onError?.()}})
+   duck(false)
+   if(!ok)onError?.()
+  })
   return true
  }
- function systemVoice(text,speed,onError){
+ function systemVoice(text,speed,token,onStart){
   const engine=window.speechSynthesis
-  if(!enabled||!engine||!window.SpeechSynthesisUtterance)return false
-  const voices=engine.getVoices()
-  const ru=voices.filter(v=>/^ru/i.test(v.lang))
-  if(voices.length&&!ru.length)return false
-  const voice=ru.find(v=>/yuri|юрий|pavel|павел|dmitry|мужской/i.test(v.name))||ru[0]
+  if(!engine||!window.SpeechSynthesisUtterance)return false
+  const ru=engine.getVoices().filter(v=>v.localService&&/^ru/i.test(v.lang))
+  if(!ru.length)return false
   const u=new SpeechSynthesisUtterance(text)
-  if(voice)u.voice=voice
+  u.voice=ru.find(v=>/yuri|юрий|pavel|павел|dmitry|мужской/i.test(v.name))||ru[0]
   u.lang='ru-RU';u.rate=Math.min(speed,2);u.pitch=actor==='santa'?.73:.9
-  const token=seq.current
-  let beat=0
-  const watchdog=setTimeout(()=>{
-   if(token===seq.current&&!paused.current&&!beat){stop();onError?.()}
-  },1800)
-  u.onstart=()=>{if(token===seq.current){
-   clearTimeout(watchdog)
-   beat=performance.now()
-   mouth.current=()=>{const t=performance.now()-beat;return (.46+.45*Math.sin(.033*speed*t))*(.84+.16*Math.cos(.015*t))}
-  }}
-  u.onboundary=()=>{beat=performance.now()}
-  u.onerror=()=>{clearTimeout(watchdog);if(token===seq.current){mouth.current=null;duck(false);onError?.()}}
-  u.onend=()=>{clearTimeout(watchdog);if(token===seq.current){mouth.current=null;duck(false)}}
-  duck(true)
-  try{engine.speak(u);return true}catch{clearTimeout(watchdog);duck(false);return false}
+  return new Promise(resolve=>{
+   let beat=0
+   function finish(ok){
+    clearTimeout(watchdog)
+    if(token===seq.current)mouth.current=null
+    resolve(ok)
+   }
+   const watchdog=setTimeout(()=>{if(token===seq.current&&!paused.current){engine.cancel();finish(false)}},2400)
+   u.onstart=()=>{if(token===seq.current){
+    clearTimeout(watchdog);onStart?.()
+    beat=performance.now()
+    mouth.current=()=>{const t=performance.now()-beat;return (.46+.45*Math.sin(.033*speed*t))*(.84+.16*Math.cos(.015*t))}
+   }}
+   u.onboundary=()=>{beat=performance.now()}
+   u.onerror=()=>finish(false)
+   u.onend=()=>finish(true)
+   try{engine.speak(u)}catch{finish(false)}
+  })
  }
  function chime(level){
   const c=ctx.current
@@ -155,11 +183,12 @@ export function useVoice(music){
   }
   return ()=>bells.forEach(b=>b.stop())
  }
- return {mouth,unlock,stop,speak,prepareAddress,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
+ return {sampleState,reading,mouth,unlock,stop,speak,prepareAddress,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
   lines:actor==='santa'?santaLines:lines,
   title:narrators.find(n=>n.id===actor).title,
+  tryLine(text){if(preview)stop();else speak([],text,true)},
   listen(){if(preview)stop();else speak(['test'],null,true)},
   toggle(){stop();if(!enabled)unlock();set(!enabled);save('voice',enabled?'0':'1')},
-  toggleNames(){if(names&&window.speechSynthesis?.speaking)window.speechSynthesis.cancel();setNames(!names);save('readNames',names?'0':'1')}
+  toggleNames(){stop();setNames(!names);save('readNames',names?'0':'1')}
  }
 }

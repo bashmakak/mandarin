@@ -1,0 +1,82 @@
+/* Painted signs, a turntable, and a strip of numbered rehearsal tickets. */
+.shell{--ink:#221330;--paper:#fff6dd;--sun:#ffda3e}
+.practice-home>h1,.shade aside:has(.roundlist) h2,.soundPanel h2{
+ font:400 clamp(1.95rem,4vw,2.8rem)/1.08 Russo;letter-spacing:-.03em;color:var(--sun);
+ -webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;text-shadow:0 .075em #fb7835,0 .14em var(--ink);transform:rotate(-2deg)
+}
+.practice-home>p{font-size:1rem}
+.phone .practice-home{width:min(100%,660px);gap:16px}
+.practice-home .test-team{max-width:510px}
+.practice-home .test-team .face{width:min(100%,9.5vh);filter:drop-shadow(0 4px var(--ink))}
+.practice-home .test-team>div:nth-child(even) .face{rotate:7deg}
+.practice-home .test-team>div:nth-child(odd) .face{rotate:-6deg}
+.tryActions{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-bottom:8px}
+.tryActions .primary,.tryActions .roundselect{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;font:1.04rem Russo;border:3px solid var(--ink);border-radius:18px;padding:10px 6px}
+.tryActions .roundselect{background:#75eddf;color:var(--ink);box-shadow:0 4px #3394ae,0 7px var(--ink)}
+.tryActions button:active{transform:translateY(4px);box-shadow:0 3px var(--ink)}
+.practice-home .speed{border:3px solid var(--ink);border-radius:15px;background:#1f123c}
+.practice-home .speed button{border-radius:10px}
+.propShelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px 10px;width:100%;margin:5px 0}
+.propShelf button{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px;position:relative;
+ min-width:0;background:#593ba4;border:3px solid var(--ink);box-shadow:inset 0 3px #8962d8,0 4px #311b61,0 7px var(--ink);border-radius:17px}
+.propShelf button:nth-child(n+4){grid-column:span 3}
+.propShelf button[aria-pressed=true]{color:var(--ink);background:var(--sun);box-shadow:inset 0 3px #ffef98,0 4px #ec832d,0 7px var(--ink)}
+.propShelf button b{font:clamp(.85rem,1.3vw,1.02rem)/1.1 Russo}
+.propShelf .prop{width:clamp(34px,3.8vw,50px);flex:none;transition:transform .18s}
+.propShelf .pickedMode{position:absolute;right:-6px;top:-9px;color:var(--ink);background:#69f2c0;border:2px solid var(--ink);width:23px;height:23px;border-radius:50%;padding:2px;rotate:7deg}
+.propShelf button:hover:not(:disabled) .prop,.propShelf button:focus-visible .prop{transform:scale(1.16) rotate(-8deg)}
+.gameModes{gap:14px;container-type:inline-size}
+.gameModes small{color:#f3eaff;text-align:center;line-height:1.25}
+@container(max-width:560px){
+ .propShelf{gap:11px 8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .propShelf button,.propShelf button:nth-child(n+4){grid-column:span 1;gap:2px;min-height:47px}
+ .propShelf button:last-child{grid-column:1/-1}
+ .propShelf button b{font-size:clamp(.78rem,4.3cqw,1rem)}
+ .propShelf .prop{width:clamp(26px,9cqw,42px)}
+}
+.gameModes+.times button{border:3px solid var(--ink);background:#35216b;box-shadow:0 4px var(--ink);border-radius:12px;padding:8px 2px}
+.gameModes+.times .chosen{background:var(--paper);color:var(--ink)}
+.gameModes+.times .chosen small{color:#5d3863}
+.shade aside:has(.roundlist),.shade aside:has(.soundPanel){padding:20px;gap:12px;width:min(100%,550px);border:4px solid var(--ink);background:#503296;box-shadow:inset 0 5px #7552bd,0 6px #331966,0 10px var(--ink)}
+.shade aside:has(.roundlist) h2,.soundPanel h2{font-size:1.85rem;text-align:center;padding:0 30px 6px}
+.shade aside .close{background:#ff5966;border:3px solid var(--ink);box-shadow:0 3px var(--ink);width:38px;height:38px;z-index:2}
+.shade aside .roundlist{gap:5px;padding:4px;max-height:60dvh;scrollbar-color:#ffc944 #321b66}
+.roundlist .track{display:flex;align-items:center;gap:10px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:4px 8px;font-size:1rem}
+.roundlist .track b{width:2.1em;border-right:2px dashed #bb896c;text-align:center;line-height:2;padding-right:6px;flex-shrink:0;color:#9e394c}
+.roundlist .track .prop{width:34px;flex:none}
+.roundlist .track:is(.chosen,:hover,:focus-visible){background:var(--sun)}
+.roundlist .track.encore{background:#83f2d4;justify-content:center}
+.roundlist .encore .face{width:40px;margin:0}
+.soundPanel section{border:3px solid var(--ink);background:#342067;box-shadow:0 3px var(--ink);gap:11px}
+.soundPanel .turntable{background:#b73352;box-shadow:inset 0 4px #ff6a76,0 3px var(--ink)}
+.soundPanel .audioSwitch i{border:2px solid var(--ink);box-shadow:0 2px var(--ink)}
+.soundPanel .audioSwitch i:before{left:2px;top:2px}
+.soundPanel .audioSwitch span{color:white;font-weight:800;font-size:.88rem}
+.playlistRow select{background:var(--paper);color:var(--ink);font-weight:850;font-size:.94rem;border:3px solid var(--ink);border-radius:12px}
+.playlistRow .circle{border:3px solid var(--ink);background:var(--sun);color:var(--ink);box-shadow:0 3px var(--ink);flex:none}
+.record{width:56px;flex:none}.spinning{animation:recordTurn 4s linear infinite}
+@keyframes recordTurn{to{transform:rotate(360deg)}}
+.soundPanel .actors button{gap:4px;justify-content:center;align-items:center;background:#583ca1;border:3px solid var(--ink);padding:8px 3px;text-align:center}
+.soundPanel .actors button b{font-size:.92rem;padding:0}
+.soundPanel .actors span svg{position:static;width:60px;height:60px;display:block}
+.soundPanel .actors button[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
+.soundPanel .actors button[aria-pressed=true] b,.soundPanel .actors button>svg{color:var(--ink)}
+.soundPanel .audition{border:3px solid var(--ink);box-shadow:0 3px var(--ink);width:100%;padding:9px}
+.soundPanel .reader{font: .97rem Nun;font-weight:800;justify-content:flex-start;cursor:pointer}
+.soundPanel details summary{color:#fff3da;font-weight:800}
+.soundPanel .sampleText textarea{width:100%;max-width:none;min-height:78px;margin:9px 0;padding:10px;border:2px solid var(--ink);color:var(--ink);background:var(--paper);font:1rem Nun}
+.soundPanel .sampleText button{background:#81f1dc}
+.pool button[data-reading=true]{outline:4px solid #6affd7;outline-offset:1px}
+.pool button[data-reading=true]>b:first-child{background:#6affd7;color:#241337}
+@media(max-width:520px),(max-height:730px){
+ .shade aside:has(.roundlist),.shade aside:has(.soundPanel){padding:15px 10px}
+ .shade aside:has(.roundlist) h2,.soundPanel h2{font-size:1.5rem;padding:5px 29px}
+ .soundPanel section{padding:10px;gap:8px}.soundPanel .actors span svg{width:47px;height:47px}
+ .soundPanel .actors button b{font-size:.85rem}
+ .record{width:39px}.playlistRow{gap:6px}.playlistRow select{padding:8px 4px}
+ .roundlist .track{font-size:.9rem;gap:6px}
+ .phone .practice-home{gap:13px}.tryActions{gap:7px}.tryActions .primary,.tryActions .roundselect{font-size:.91rem;min-height:49px;gap:4px}
+ .tryActions button svg{width:17px}
+}
+@media(max-width:365px){.tryActions button svg{display:none}.propShelf button b{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){.record.spinning{animation:none}}

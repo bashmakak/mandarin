@@ -1,4 +1,6 @@
 'use client'
+import {Record} from './props.jsx'
+import {Face,SantaBot} from './cast.jsx'
 import {useVoice,narrators} from './sound.js'
 import {useRef,useState,useEffect} from 'react'
 import {Undo2,Trash2,Eraser,Check,Pause,Play,SkipForward,Volume2,Mic,Music2,AudioLines} from 'lucide-react'
@@ -9,9 +11,10 @@ function AudioSwitch({name,on,toggle,icon}){
   {icon}{name}<span aria-hidden="true">{on?'Вкл':'Выкл'}</span><i/>
  </button>
 }
-export function useMusic(active){
- const player=useRef(null),[state,set]=useState({playing:false,volume:.26,enabled:true,index:0})
+export function useMusic(active,warm){
+ const player=useRef(null),[state,set]=useState({playing:false,volume:.38,enabled:true,index:0})
  const voice=useVoice(player)
+ const [example,edit]=useState('Алло, это Дед Мороз. А вы точно заказали сорок килограммов горошка?')
  voice.musicOn=state.enabled&&state.volume>0
  voice.musicLevel=state.volume
  voice.startAir=()=>{const old=state.index;player.current?.select(4);return ()=>player.current?.select(old)}
@@ -30,20 +33,24 @@ export function useMusic(active){
   if(!allowed){voice.stop();return}
   // Touch release covers iOS. The same handlers allow recovery after a call or interruption.
   function resume(e){
-   if(e.target?.closest?.('[data-quiet]'))return
+   if(e.target?.closest?.('[data-quiet]')||document.hidden)return
    p.retry()
    voice.unlock()
   }
-  const events=['pointerdown','touchend','click','keydown','pageshow']
+  const events=['pointerdown','pointerup','touchend','click','keydown','keyup','pageshow','focus']
   events.forEach(event=>window.addEventListener(event,resume,{capture:true,passive:true}))
-  return ()=>events.forEach(event=>window.removeEventListener(event,resume,true))
+  document.addEventListener('visibilitychange',resume)
+  return ()=>{events.forEach(event=>window.removeEventListener(event,resume,true));document.removeEventListener('visibilitychange',resume)}
  },[active])
+ useEffect(()=>{
+  if(warm&&voice.enabled&&voice.names)voice.prepareAddress()
+ },[warm,voice.enabled,voice.names])
  function dialog(){
   return <div className="soundPanel">
-   <h2>Настройки звука</h2>
-   <section>
+   <h2>Звук</h2>
+   <section className="turntable">
     <AudioSwitch name="Музыка" icon={<Music2/>} on={enabled} toggle={()=>player.current.enable(!enabled)}/>
-    <div className="playlistRow">
+    <div className="playlistRow"><Record playing={playing&&enabled&&volume>0}/>
      <select disabled={!enabled} aria-label="Трек" value={index} onChange={e=>player.current.select(+e.target.value)}>
       {songs.map((song,i)=><option value={i} key={song}>{song}</option>)}
      </select>
@@ -56,22 +63,26 @@ export function useMusic(active){
     <AudioSwitch name="Диктор" icon={<Mic/>} on={voice.enabled} toggle={voice.toggle}/>
     <div role="group" aria-label="Голос озвучки" className="actors">{narrators.map(n=>
      <button key={n.id} aria-pressed={voice.actor===n.id} onClick={()=>voice.select(n.id)}>
-      <b>{n.title}</b><small>{n.style}</small>{voice.actor===n.id&&<Check size={18}/>}
+      <span aria-hidden="true">{n.id==="classic"?<Face n={0}/>:<SantaBot/>}</span><b>{n.title}</b>{voice.actor===n.id&&<Check size={18}/>}
      </button>)}</div>
     <button className="audition" disabled={!voice.enabled} onClick={voice.listen}>{voice.preview?<Pause size={17}/>:<Play size={17}/>} {voice.preview?'Остановить пример':'Прослушать голос'}</button>
-    <small>Реплики Деда озвучиваются на этом устройстве. При первом запуске загрузится голосовая модель.</small>
+    <label className="reader"><input type="checkbox" disabled={!voice.enabled} checked={voice.names} onChange={voice.toggleNames}/> Читать ответы, подписи и ники</label>
+    {voice.enabled&&voice.names&&<details className="sampleText"><summary onClick={()=>voice.prepareAddress()}>Проверить на своей фразе</summary>
+     <textarea aria-label="Фраза для диктора" value={example} maxLength={96} onChange={e=>edit(e.target.value)}/>
+     <button className="audition" disabled={!example.trim()} onClick={()=>voice.tryLine(example.trim())}>{voice.preview?'Остановить':'Прочитать вслух'}</button>
+     <small role="status">{voice.sampleState}</small>
+    </details>}
     {voice.error&&<small role="alert">{voice.error}</small>}
-    <label className="reader"><input type="checkbox" disabled={!voice.enabled} checked={voice.names} onChange={voice.toggleNames}/> Читать ники и лучшие шутки русским голосом устройства, если он доступен</label>
    </section>
    <details><summary>Музыка и озвучка</summary><small>Kevin MacLeod · <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noreferrer">incompetech.com</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Записи сжаты для сайта.<br/>Голоса · <a href="https://github.com/snakers4/silero-models">Silero v5_ru</a> · синтез, обработка тембра и громкости · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</small></details>
   </div>
  }
  function settings(open){
-  return <button className={'circle mixer'+(blocked?' soundLocked':'')} aria-label="Настройки звука" title={blocked?'Нажми для запуска музыки и настройки звука':'Настройки звука'} onClick={open}>
+  return <button className={'circle mixer'+(blocked?' soundLocked':'')} aria-label="Настройки звука" title={blocked?'Коснись экрана для звука':playing&&enabled&&volume?'Сейчас играет '+songs[index]:'Настройки звука'} onClick={open}>
    <AudioLines/>{playing&&enabled&&volume>0&&<i/>}
   </button>
  }
- return {settings,dialog,voice}
+ return {settings,dialog,voice,blocked:blocked&&enabled&&volume>0}
 }
 export function QR({url}){
  const [path,put]=useState(null)

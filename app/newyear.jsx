@@ -49,7 +49,7 @@ export function OddRound({s,voice,hold,send,busy,Ranking}){
   </>}
   {pages&&<span className="part">Ответы {group*6+1}–{Math.min(s.pool.length,group*6+6)} из {s.pool.length}</span>}
   {!task&&s.pool.length>0&&<div className={'pool '+(s.pool.length<5?'few':'')}>{(pages?s.pool.slice(group*6,group*6+6):s.pool).map(a=>
-   <button key={a.num} disabled={!vote||s.sent||tv||busy||a.mine} className={show?(a.author===s.oddId?'winner':''):a.mine?'ours':s.mine===a.num?'picked':''} onClick={()=>send(a.num)}>
+   <button key={a.num} data-reading={voice?.reading===a.num||undefined} disabled={!vote||s.sent||tv||busy||a.mine} className={show?(a.author===s.oddId?'winner':''):a.mine?'ours':s.mine===a.num?'picked':''} onClick={()=>send(a.num)}>
     <b>{a.num+1}</b><span>{a.data}</span>{show?<small>{name(a.author)} · голосов {a.votes}</small>:a.mine&&<small>Твой ответ</small>}
    </button>)}</div>}
   {vote&&s.sent&&<div className="accepted"><Check/>Голос принят</div>}

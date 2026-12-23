@@ -4,6 +4,7 @@ import {RefreshCw,Pause,Play,LogOut,SkipForward,List,X} from 'lucide-react'
 import {practice} from '../lib/practice.js'
 import {Host,Modes,VoiceTest,Highlights} from './show.jsx'
 import {Cameo} from './ded.jsx'
+import {Prop} from './props.jsx'
 import {Face} from './cast.jsx'
 
 export default function Practice({initialMode='mix',level,name,icon,exit,music,Round,Ranking,Timer,Confetti,types}){
@@ -43,16 +44,16 @@ export default function Practice({initialMode='mix',level,name,icon,exit,music,R
  </header>
  {!started?<main className="practice-home">
  <h1>{level?.title||'Игра с ботами'}</h1>
- <p>Ты и четыре бота. Раундов в тесте · {v.length}</p>
+ <p>Ты и четыре бота · {v.length} {v.length===1?"раунд":[2,3,4].includes(v.length)?"раунда":"раундов"}</p>
  {level?<small>Пробная партия · ответы ботов условные</small>:<Modes mode={v.mode} change={mode=>{const speed=v.speed;model.current=practice(name,icon,mode);cmd('speed',speed)}}/>}
  {v.mode==='film'&&<small>В тесте фото остаются на устройстве. Боты используют примеры из игры. В трёх последних раундах ты выбираешь фото или передаёшь ход боту.</small>}
  <div className="test-team">{v.players.map((p,i)=><div key={p.id}><Face n={p.icon}/><span>{i?p.name:'Ты'}</span></div>)}</div>
  <div className="testsettings"><span>Скорость таймера</span>{speeds}</div>
  {initialMode==='address'&&<button className="primary" onClick={()=>play(v.length)}><Play/>Начать обращение</button>}
- <button className={initialMode==='address'?'roundselect':'primary'} onClick={()=>play(0)}><Play/>Начать тест</button>
- <button className="roundselect" onClick={()=>open('rounds')}><List/>Выбрать раунд</button>
- {initialMode!=='address'&&<button className="showlink" onClick={()=>play(v.length)}>Проверить новогоднее обращение</button>}
- <VoiceTest voice={music.voice}/><small>Боты сами отвечают, рисуют и голосуют. Комната для друзей не создаётся.</small>
+ <div className="tryActions"><button className={initialMode==='address'?'roundselect':'primary'} onClick={()=>play(0)}><Play/>Начать тест</button>
+ <button className="roundselect" onClick={()=>open('rounds')}><List/>Выбрать раунд</button></div>
+ {initialMode!=='address'&&<button className="showlink" onClick={()=>play(v.length)}>Новогоднее обращение</button>}
+ <VoiceTest voice={music.voice}/>
  </main>:final?<main className="final"><Confetti/><Cameo s={v} voice={music.voice} spot="champion"/><h1>Тест завершён!</h1><Host s={v} voice={music.voice}/><Highlights s={v}/><Ranking s={v}/>{v.canReplay&&<button className="roundselect" onClick={()=>cmd('replay')}>Повторить обращение</button>}<button className="roundselect" onClick={()=>{music.voice.stop();start(false)}}>{level?'К началу теста':'Сменить режим'}</button>
  <button className="primary" onClick={()=>{model.current=practice(name,icon,v.mode,level);model.current.command('speed',v.speed);play(0)}}>Сыграть ещё раз</button>
  <button className="roundselect" onClick={()=>open('rounds')}>Выбрать раунд</button><button className="showlink" onClick={exit}>{level?'К уровням':'В главное меню'}</button></main>:
@@ -72,7 +73,7 @@ export default function Practice({initialMode='mix',level,name,icon,exit,music,R
  {panel&&<button className="circle close" aria-label="Закрыть" onClick={()=>open('')}><X/></button>}
  {panel==='music'?music.dialog():panel==='exit'?<><h2>Выйти из теста?</h2><p>Результаты пробной партии не сохранятся.</p><button className="primary" onClick={exit}>{level?'К уровням':'В главное меню'}</button><button className="roundselect" onClick={()=>open('')}>Остаться</button></>:panel==='rounds'?<>
  <h2>Выбери раунд</h2>{started&&<button className="roundselect" onClick={()=>{music.voice.stop();music.voice.pause(false);start(false);open('')}}>{level?'К началу теста':'Сменить режим'}</button>}<small>{started?'Тест начнётся с выбранного раунда. Очки обнулятся.':'После него игра продолжится по порядку.'}</small>
- <div className="roundlist">{model.current.kinds.map((kind,i)=><button key={i} className={'track '+(started&&i===v.idx?'chosen':'')} onClick={()=>play(i)}>{i+1}. {i===v.length-1?'Финал · ':''}{types[kind]}</button>)}<button className="track" onClick={()=>play(v.length)}>Новогоднее обращение</button></div>
+ <div className="roundlist">{model.current.kinds.map((kind,i)=><button key={i} className={'track '+(started&&i===v.idx?'chosen':'')} onClick={()=>play(i)}><b>{i+1}</b><Prop kind={kind}/><span>{i===v.length-1?'Финал · ':''}{types[kind]}</span></button>)}<button className="track encore" onClick={()=>play(v.length)}><Face n={0}/>Новогоднее обращение</button></div>
  </>:<><h2>Пауза на мандарины</h2><Face n={3}/><button className="primary" onClick={()=>cmd('pause')}>Продолжить</button></>}
  </aside></div>}
  </>

@@ -130,7 +130,7 @@ export default function Film({s,auth,busy,send,voice,hold,Ranking}){
   {guess&&!tv&&s.eligible&&<div className="filmNames">{s.players.filter(p=>!whose||p.id!==s.id).map(p=><button key={p.id} disabled={!can} aria-pressed={s.mine===p.id} onClick={()=>send(p.id)}><Face n={p.icon}/>{p.name}</button>)}</div>}
   {st==='write'&&!tv&&!s.sent&&s.eligible&&<form className="answer" onSubmit={e=>{e.preventDefault();if(can&&value.trim())send(value)}}><textarea value={value} onChange={e=>write(e.target.value)} placeholder={story?'Что тут произошло?':'Твоя подпись…'} maxLength={96}/><small>{value.length} / 96</small><button className="primary" disabled={!can||!value.trim()}>Отправить</button></form>}
   {split&&<span className="part">{page*6+1}–{Math.min(s.pool.length,page*6+6)} из {s.pool.length}</span>}
-  {!!s.pool.length&&<div className="pool filmPool">{(split?s.pool.slice(page*6,page*6+6):s.pool).map(a=><button key={a.num} disabled={!can||!vote||a.mine} className={vote?s.mine===a.num?'picked':a.mine?'ours':'':(story?a.author===s.by:a.votes&&a.votes===s.pool[0].votes)?'winner':''} onClick={()=>send(a.num)}>
+  {!!s.pool.length&&<div className="pool filmPool">{(split?s.pool.slice(page*6,page*6+6):s.pool).map(a=><button key={a.num} data-reading={voice?.reading===a.num||undefined} disabled={!can||!vote||a.mine} className={vote?s.mine===a.num?'picked':a.mine?'ours':'':(story?a.author===s.by:a.votes&&a.votes===s.pool[0].votes)?'winner':''} onClick={()=>send(a.num)}>
    <b>{a.num+1}</b>{a.frame?<Frame id={a.frame} {...{s,auth}}/>:<span>{a.data}</span>}
    {vote&&a.mine&&<small>Твоя работа</small>}{show&&<small>{story&&a.author===s.by?'Правда · ':''}{name(a.author)} · {a.votes} ♥</small>}
   </button>)}</div>}

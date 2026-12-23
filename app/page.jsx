@@ -97,7 +97,7 @@ function StandardRound({s,send,busy,voice,hold}){
  {split&&<span className="part">Работы {part*6+1}–{Math.min(s.pool.length,part*6+6)} из {s.pool.length}</span>}
  {show&&art&&s.pic&&<p>Художник — {art.name} · +200</p>}
  {s.opts&&<div className="opts">{s.opts.map((v,i)=><button key={i} className={(show&&i===s.correct?'correct ':'')+(s.mine===i?'picked ':'')+(show&&s.mine===i&&i!==s.correct?'wrong':'')} disabled={!can||show} onClick={()=>send(i)}><b>{'АБВГ'[i]}</b>{v}{show&&i===s.correct&&<Check/>}</button>)}</div>}
- {poolVisible&&s.pool.length>0&&<div className={'pool '+(kind==='draw'||portrait?'pics ':'')+(s.photo?'memes ':'')+(s.pool.length<=4?'few':'')}>{(split?s.pool.slice(6*part,6*part+6):s.pool).map((a,i)=><button key={a.num} disabled={!vote||!can||a.mine} className={(vote&&a.mine?'ours ':'')+(vote&&s.mine===a.num?'picked ':'')+(show&&a.votes&&a.votes===s.pool[0].votes?'winner':'')} onClick={()=>send(a.num)}>
+ {poolVisible&&s.pool.length>0&&<div className={'pool '+(kind==='draw'||portrait?'pics ':'')+(s.photo?'memes ':'')+(s.pool.length<=4?'few':'')}>{(split?s.pool.slice(6*part,6*part+6):s.pool).map((a,i)=><button key={a.num} data-reading={voice?.reading===a.num||undefined} disabled={!vote||!can||a.mine} className={(vote&&a.mine?'ours ':'')+(vote&&s.mine===a.num?'picked ':'')+(show&&a.votes&&a.votes===s.pool[0].votes?'winner':'')} onClick={()=>send(a.num)}>
  <b>{a.num+1}</b>{s.photo?<Meme id={s.photo} caption={a.data}/>:typeof a.data==='string'?<span>{a.data}</span>:<Pic data={a.data}/>}
  {a.mine&&vote&&<small>Твоя работа</small>}{show&&<small className="unmask" style={{animationDelay:i*.32+'s'}}>{player(a.author)?.name}{!portrait&&!court?' · ♥ '+a.votes:''}</small>}</button>)}</div>}
  {controls&&s.eligible&&<div className="opts">{controls.map(([label,id])=><button key={id} disabled={!can} className={s.mine===id?'picked':''} onClick={()=>send(id)}>{label}</button>)}</div>}
@@ -115,7 +115,7 @@ export default function Game(){
  function openLibrary(){warn('');openLevels(true)}
  function leaveTrial(){setTrial(null);page('home');openLibrary();music.voice.stop();music.voice.pause(false)}
  const [s,set]=useState(null),[mode,page]=useState('home'),[code,enter]=useState(''),[name,nick]=useState(''),[icon,choose]=useState(0),[modal,pop]=useState(''),[error,warn]=useState(''),[offline,signal]=useState(false),[busy,wait]=useState(false),[full,expand]=useState(false)
- const ref=useRef(null),keys=useRef(null),off=useRef(0),music=useMusic(s?!!s.screen:mode!=='join'),old=useRef(null),selecting=s?.stage==='upload',playing=!!s?.due||selecting
+ const ref=useRef(null),keys=useRef(null),off=useRef(0),music=useMusic(s?!!s.screen:mode!=='join',!!s?.screen||mode==='test'),old=useRef(null),selecting=s?.stage==='upload',playing=!!s?.due||selecting
  function setRoom(v){ref.current=v;set(v)}
  function home(){
   openLevels(false);setTrial(null);setPracticeMode('mix');keys.current=null;setRoom(null);page('home');enter('');pop('');warn('');signal(false);music.voice.stop();music.voice.pause(false);history.replaceState(null,'',gamePath)
@@ -247,7 +247,7 @@ export default function Game(){
  <div className="actions"><button disabled={busy} className="primary" onClick={()=>perform('create')}><TV/>Создать комнату</button>
  <button className="secondary" data-quiet onClick={()=>page('join')}><Smartphone/>Войти по коду</button></div>
  <div className="altModes"><button className="menuChoice" disabled={busy} onClick={openLibrary}><LevelCards/>Мои уровни</button><button className="menuChoice" disabled={busy} onClick={()=>{page('test');history.replaceState(null,'',gamePath+'?test=1')}}><SantaBot/>Игра с ботами</button></div>
- <small>3–12 игроков  ·  5 режимов</small></div>
+ <small>{music.blocked?'Коснись экрана, чтобы заиграла музыка':'3–12 игроков  ·  5 режимов'}</small></div>
  </main>}
  {!s&&mode==='load'&&<main><h2>Подключаемся…</h2></main>}
  {!s&&mode==='join'&&<main className="join">

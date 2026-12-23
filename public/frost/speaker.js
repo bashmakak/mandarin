@@ -6,11 +6,11 @@ const files={
 }
 const base='https://xvebsksgsxgiydtpxqtv.supabase.co/storage/v1/object/public/mandarin-media/frost/'
 async function load(path) {
- if(Object.hasOwn(files,path)){
+ if(Object.prototype.hasOwnProperty.call(files,path)){
   const [name,hash]=files[path]
   for(const registry of ['https://cdn.jsdelivr.net/npm/','https://unpkg.com/']){
    try{
-    const r=await fetch(registry+name,{signal:AbortSignal.timeout(20000)})
+    const r=await fetch(registry+name,{signal:AbortSignal.timeout?.(15000)})
     if(!r.ok)continue
     const bytes=await r.arrayBuffer()
     const digest=await crypto.subtle.digest('SHA-256',bytes)
@@ -19,7 +19,12 @@ async function load(path) {
   }
   throw Error('voice module unavailable')
  }
- const response=await fetch(base+path)
+ let response
+ for(let attempt=0;attempt<2;attempt++){
+  try{response=await fetch(base+path,{signal:AbortSignal.timeout?.(35000)})
+   if(response.ok)break
+  }catch{if(attempt)throw Error(path)}
+ }
  if(!response.ok)throw Error(path)
  if(path.startsWith('model'))return response.arrayBuffer()
  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()

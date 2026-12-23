@@ -18,7 +18,7 @@ export function createFrost(context){
  function warm(){
   if(worker||broken)return
   try{
-   worker=new Worker('./public/frost/speaker.js')
+   worker=new Worker('./public/frost/speaker.js?v=3')
    worker.onerror=shut
    worker.onmessageerror=shut
    worker.onmessage=({data})=>{
@@ -29,7 +29,7 @@ export function createFrost(context){
   }catch{shut()}
  }
  async function make(text){
-  if(Object.hasOwn(clips,text)){
+  if(Object.prototype.hasOwnProperty.call(clips,text)){
    try{
     return await context.decodeAudioData(await clip('frost/'+clips[text]))
    }catch{/* Synthesize the line when the clip is missing. */}
@@ -52,7 +52,9 @@ export function createFrost(context){
   if(!text)return
   if(!memory.has(text)){
    if(memory.size>=28)memory.delete(memory.keys().next().value)
-   memory.set(text,make(text).catch(()=>null))
+   const result=make(text).catch(()=>null)
+   memory.set(text,result)
+   result.then(buffer=>{if(!buffer&&memory.get(text)===result)memory.delete(text)})
   }
   return memory.get(text)
  }
@@ -63,7 +65,7 @@ export function playLine(c,buffer,seconds,pace,actor,mouth,ended){
  const pcm=buffer.getChannelData(0)
  const source=c.createBufferSource()
  const start=c.currentTime
- const rate=Math.max(pace*(actor==='santa'?.87:.95),buffer.duration/Math.max(.5,seconds))
+ const rate=Math.min(1.42*pace,Math.max(pace*(actor==='santa'?.87:.95),buffer.duration/Math.max(.5,seconds)))
  source.buffer=buffer
  source.playbackRate.value=rate
  source.connect(c.destination)
