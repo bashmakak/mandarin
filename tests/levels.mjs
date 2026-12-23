@@ -21,7 +21,7 @@ for(const size of [3,5,12]){
  assert(!JSON.stringify(view(s,keys[1],t)).includes('Секрет'))
  call(keys[0],'start')
  const seen=[]
- for(let n=0;n<100&&s.stage!=='final';n++){
+ for(let n=0;n<300&&s.stage!=='final';n++){
   let tv=view(s,'tv',t)
   if(s.stage==='task'){
    seen.push(tv.kind)
@@ -47,7 +47,7 @@ for(const size of [3,5,12]){
 for(const input of [level,{...level,rounds:[level.rounds[0]]},{...level,rounds:level.rounds.slice(0,-2)}]){
  const m=practice('Игрок',2,'mix',input)
  assert.equal(m.kinds.length,input.rounds.length)
- for(let i=0;i<100&&m.state().stage!=='final';i++){
+ for(let i=0;i<300&&m.state().stage!=='final';i++){
   const v=m.state()
   if(v.eligible&&!v.sent)m.command('send',v.stage==='bet'?0:v.stage==='vote'?v.pool.find(x=>!x.mine).num:v.opts?0:v.drawing?snowman(1):'Проверка')
   m.command('skip')

@@ -41,7 +41,7 @@ export default function Practice({initialMode='mix',level,name,icon,exit,music,R
  return <>
  <header>
   <div className="left">{iconButton('Выйти из теста',()=>playing?open('exit'):exit(),<LogOut/>)}<strong className="testlabel">ТЕСТ</strong></div>
-  {playing&&v.stage!=='air'&&<Cameo s={v} voice={music.voice} hold={!!panel} key={'host-'+ v.turn}/>}
+  {playing&&!v.arena&&!['air','standings'].includes(v.stage)&&<Cameo s={v} voice={music.voice} hold={!!panel} key={'host-'+ v.turn}/>}
   {playing&&v.stage!=='upload'&&<Timer s={v} key={v.turn}/>}
   <div className="right">{playing&&v.stage!=='upload'&&iconButton(v.paused?'Продолжить':'Пауза',()=>cmd('pause'),v.paused?<Play/>:<Pause/>)}
    {music.settings(()=>open('music'))}</div>
@@ -69,7 +69,7 @@ export default function Practice({initialMode='mix',level,name,icon,exit,music,R
  {v.photo&&<button onClick={()=>cmd('refresh','photo')}><RefreshCw size={17}/>Другое фото</button>}
  <button onClick={()=>cmd('refresh','prompt')}><RefreshCw size={17}/>{v.kind==='odd'?'Другая пара':v.opts?'Другой вопрос':'Другое задание'}</button>
  </div>}
- {v.stage==='show'&&v.players.some(p=>p.gain>0)&&<Confetti key={'confetti'+v.turn}/>}
+ {!v.arena&&v.stage==='show'&&v.players.some(p=>p.gain>0)&&<Confetti key={'confetti'+v.turn}/>}
  <Round voice={music.voice} hold={panel&&panel!=='music'} key={v.turn} s={v} busy={false} send={value=>cmd('send',value)}/>
  {error&&<div className="toast" role="alert">{error}</div>}
  </>}

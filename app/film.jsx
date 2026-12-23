@@ -81,7 +81,7 @@ function Frame({id,s,auth,pixel=false}){
  return pixel?<canvas ref={canvas} aria-label="Снимок постепенно проявляется"/>:<img src={url} alt="Фото из галереи" draggable={false}/>
 }
 const stageNames={upload:'Без таймера',identify:'Угадай',write:'Версии',vote:'Голосование',show:'Итоги',unmask:'Ответ'}
-export default function Film({s,auth,busy,send,voice,hold,Ranking}){
+export default function Film({s,auth,busy,send,voice,hold}){
  const [value,write]=useState(''),page=useAnswerPage(s,voice)
  const {kind:k,stage:st,screen:tv}=s,battle=k==='battle',whose=k==='whose',story=k==='story',pixels=k==='pixels',remix=k==='remix'
  const upload=st==='upload',vote=st==='vote',show=st==='show',reveal=show||st==='unmask',guess=st==='identify',can=s.eligible&&!s.sent&&!busy
@@ -132,7 +132,7 @@ export default function Film({s,auth,busy,send,voice,hold,Ranking}){
   {s.sent&&<div className="accepted"><Check/>{upload?s.mine?'Фото принято':'Ход пропущен':vote?'Голос принят':'Ответ принят'}</div>}
   {upload&&s.sent&&!s.due&&<small>Ждём остальных. Игра продолжится автоматически.</small>}
   {!reveal&&!(tv&&upload)&&<div className="readyline"><span>{vote?'Голосов':'Готово'} · {s.answers} / {s.players.filter(p=>p.expected).length||(whose?s.players.length-1:1)}</span></div>}
-  {show&&<Ranking s={s}/>}
+  
   {voice&&<Host s={s} voice={voice} hold={hold}/>}
  </section>
 }

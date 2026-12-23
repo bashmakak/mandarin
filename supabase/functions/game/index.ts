@@ -575,7 +575,7 @@ var puzzles = [
 var photos = [733835, 2315712, 3319894, 3760809, 3961063, 4329921, 4669909, 4670593, 5257822, 5480700, 5900037, 6113547, 6194157, 6260625, 6517189, 7447043, 7455191, 7544706, 7620776, 7710217, 7867634, 7926730, 7927358, 8237003, 8416234, 8559963, 8638845, 8885504, 8907170, 9969407, 10160029, 10220311, 10677964, 11340435, 11556738, 12955914, 13529141, 14588926, 14714712, 16417902, 16589528, 16733331, 17813e3, 19139243, 19554848, 20179574, 20376039, 29013595, 29209426, 29952135, 30258556, 32230182, 32919409, 35371032, 36763328, 36812990, 37477829, 40567252, 40854277, 40894992];
 
 // lib/levels.js
-var levelKinds = { joke: "Шутка зашла", draw: "Рисовашка", quiz: "Викторина", meme: "Подпись к фото", puzzle: "С подвохом", advice: "Плохие советы", artist: "Подпиши рисунок", chain: "Испорченный художник" };
+var levelKinds = { joke: "Дуэль", dub: "Комикс", draw: "Рисовашка", quiz: "Викторина", meme: "Подпись к фото", puzzle: "С подвохом", advice: "Стендап · плохие советы", artist: "Подпиши рисунок", chain: "Испорченный художник" };
 var maxRounds = 21;
 var isQuiz = (k) => k === "quiz" || k === "puzzle";
 var clean = (v, n, msg, optional = false) => {
@@ -680,10 +680,23 @@ function deck(s) {
   if (mode === "odd") return Array.from({ length: s.length }, odd);
   const remarks = [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15];
   const reel = { mix: "jpmhfmbdqcajmbpjdaqcb", art: "dfdhddfddhfdddfhdffdd", fun: "jmbbjamjbmjajbjmjajbm" }[mode];
-  const list = reel.slice(0, s.length - 1) + { mix: "q", art: "d", fun: "j" }[mode];
-  const extra = shuffle([...list].map((k, i) => "djmbac".includes(k) && i > 0 && i < s.length - 1 ? i : null).filter((x) => x != null))[0];
+  let list = reel.slice(0, s.length - 1) + { mix: "q", art: "d", fun: "j" }[mode];
+  if (mode === "mix" && s.length === 7) list = "jpmdbaq";
+  const secret2 = (i) => mode === "mix" ? [2, 11, 17].includes(i) : mode === "fun" && [2, 7, 12, 16, 19].includes(i);
+  const slots = [...list].flatMap((k, i) => "jab".includes(k) && i < s.length - 1 && !secret2(i) ? [i] : []);
+  const order = shuffle(["j", "b", "a"]);
+  if (order[0] === s.lastShow) [order[0], order[1]] = [order[1], order[0]];
+  if (slots.length) {
+    const kinds = [...list];
+    slots.forEach((i, n) => {
+      kinds[i] = order[n % 3];
+    });
+    list = kinds.join("");
+    s.lastShow = kinds[0];
+  }
+  const extra = shuffle([...list].map((k, i) => "djmbac".includes(k) && !secret2(i) && i > 0 && i < s.length - 1 ? i : null).filter((x) => x != null))[0];
   return [...list].map((k, i) => {
-    if (mode === "mix" && [2, 11, 17].includes(i) || mode === "fun" && [2, 7, 12, 16, 19].includes(i)) return odd();
+    if (secret2(i)) return odd();
     const kind = letters[k], finale = i === s.length - 1, r = { kind, finale, double: i === extra };
     if ("ajbmd".includes(k)) r.comment = "nhost" + remarks[next("remark", remarks)];
     const get = (arr, tag = kind) => {
@@ -730,9 +743,11 @@ function startRound(s, t) {
   delete s.cue;
   delete s.contested;
   delete s.film;
+  delete s.arena;
   s.idx++;
   Object.assign(s, { ans: {}, times: {}, votes: {}, pool: [], pic: null, gains: {}, bets: {}, relay: [], result: null });
   if (s.idx === 0) {
+    s.previous = snapshot(s);
     s.best = {};
     s.players.forEach((p) => p.stats = {});
   }
@@ -741,12 +756,55 @@ function startRound(s, t) {
     s.address = makeAddress(s, shuffle, sampler(s));
     return phase(s, "compose", t, 45);
   }
+  const format = { joke: "duel", advice: "stand", dub: "comic" }[r.kind];
+  if (format) s.arena = { format, index: 0, line: 0, groups: [] };
   if (!s.custom && s.mode === "film") return startFilm(s, t);
   if (r.finale) return phase(s, "bet", t, 18);
   task(s, t);
 }
 function makePool(s) {
   s.pool = shuffle(Object.entries(s.ans)).map(([id, data], i) => ({ id, data, num: i, vote: 0 }));
+}
+var snapshot = (s) => Object.fromEntries(s.players.map((p) => [p.id, p.points]));
+function checkpoint(count, length) {
+  const blocks = Math.floor(length / 3);
+  if (length === 5) return count === 3;
+  for (let i = 1; i < blocks; i++) if (count === Math.floor(i * length / blocks)) return true;
+  return false;
+}
+var group = (s) => s.arena.groups[s.arena.index] || [];
+var activeEntries = (s) => s.pool.filter((e) => group(s).includes(e.num));
+function match(s, t) {
+  const a = s.arena;
+  s.votes = {};
+  a.line = 0;
+  if (a.format === "stand") return performLine(s, t);
+  const lines = activeEntries(s);
+  phase(s, "vote", t, (a.format === "comic" ? 6 : 9) + Math.ceil(lines.reduce((n, e) => n + e.data.length, 0) / 15));
+}
+function performLine(s, t) {
+  const line = activeEntries(s)[s.arena.line];
+  phase(s, "perform", t, 3 + Math.ceil(line.data.length / 13));
+}
+function beginArena(s, t) {
+  const a = s.arena, nums = s.pool.map((e) => e.num);
+  while (nums.length) a.groups.push(nums.splice(0, a.format === "comic" ? 1 : nums.length === 3 ? 3 : 2));
+  match(s, t);
+}
+function advanceArena(s, t) {
+  const a = s.arena;
+  if (s.stage === "perform") {
+    if (++a.line < group(s).length) return performLine(s, t);
+    return phase(s, "vote", t, 9);
+  }
+  if (s.stage === "vote") {
+    for (const entry of activeEntries(s)) entry.vote = Object.values(s.votes).filter((v) => v === entry.num).length;
+    if (a.format !== "comic" && a.index === a.groups.length - 1) return scores(s, t);
+    return phase(s, "reveal", t, a.format === "comic" ? 2.6 : 5);
+  }
+  if (a.index + 1 === a.groups.length) return scores(s, t);
+  a.index++;
+  match(s, t);
 }
 function stat(p, k, n = 1) {
   p.stats ??= {};
@@ -787,7 +845,7 @@ function scores(s, t) {
       if (s.relay[3][id]) remember(s, "art", { id, data: s.relay[3][id], text: s.relay[2][neighbor(s, id, -1).id] || "Испорченный художник", votes: 0 });
     } else {
       if (entry) {
-        entry.vote = votes.filter((n) => n === entry.num).length;
+        if (!s.arena) entry.vote = votes.filter((n) => n === entry.num).length;
         points = entry.vote * (r.double ? 200 : 100);
         won = entry.vote > 0;
         const type = r.kind === "draw" ? "art" : "wit";
@@ -811,7 +869,7 @@ function scores(s, t) {
     s.gains[id] = points;
   }
   s.pool.sort((a, b) => b.vote - a.vote);
-  phase(s, "show", t, chain ? Math.max(9, gallery(s).length * 6) : r.opts ? 12 : 16);
+  phase(s, "show", t, s.arena ? 6 : chain ? Math.max(9, gallery(s).length * 6) : r.opts ? 12 : 16);
 }
 function beginBroadcast(s, t) {
   s.cue = 0;
@@ -835,7 +893,15 @@ function advance(s, t) {
     s.due = t + left;
     return;
   }
-  if (s.stage === "show") return startRound(s, t);
+  if (s.stage === "standings") {
+    s.previous = snapshot(s);
+    return startRound(s, t);
+  }
+  if (s.stage === "show") {
+    if (checkpoint(s.idx + 1, s.length)) return phase(s, "standings", t, 8);
+    return startRound(s, t);
+  }
+  if (s.arena && ["perform", "vote", "reveal"].includes(s.stage)) return advanceArena(s, t);
   if (s.film) return advanceFilm(s, t, shuffle);
   if (r.kind === "odd") {
     if (s.stage === "task") {
@@ -869,6 +935,7 @@ function advance(s, t) {
   makePool(s);
   if (r.kind === "portrait" && s.pool.length) return phase(s, "guess", t, 25);
   if (s.pool.length < 2) return scores(s, t);
+  if (s.arena) return beginArena(s, t);
   phase(s, "vote", t, s.pool.length > 8 ? 37 : 28);
 }
 function tick(s, t) {
@@ -881,7 +948,8 @@ function tick(s, t) {
 function canAct(s, id) {
   const r = current(s);
   if (s.stage === "compose") return true;
-  if (!r) return false;
+  if (!r || s.stage === "standings") return false;
+  if (s.arena && s.stage === "vote") return group(s).length === s.players.length || !activeEntries(s).some((e) => e.id === id);
   if (s.film) return canFilm(s, id);
   if (["bet", "sketch", "describe", "redraw", "vote"].includes(s.stage)) return true;
   if (s.stage === "guess") return r.detectives.includes(id);
@@ -983,7 +1051,7 @@ function act(s, o, t, received = t, asset = null) {
   let r = current(s), v = o.value;
   const done = voting(s) ? s.votes : s.ans;
   check(done[pl.id] === void 0, "Ответ уже принят");
-  if (s.stage === "vote") check(s.pool.some((a) => a.num === v && a.id !== pl.id), "Выбери чужую работу");
+  if (s.stage === "vote") check(s.arena?.format === "comic" && v === -1 || (s.arena ? activeEntries(s) : s.pool).some((a) => a.num === v && a.id !== pl.id), "Выбери чужую работу");
   else if (s.stage === "guess") check(s.players.some((p) => p.id === v));
   else if (s.stage === "bet") check([0, 25, 50, 100].includes(v));
   else if (s.stage === "compose") {
@@ -1000,7 +1068,10 @@ function act(s, o, t, received = t, asset = null) {
     s.times[pl.id] = received;
   }
   done[pl.id] = v;
-  if (s.players.every((p) => !canAct(s, p.id) || done[p.id] !== void 0)) s.due = Math.min(s.due, t + 2400);
+  if (s.players.every((p) => !canAct(s, p.id) || done[p.id] !== void 0)) {
+    const floor = s.arena && s.stage === "vote" ? s.due - s.duration * 1e3 + (s.arena.format === "stand" ? 1600 : (s.duration - (s.arena.format === "comic" ? 4 : 6)) * 1e3) : 0;
+    s.due = Math.min(s.due, Math.max(floor, t + (s.arena && s.stage === "vote" ? 1e3 : 2400)));
+  }
 }
 function award(p) {
   return Object.entries({ art: "Кисть года", wit: "Автор хита", brain: "Ходячая энциклопедия", risk: "Ва-банк", wins: "Везде успел" }).map(([k, title], i) => ({ title, n: (p.stats?.[k] || 0) * [2, 2, 3, 0.04, 1][i] })).sort((a, b) => b.n - a.n).find((a) => a.n > 0)?.title || ["Тайный Санта", "Эксперт по сугробам", "Хранитель мандаринов", "Почётный дегустатор"][p.icon % 4];
@@ -1009,6 +1080,7 @@ function view(s, key, t) {
   const pl = me(s, key), screen = s.screen === key, show = s.stage === "show", r = current(s), bet = s.stage === "bet", final = s.stage === "final";
   check(pl || screen, "Нет игрока");
   let done = voting(s) ? s.votes : s.ans;
+  const board = s.stage === "standings" || final, hidden = s.arena && s.stage === "vote";
   const out = {
     code: s.code,
     levelTitle: s.custom?.title,
@@ -1026,11 +1098,12 @@ function view(s, key, t) {
     screen,
     id: pl?.id,
     best: final ? s.best : void 0,
-    players: s.players.map(({ id, icon, name, points }, i) => ({ id, icon, name, points, award: final ? award(s.players[i]) : void 0, gain: s.gains?.[id] || 0, fast: show && r?.opts && s.ans[id] === r.correct ? 1 + s.players.filter((p) => s.ans[p.id] === r.correct && s.times?.[p.id] < s.times?.[id]).length : void 0, ready: canAct(s, id) && done?.[id] !== void 0, expected: canAct(s, id) }))
+    players: s.players.map(({ id, icon, name, points }, i) => ({ id, icon, name, points, previous: board ? s.previous?.[id] ?? 0 : void 0, award: final ? award(s.players[i]) : void 0, gain: s.gains?.[id] || 0, fast: show && r?.opts && s.ans[id] === r.correct ? 1 + s.players.filter((p) => s.ans[p.id] === r.correct && s.times?.[p.id] < s.times?.[id]).length : void 0, ready: !hidden && canAct(s, id) && done?.[id] !== void 0, expected: !hidden && canAct(s, id) }))
   };
+  if (s.stage === "standings") return { ...out, kind: r.kind, pool: [], eligible: false };
   if (s.stage === "compose" || s.stage === "air") {
     const composing = s.stage === "compose";
-    return { ...out, kind: "address", pool: [], question: composing ? s.address.find((a) => a.id === pl?.id)?.text : void 0, ...composing ? {} : broadcastView(s, t), eligible: composing && !!pl, sent: composing && !!pl && s.ans[pl.id] !== void 0, mine: s.ans[pl?.id] };
+    return { ...out, kind: "address", pool: [], question: composing ? s.address.find((a2) => a2.id === pl?.id)?.text : void 0, ...composing ? {} : broadcastView(s, t), eligible: composing && !!pl, sent: composing && !!pl && s.ans[pl.id] !== void 0, mine: s.ans[pl?.id] };
   }
   if (!r) return { ...out, canReplay: final && !!s.script?.length };
   if (s.film) return filmView(s, out, pl);
@@ -1040,10 +1113,17 @@ function view(s, key, t) {
   if (bet) return { ...base, quizBet: !!r.opts, question: "Сколько очков поставишь?", voice: r.opts ? "bet" : "risk", pool: [] };
   let masked = r.artist && r.artist !== pl?.id && !show;
   const previous = s.relay?.at(-1)?.[pl && neighbor(s, pl.id, -1).id];
+  const a = s.arena, opened = show || s.stage === "reveal";
+  let entries = s.pool;
+  if (a && a.groups.length && !(show && a.format === "comic")) {
+    entries = activeEntries(s).sort((x, y) => x.num - y.num);
+    if (s.stage === "perform") entries = [entries[a.line]];
+  }
   const secret2 = r.kind === "portrait" && s.stage === "task" && eligible;
   const relay = r.kind === "chain" && !show && s.stage !== "task" && pl;
   return {
     ...base,
+    arena: a ? { format: a.format, index: a.index, count: a.groups.length, line: a.line, size: group(s).length } : void 0,
     face: r.face,
     photo: r.photo,
     artist: r.artist,
@@ -1060,7 +1140,7 @@ function view(s, key, t) {
     pic: s.pic,
     relay: relay ? previous || null : void 0,
     gallery: show && r.kind === "chain" ? gallery(s) : void 0,
-    pool: s.pool.map(({ num, id, data, vote }) => ({ num, data, mine: id === pl?.id, author: show ? id : void 0, votes: show ? vote : void 0 }))
+    pool: entries.map(({ num, id, data, vote }) => ({ num, data, mine: id === pl?.id, author: opened ? id : void 0, votes: opened ? vote : void 0 }))
   };
 }
 

@@ -17,7 +17,7 @@ function Pen({s,busy,send,max,placeholder}){
 function Progress({s}){
  return <div className="readyline"><span>Готово · {s.players.filter(p=>p.ready).length} / {s.players.length}</span></div>
 }
-export function OddRound({s,voice,hold,send,busy,Ranking}){
+export function OddRound({s,voice,hold,send,busy}){
  const task=s.stage==='task',vote=s.stage==='vote',show=s.stage==='show',tv=s.screen
  const name=id=>s.players.find(p=>p.id===id)?.name
  const group=useAnswerPage(s,voice),pages=tv&&s.pool.length>6
@@ -48,7 +48,7 @@ export function OddRound({s,voice,hold,send,busy,Ranking}){
     <b>{a.num+1}</b><span>{a.data}</span>{show?<small>{name(a.author)} · голосов {a.votes}</small>:a.mine&&<small>Твой ответ</small>}
    </button>)}</div>}
   {vote&&s.sent&&<div className="accepted"><Check/>Голос принят</div>}
-  {show?<Ranking s={s}/>:<Progress s={s}/>}
+  {!show&&<Progress s={s}/>}
   {voice&&<Host {...{s,voice,hold}}/>}
  </section>
 }

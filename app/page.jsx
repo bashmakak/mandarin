@@ -15,7 +15,7 @@ import Practice from './practice.jsx'
 import {Face,names,Scene,LevelCards,SantaBot} from './cast'
 import {QR,Sketch,Pic,useMusic} from './widgets'
 import {X,Pause,Play,Maximize,Minimize,CircleHelp,Tv as TV,Smartphone,LogOut,SkipForward,Check,Copy,Settings2,Crown} from 'lucide-react'
-const types={odd:'Не тот вопрос',address:'Новогоднее обращение',...filmNames,meme:'Мемодел',portrait:'Фоторобот',chain:'Испорченный художник',joke:'Шутка зашла',quiz:'Квиз',puzzle:'С подвохом',artist:'Подпиши шедевр',draw:'Кривые ручки',dub:'Дубляж',advice:'Плохие советы'}
+const types={odd:'Не тот вопрос',address:'Новогоднее обращение',...filmNames,meme:'Мемодел',portrait:'Фоторобот',chain:'Испорченный художник',joke:'Дуэль',quiz:'Квиз',puzzle:'С подвохом',artist:'Подпиши шедевр',draw:'Кривые ручки',dub:'Комикс',advice:'Стендап'}
 const oddTimes=[[5,'Блиц','5–8 мин'],[10,'Замес','10–16 мин'],[15,'Марафон','16–23 мин']]
 const filmTimes=[[5,'Блиц','6–10 мин'],[10,'Замес','12–20 мин'],[15,'Марафон','18–30 мин']]
 const times=[[7,'Блиц','7–10 мин'],[14,'Замес','15–20 мин'],[21,'Марафон','25–30 мин']]
@@ -42,14 +42,14 @@ function Timer({s,off}){
  let ms=s.paused?s.left:s.practice?s.due-s.server:s.due-time-off.current,seconds=Math.ceil(Math.max(0,Math.min(s.duration*1000,ms))/1000)
  return <><div className={'timer '+(seconds<=7?'urgent':'')}>{s.paused?'II':seconds}</div><div className="strip"><i style={{width:Math.min(100,100*seconds/s.duration)+'%'}}/></div></>
 }
-function Ranking({s}){
- let rank=s.players.slice().sort((a,b)=>b.points-a.points)
- return <div className={'ranking '+(rank.length>6?'many':'')}>{rank.map((p,i)=><div key={p.id} className={(s.id===p.id?"me ":"")+(p.gain>0?"cheer":p.gain<0?"oops":"")}><b>{rank.findIndex(x=>x.points===p.points)+1}</b><Face n={p.icon}/><span>{p.name}{p.award&&<small className="award">{p.award}</small>}{p.fast&&<small className="award">⚡ {p.fast}-й ответ</small>}</span>{p.gain!==0&&s.stage!=='final'&&<em>{p.gain>0?'+':''}{p.gain}</em>}<strong>{p.points}</strong></div>)}</div>
-}
+import {Arena,Ranking} from './arena.jsx'
 function Round(props){
- if(props.s.kind==='odd')return <OddRound {...props} Ranking={Ranking}/>
+ const {s,hold}=props
+ if(s.stage==='standings')return <section className="round podiumBreak"><b>После {s.idx+1} раундов</b><h1>Кто впереди?</h1><Ranking s={s} hold={hold}/></section>
+ if(s.arena)return <Arena {...props} Confetti={Confetti}/>
+ if(props.s.kind==='odd')return <OddRound {...props}/>
  if(props.s.kind==='address')return <Address {...props}/>
- return props.s.film?<Film {...props} Ranking={Ranking}/>:<StandardRound {...props}/>
+ return props.s.film?<Film {...props}/>:<StandardRound {...props}/>
 }
 function StandardRound({s,send,busy,voice,hold}){
  const [value,write]=useState(''),part=useAnswerPage(s,voice)
@@ -99,7 +99,7 @@ function StandardRound({s,send,busy,voice,hold}){
  {!tv&&!show&&!s.eligible&&art&&<p>{caption?'Ты художник. Сейчас твои друзья придумывают подписи.':'Дождись рисунка и придумай к нему подпись'}</p>}
  {!show&&<div className="readyline"><span>{vote?'Голосов':'Готово'} · {count} / {total}</span>{(tv||s.practice)&&!vote&&s.players.filter(p=>p.expected).map(p=><Face key={p.id} cls={p.ready?'':'pending'} n={p.icon}/>)}</div>}
  {voice&&<Host s={s} voice={voice} hold={hold}/>}
- {show&&<>{mine&&<p className="mine">{mine.gain?(mine.gain>0?'+':'')+mine.gain+' за раунд · ':''}У тебя {mine.points} очков</p>}<Ranking s={s}/></>}
+ {show&&<>{mine&&<p className="mine">{mine.gain?(mine.gain>0?'+':'')+mine.gain+' за раунд · ':''}У тебя {mine.points} очков</p>}</>}
  </section>
 }
 export default function Game(){
@@ -153,7 +153,7 @@ export default function Game(){
   function screen(){expand(!!document.fullscreenElement)}
   document.addEventListener('fullscreenchange',screen)
   nick(read('nickname')||'');choose(Number(read('avatar'))||0)
-  if(query.get('test')==='1'&&!c){if(['film','odd','address'].includes(query.get('mode')))setPracticeMode(query.get('mode'));page('test')}
+  if(query.get('test')==='1'&&!c){if(['fun','film','odd','address'].includes(query.get('mode')))setPracticeMode(query.get('mode'));page('test')}
   if(query.get('levels')==='1'&&!c)openLevels(true)
   if(c){enter(c);page('join')
     let key=read((tv?'screen':'guest')+c);try{if(!tv)key=sessionStorage.getItem('guest'+c)||key}catch{}
@@ -207,7 +207,7 @@ export default function Game(){
   const node=document.querySelector('.tv .round,.tv .lobby,.tv .final')
   if(!node)return
   function fit(){node.style.zoom='';let h=node.getBoundingClientRect().height;if(innerWidth>900&&h>innerHeight-121)node.style.zoom=String(Math.max(.54,(innerHeight-121)/h))}
-  fit();window.addEventListener('resize',fit);let ob=new MutationObserver(fit);ob.observe(node,{childList:true,subtree:true})
+  fit();window.addEventListener('resize',fit);let ob=new MutationObserver(fit);if(!node.classList.contains('podiumBreak'))ob.observe(node,{childList:true,subtree:true})
   return ()=>{ob.disconnect();window.removeEventListener('resize',fit)}
  },[s?.revision,s?.screen])
  const qr=s?location.origin+gamePath+'?r='+s.code:''
@@ -220,11 +220,11 @@ export default function Game(){
  const begin=<button className="primary" disabled={busy||s?.players.length<3} onClick={()=>perform('start')}>{s?.players.length<3?'Ждём игроков · '+(s?.players.length||0)+'/3':'Начать игру'}</button>
  if(mode==='test')return <div className="shell phone practice"><Scene/><Practice initialMode={practiceMode} level={trial} name={name} icon={icon} exit={trial?leaveTrial:home} music={music} Round={Round} Ranking={Ranking} Timer={Timer} Confetti={Confetti} types={types}/></div>
  return <div className={'shell '+(s?(tv?'tv':'phone'):'landing')+(playing?' playing':'')}>
- <Scene/>{(s?.stage==="final"||(tv&&s?.stage==="show"&&s.players.some(p=>p.gain)))&&<Confetti key={s.turn}/>}
+ <Scene/>{(s?.stage==="final"||(tv&&!s?.arena&&s?.stage==="show"&&s.players.some(p=>p.gain)))&&<Confetti key={s.turn}/>}
  <header>
  <div className="left">{s||mode!=='home'?<button className="circle" aria-label="Выйти" onClick={back}><LogOut size={21}/></button>:null}
  {s?<strong className="headercode">{s.code}</strong>:<span className="topline">НОВОГОДНЯЯ ИГРА</span>}</div>
- {playing&&s.stage!=='air'&&<Cameo s={s} voice={tv?music.voice:null} key={'host-'+ s.turn}/>}
+ {playing&&!s.arena&&!['air','standings'].includes(s.stage)&&<Cameo s={s} voice={tv?music.voice:null} key={'host-'+ s.turn}/>}
  {playing&&!selecting&&<Timer s={s} off={off} key={s.turn}/>}
  <div className="right">
  {playing&&!selecting&&s.host&&<button className="circle" aria-label={s.paused?'Продолжить':'Пауза'} onClick={()=>perform('pause')}>{s.paused?<Play/>:<Pause/>}</button>}
@@ -264,7 +264,7 @@ export default function Game(){
  {playing&&s.paused&&<div className="shade"><aside><h2>Пауза на мандарины</h2><Cameo s={s} spot="breakTime"/>{s.host?<button className="primary" onClick={()=>perform('pause')}>Продолжить</button>:<p>Скоро продолжим</p>}</aside></div>}
  {levelOpen&&(!s||s.stage==='lobby'&&s.host)&&<Levels busy={busy} room={s?.code} close={()=>{openLevels(false);if(!s)history.replaceState(null,'',gamePath)}} launch={level=>perform(s?'level':'create',{level})} test={!s?level=>{setTrial(level);openLevels(false);page('test')}:null}/>}
  {modal&&<div className="shade" onClick={e=>{if(e.target===e.currentTarget)pop('')}}><aside role="dialog"><button className="circle close" aria-label="Закрыть" onClick={()=>pop('')}><X/></button>
- {modal==='rules'&&<><h2>Как играть</h2><p>Открой игру на ТВ или ноутбуке и создай комнату. Все, включая тебя, сканируют QR телефоном. Можно зайти по коду.</p><p>Соберите от 3 до 12 человек. Первый игрок или ТВ запускает игру и может сделать паузу. Таймер переключает этапы сам.</p><p>Отвечай на вопросы, пиши шутки и рисуй. Иногда один рисует втайне, а остальные придумывают подписи. Голосуйте за чужие работы. Авторов узнаете после голосования.</p><p>За первые три верных ответа +500, +450 и +400. Дальше +300. Считаем по приходу на сервер. За голос +100, в раунде ×2 вдвое больше. Художнику за рисунок к подписям +200.</p><p>В «Не тот вопрос» один игрок получает другой вопрос. По ответам угадай, кто это, и получи 200 очков. За каждый неверный голос остальных этот игрок получает 100. В конце партии вместе закончите новогоднюю речь Деда Мороза. Этот бонус не меняет счёт.</p><p>В «Фотоплёнке» выбирай фото без таймера. Игра продолжится, когда все, кто выбирает снимок, отправят его или пропустят ход. За фото для мема, истории или пикселей +100. За каждый голос в баттле, за подпись или выдумку +100. Если угадал правду, получишь 300. В «Чьей галерее?» за верную догадку +200, а за каждую ошибку или пропуск автору фото +100.</p><p>В финале обычной игры ставь от 0 до 100% очков. В финальном квизе нужен верный ответ, в творческом раунде хотя бы один голос. Если никто не успел составить конкуренцию, ставку за работу вернём.</p><button className="primary" onClick={()=>pop('')}>Понятно!</button></>}
+ {modal==='rules'&&<><h2>Как играть</h2><p>Открой игру на ТВ или ноутбуке и создай комнату. Все, включая тебя, сканируют QR телефоном. Можно зайти по коду.</p><p>Соберите от 3 до 12 человек. Первый игрок или ТВ запускает игру и может сделать паузу. Таймер переключает этапы сам.</p><p>Отвечай на вопросы, пиши шутки и рисуй. Иногда один рисует втайне, а остальные придумывают подписи. Голосуйте за чужие работы. В дуэли и стендапе выбирайте лучшую реплику. В комиксе ставьте сердечки за каждый удачный дубль. Авторов узнаете после голосования. Общий счёт появится через 3–4 раунда и в финале.</p><p>За первые три верных ответа +500, +450 и +400. Дальше +300. Считаем по приходу на сервер. За голос +100, в раунде ×2 вдвое больше. Художнику за рисунок к подписям +200.</p><p>В «Не тот вопрос» один игрок получает другой вопрос. По ответам угадай, кто это, и получи 200 очков. За каждый неверный голос остальных этот игрок получает 100. В конце партии вместе закончите новогоднюю речь Деда Мороза. Этот бонус не меняет счёт.</p><p>В «Фотоплёнке» выбирай фото без таймера. Игра продолжится, когда все, кто выбирает снимок, отправят его или пропустят ход. За фото для мема, истории или пикселей +100. За каждый голос в баттле, за подпись или выдумку +100. Если угадал правду, получишь 300. В «Чьей галерее?» за верную догадку +200, а за каждую ошибку или пропуск автору фото +100.</p><p>В финале обычной игры ставь от 0 до 100% очков. В финальном квизе нужен верный ответ, в творческом раунде хотя бы один голос. Если никто не успел составить конкуренцию, ставку за работу вернём.</p><button className="primary" onClick={()=>pop('')}>Понятно!</button></>}
  {modal==='music'&&music.dialog()}
  {modal==='link'&&<><h2>Ссылка на игру</h2><QR url={qr}/><p>{qr}</p><small>Отправь ссылку друзьям или покажи им QR-код.</small></>}
  {modal==='exit'&&<><h2>Выйти из комнаты?</h2><p>{tv?'Запомни адрес этой страницы, чтобы вернуться к экрану игры.':'Пока партия идёт, вернуться можно по QR в том же браузере.'}</p><button className="primary" onClick={()=>{if(!tv&&s.stage==='lobby')perform('leave');else home()}}>Выйти</button></>}

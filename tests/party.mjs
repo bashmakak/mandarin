@@ -13,7 +13,7 @@ for(const mode of ['mix','fun','art'])for(const size of [3,5,12])for(const lengt
  go('tv','pause');assert(!tick(room,t+111111));go(keys[0],'pause')
  while(room.stage!=='final'){
   let v=view(room,'tv',t);stages.push(v.stage)
-  assert.ok(stages.length<140)
+  assert.ok(stages.length<450)
   if(v.voice)assert(existsSync('public/voice/'+v.voice+'.mp3'),v.voice)
   if(v.photo)assert(existsSync('public/photos/'+v.photo+'.jpg'))
   if(v.stage!=='show')assert(!JSON.stringify(v).includes('"correct"')&&!v.target)

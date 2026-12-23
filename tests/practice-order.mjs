@@ -51,8 +51,11 @@ for(const [kind,bank] of Object.entries({joke:jokes,dub:dubbing,meme:memeTasks,a
   const lines=replies[kind][n]
   assert.equal(new Set(lines).size,4)
   assert(lines.every(l=>l.trim()&&l.length<=96))
-  const vote=m.command('skip')
-  assert.deepEqual(vote.pool.map(a=>a.data).sort(),[...lines].sort())
+  const heard=[]
+  for(let stage=m.command('skip');stage.stage!=='show';stage=m.command('skip')){
+   if(stage.stage==='vote')heard.push(...stage.pool.map(a=>a.data))
+  }
+  assert.deepEqual(heard.sort(),[...lines].sort())
  }
  assert.equal(seen.size,bank.length)
  console.log(kind,seen.size,'prompts paired with four matching bot answers')

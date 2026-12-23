@@ -17,6 +17,7 @@ for(const size of [3,5,12]){
  for(let game=0;game<6;game++){
   go('tv','length',{length:15});go('tv','start')
   for(let i=0;i<15;i++){
+   if(i&&i%3===0){assert.equal(tv().stage,'standings');next()}
    const r=s.deck[i]
    seen.push(r.index)
    const spy=s.players.find(p=>p.id===r.outsider)
