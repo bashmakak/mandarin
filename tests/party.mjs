@@ -8,6 +8,7 @@ for(const mode of ['mix','fun','art'])for(const size of [3,5,12])for(const lengt
  assert.throws(()=>go(keys[1],'mode',{mode}))
  go(keys[0],'mode',{mode});go('tv','length',{length});go(keys[0],'start')
  assert.equal(room.deck.length,length)
+ assert(!room.deck.some(r=>r.kind==='court'||r.defendant||r.voice?.startsWith('ncourt')))
  let stages=[]
  go('tv','pause');assert(!tick(room,t+111111));go(keys[0],'pause')
  while(room.stage!=='final'){
@@ -17,7 +18,7 @@ for(const mode of ['mix','fun','art'])for(const size of [3,5,12])for(const lengt
   if(v.photo)assert(existsSync('public/photos/'+v.photo+'.jpg'))
   if(v.stage!=='show')assert(!JSON.stringify(v).includes('"correct"')&&!v.target)
   if(mode==='art'&&v.kind!=='address')assert(['draw','chain','portrait'].includes(v.kind))
-  if(mode==='fun')assert(['odd','address','joke','meme','court','advice','dub'].includes(v.kind))
+  if(mode==='fun')assert(['odd','address','joke','meme','advice','dub'].includes(v.kind))
   if(v.stage==='bet')assert(!v.opts&&!v.photo&&!v.correct)
   if(v.gallery)assert(v.gallery.length===size&&v.gallery.every(a=>a.length===4))
   keys.forEach((k,i)=>{
@@ -31,7 +32,6 @@ for(const mode of ['mix','fun','art'])for(const size of [3,5,12])for(const lengt
     if(own)assert.throws(()=>go(k,'send',{value:own.num}))
     val=p.pool.find(x=>!x.mine).num
    }else if(v.stage==='guess'){assert(!p.target);val=room.deck[v.idx].target}
-   else if(v.stage==='verdict')val=i%2
    else if(v.stage==='bet'){assert.throws(()=>go(k,'send',{value:101}));val=i%2?25:100}
    else if(p.opts)val=i%4
    else if(p.drawing)val=[[0,11,30,41,54,61]]

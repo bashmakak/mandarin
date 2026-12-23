@@ -438,24 +438,6 @@ var dubbing = [
   [2, "Твой друг не умеет готовить, но уже нарезал лук и надел фартук. Как он представит своё блюдо?"],
   [0, "Начальник случайно попал на вашу вечеринку в момент, когда ты его пародировал. Как он оценил выступление?"]
 ];
-var charges = [
-  "Обещал скинуть фотки с прошлого Нового года. До сих пор выбирает удачные.",
-  "Занял очередь за всей компанией и привёл ещё девять человек.",
-  "Написал «я на месте», имея в виду место постоянной регистрации.",
-  "Попросил один разочек заехать по пути. В итоге сменили часовой пояс.",
-  "Создал чат для организации праздника и первым из него вышел.",
-  "Перевёл деньги за ужин с точностью до копейки. За свой день рождения.",
-  "Предложил посмотреть короткое видео. В кадре человек поздоровался и начал распаковывать палатку.",
-  "Ушёл пораньше, а свою колонку оставил подключённой к телефону.",
-  "Два часа выбирал фильм и уснул ещё на заставке.",
-  "Первым предложил разделить уборку. Выбрал вынос мусора и ушёл домой.",
-  "Сказал, что не голоден. Попросил вилку.",
-  "Отправил голосовое на семь минут. Последние пять минут парковался.",
-  "Заказал на всех острое, потому что соус можно соскрести.",
-  "Принёс на обмен подарками вещь, которую у нас же и одолжил.",
-  "Поменял пароль от домашнего интернета в разгар спора о том, кто прав.",
-  "На фразу «давайте без телефонов» достал планшет."
-];
 var sketches = [
   "Человек тихо ест чипсы во время важного созвона",
   "Пассажир делает вид, что спит, пока водитель рассказывает про бизнес",
@@ -661,7 +643,7 @@ var me = (s, key) => s.players.find((p) => p.key === key);
 var boss = (s, key) => s.screen === key || s.players[0]?.key === key;
 var current = (s) => s.deck?.[s.idx];
 var modes = { mix: "Смешанный", art: "Рисовашка", fun: "Смехлыст", film: "Фотоплёнка", odd: "Не тот вопрос" };
-var letters = { a: "advice", b: "dub", j: "joke", c: "artist", d: "draw", q: "quiz", p: "puzzle", h: "chain", m: "meme", f: "portrait", t: "court" };
+var letters = { a: "advice", b: "dub", j: "joke", c: "artist", d: "draw", q: "quiz", p: "puzzle", h: "chain", m: "meme", f: "portrait" };
 function sampler(s) {
   const bags = s.bags ??= {}, used = {};
   return (tag, items) => {
@@ -697,7 +679,7 @@ function deck(s) {
   };
   if (mode === "odd") return Array.from({ length: s.length }, odd);
   const remarks = [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15];
-  const reel = { mix: "jpmhftbdqcajmbpjdaqcb", art: "dfdhddfddhfdddfhdffdd", fun: "jmbtjamjbmtajbjmtajbm" }[mode];
+  const reel = { mix: "jpmhfmbdqcajmbpjdaqcb", art: "dfdhddfddhfdddfhdffdd", fun: "jmbbjamjbmjajbjmjajbm" }[mode];
   const list = reel.slice(0, s.length - 1) + { mix: "q", art: "d", fun: "j" }[mode];
   const extra = shuffle([...list].map((k, i) => "djmbac".includes(k) && i > 0 && i < s.length - 1 ? i : null).filter((x) => x != null))[0];
   return [...list].map((k, i) => {
@@ -715,7 +697,6 @@ function deck(s) {
     }
     if (k === "h") r.text = get(relayTasks);
     if (k === "f") Object.assign(r, { text: "Кто на портретах?", voice: "portrait", target: rotate(names).id, detectives: Array.from({ length: Math.max(1, Math.floor(jury.length / 3)) }, () => rotate(jury)) });
-    if (k === "t") Object.assign(r, { text: get(charges), defendant: rotate(players).id });
     if (k === "b") [r.face, r.text] = get(dubbing);
     if (k === "j" || k === "a") r.text = get(k === "j" ? jokes : advice).replace("@", () => rotate(names).name);
     if (k === "c" || k === "d") {
@@ -741,7 +722,7 @@ function phase(s, stage, t, seconds = 0) {
   s.duration = seconds;
 }
 function task(s, t) {
-  phase(s, "task", t, { odd: 39, artist: 50, draw: 60, joke: 44, dub: 39, advice: 42, quiz: 22, puzzle: 25, meme: 38, portrait: 50, court: 35, chain: 24 }[current(s).kind]);
+  phase(s, "task", t, { odd: 39, artist: 50, draw: 60, joke: 44, dub: 39, advice: 42, quiz: 22, puzzle: 25, meme: 38, portrait: 50, chain: 24 }[current(s).kind]);
 }
 function startRound(s, t) {
   delete s.address;
@@ -750,7 +731,7 @@ function startRound(s, t) {
   delete s.contested;
   delete s.film;
   s.idx++;
-  Object.assign(s, { ans: {}, times: {}, votes: {}, pool: [], pic: null, gains: {}, bets: {}, relay: [], defense: null, result: null });
+  Object.assign(s, { ans: {}, times: {}, votes: {}, pool: [], pic: null, gains: {}, bets: {}, relay: [], result: null });
   if (s.idx === 0) {
     s.best = {};
     s.players.forEach((p) => p.stats = {});
@@ -783,8 +764,7 @@ function remember(s, k, item) {
   if (!s.best[k] || item.votes > s.best[k].votes) s.best[k] = item;
 }
 function scores(s, t) {
-  const r = current(s), votes = Object.values(s.votes), court = r.kind === "court", portrait = r.kind === "portrait", chain = r.kind === "chain";
-  if (court) s.result = votes.filter(Boolean).length > votes.length / 2;
+  const r = current(s), votes = Object.values(s.votes), portrait = r.kind === "portrait", chain = r.kind === "chain";
   if (portrait) s.result = votes.filter((id) => id === r.target).length;
   for (let pl of s.players) {
     let points = 0, id = pl.id, won = false;
@@ -796,10 +776,6 @@ function scores(s, t) {
         points = [500, 450, 400][rank] || 300;
         stat(pl, "brain");
       }
-    } else if (court) {
-      if (id === r.defendant) {
-        if (s.ans[id]) points = s.result ? 100 : 300;
-      } else if (entry) points = 100;
     } else if (portrait) {
       if (s.votes[id] === r.target || entry && s.result) points = 200;
       if (entry && s.result) {
@@ -876,16 +852,12 @@ function advance(s, t) {
     s.amounts = {};
     return task(s, t);
   }
-  if (["vote", "verdict", "guess"].includes(s.stage) || r.opts) return scores(s, t);
+  if (["vote", "guess"].includes(s.stage) || r.opts) return scores(s, t);
   if (r.kind === "chain") {
     s.relay.push(s.ans);
     s.ans = {};
     if (s.relay.length === 4) return scores(s, t);
     return phase(s, chainStages[s.relay.length], t, [0, 44, 23, 44][s.relay.length]);
-  }
-  if (s.stage === "defend") {
-    s.defense = s.ans[r.defendant] || "Пользуюсь правом хранить молчание.";
-    return phase(s, "verdict", t, 18);
   }
   if (s.stage === "task" && r.artist) {
     s.pic = s.ans[r.artist] || null;
@@ -895,10 +867,6 @@ function advance(s, t) {
     return phase(s, "task", t, 32);
   }
   makePool(s);
-  if (r.kind === "court") {
-    s.ans = {};
-    return phase(s, "defend", t, 32);
-  }
   if (r.kind === "portrait" && s.pool.length) return phase(s, "guess", t, 25);
   if (s.pool.length < 2) return scores(s, t);
   phase(s, "vote", t, s.pool.length > 8 ? 37 : 28);
@@ -917,13 +885,11 @@ function canAct(s, id) {
   if (s.film) return canFilm(s, id);
   if (["bet", "sketch", "describe", "redraw", "vote"].includes(s.stage)) return true;
   if (s.stage === "guess") return r.detectives.includes(id);
-  if (s.stage === "defend") return id === r.defendant;
-  if (s.stage === "verdict") return id !== r.defendant;
-  if (s.stage === "task") return (!r.artist || r.artist === id) && r.defendant !== id && !r.detectives?.includes(id);
+  if (s.stage === "task") return (!r.artist || r.artist === id) && !r.detectives?.includes(id);
   if (s.stage === "caption") return r.artist !== id;
   return false;
 }
-var voting = (s) => ["vote", "verdict", "guess"].includes(s.stage);
+var voting = (s) => ["vote", "guess"].includes(s.stage);
 var isDrawing = (s) => ["sketch", "redraw"].includes(s.stage) || s.stage === "task" && ["artist", "draw", "portrait"].includes(current(s).kind);
 function drawing(v) {
   check(Array.isArray(v) && v.length > 0 && v.length <= 160 && JSON.stringify(v).length <= 19e3, "Рисунок слишком большой или пустой");
@@ -1018,7 +984,6 @@ function act(s, o, t, received = t, asset = null) {
   const done = voting(s) ? s.votes : s.ans;
   check(done[pl.id] === void 0, "Ответ уже принят");
   if (s.stage === "vote") check(s.pool.some((a) => a.num === v && a.id !== pl.id), "Выбери чужую работу");
-  else if (s.stage === "verdict") check([0, 1].includes(v));
   else if (s.stage === "guess") check(s.players.some((p) => p.id === v));
   else if (s.stage === "bet") check([0, 25, 50, 100].includes(v));
   else if (s.stage === "compose") {
@@ -1089,8 +1054,6 @@ function view(s, key, t) {
     voice: r.voice,
     comment: show ? r.comment : void 0,
     drawing: isDrawing(s),
-    defendant: r.defendant,
-    defense: s.defense,
     result: show ? s.result : void 0,
     target: secret2 || show ? r.target : void 0,
     stake: r.finale && pl ? show ? s.amounts?.[pl.id] : stake(s, pl) : void 0,

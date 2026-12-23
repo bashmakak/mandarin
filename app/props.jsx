@@ -1,6 +1,6 @@
 // Small inked props shared by the lobby and rehearsal tickets.
 export function Prop({kind}){
- const group=({quiz:'odd',puzzle:'odd',advice:'fun',joke:'fun',court:'fun',dub:'fun',draw:'art',portrait:'art',artist:'art',chain:'art',meme:'film',battle:'film',whose:'film',remix:'film',story:'film',pixels:'film'})[kind]||kind
+ const group=({quiz:'odd',puzzle:'odd',advice:'fun',joke:'fun',dub:'fun',draw:'art',portrait:'art',artist:'art',chain:'art',meme:'film',battle:'film',whose:'film',remix:'film',story:'film',pixels:'film'})[kind]||kind
  return <svg className="prop" viewBox="0 0 80 74" aria-hidden="true" fill="#fff9df" stroke="#241332" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
  {group==='mix'?<g transform="rotate(-12 40 36)">
  <path d="M56 16Q63 3 73 7L69 19Q62 23 56 16Z" fill="#64ecaa"/>

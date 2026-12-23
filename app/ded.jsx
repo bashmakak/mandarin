@@ -101,7 +101,7 @@ function propFor(s){
  if(s.stage==='final')return 'cheer'
  if(s.stage==='lobby'||s.stage==='compose')return 'hello'
  if(s.stage==='show'||s.stage==='unmask')return s.players.some(p=>p.gain>0)?'cheer':'shock'
- if(['vote','guess','verdict','identify'].includes(s.stage))return 'inspect'
+ if(['vote','guess','identify'].includes(s.stage))return 'inspect'
  if(s.stage==='bet')return 'bet'
  if(s.drawing||['draw','artist','portrait','chain'].includes(s.kind))return 'paint'
  if(s.stage==='upload'||s.kind==='meme'||s.film)return 'camera'
@@ -118,7 +118,7 @@ export function Cameo({s,voice,spot='dedRail',hold=false}){
  },[s.turn,s.server,s.due,timed,s.practice])
  const last=timed&&(s.practice?s.due-s.server<6500:urgent)
  const pose=last?'shock':propFor(s)
- const right=spot==='dedRail'&&((s.idx%2===0)===['vote','guess','verdict','identify','write','caption'].includes(s.stage))
+ const right=spot==='dedRail'&&((s.idx%2===0)===['vote','guess','identify','write','caption'].includes(s.stage))
  return <span aria-hidden="true" className={'cameo '+spot+' '+(right?'rightSide':'leftSide')}>
   <svg viewBox="0 -6 333 250" overflow="visible"><Performer pose={pose} paused={s.paused||hold} voice={voice}/></svg>
  </span>

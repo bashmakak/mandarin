@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {practice} from '../lib/practice.js'
 import {replies} from '../lib/bot-lines.js'
-import {jokes,dubbing,charges,memeTasks,advice} from '../lib/prompts.js'
+import {jokes,dubbing,memeTasks,advice} from '../lib/prompts.js'
 const fresh=()=>{
  const data=new Map()
  return {getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v),data}
@@ -17,6 +17,11 @@ for(const [mode,count] of [['mix',9],['fun',5],['art',2],['film',5]]){
   const openers=new Set()
   for(let n=0;n<count;n++){
    const m=start(mode,store)
+   assert(!m.kinds.includes('court'))
+   if(mode==='mix'||mode==='fun'){
+    assert.equal(m.kinds.length,mode==='mix'?13:7)
+    assert(m.kinds.every((kind,i)=>kind!==m.kinds[i-1]))
+   }
    const v=m.command('jump',0)
    assert.equal(v.kind,m.kinds[0])
    assert(v.eligible)
@@ -32,7 +37,7 @@ for(const [mode,count] of [['mix',9],['fun',5],['art',2],['film',5]]){
  assert(![...store.data.values()].join('').includes('Секретный ник'))
  console.log(mode,10*count,'starts, no consecutive repeated opener')
 }
-for(const [kind,bank] of Object.entries({joke:jokes,dub:dubbing,court:charges,meme:memeTasks,advice})){
+for(const [kind,bank] of Object.entries({joke:jokes,dub:dubbing,meme:memeTasks,advice})){
  const store=fresh(),seen=new Set()
  assert.equal(Object.keys(replies[kind]).length,bank.length)
  for(let i=0;i<bank.length;i++){

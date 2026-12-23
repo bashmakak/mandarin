@@ -38,7 +38,6 @@ function cue(s){
  if(st==='vote')return s.kind==='draw'?'nhost8':s.idx%4?'vote'+s.idx%4:'nhost7'
  if(st!=='show')return st
  if(s.kind==='chain')return 'gallery'
- if(s.kind==='court')return s.result?'guilty':'free'
  if(!s.players.some(p=>p.gain>0))return s.opts?'wrong':'blank'
  if(s.opts)return 'right'
  return s.comment||(s.kind==='portrait'?'detect':'nhost2')
@@ -47,7 +46,7 @@ export function Host({s,voice,hold=false}){
  const [late,setLate]=useState(false),last=useRef(''),key=cue(s),lines=voice.lines
  const leader=s.players.slice().sort((a,b)=>s.stage==='show'?b.gain-a.gain:b.points-a.points)[0]
  const pending=s.players.filter(p=>p.expected&&!p.ready)
- const top=s.stage==='show'&&leader?.gain>0&&!['court','chain','portrait','odd'].includes(s.kind)&&!s.opts&&s.pool?.[0]?.votes>s.pool?.[1]?.votes
+ const top=s.stage==='show'&&leader?.gain>0&&!['chain','portrait','odd'].includes(s.kind)&&!s.opts&&s.pool?.[0]?.votes>s.pool?.[1]?.votes
  const salutation=late?pending[0]?.name:top?name(s,s.pool[0].author):key==='nhost6'?leader?.name:null
  useEffect(()=>()=>voice.stop(),[])
  useEffect(()=>{voice.pause(!!(hold||s.paused))},[hold,s.paused])

@@ -7,7 +7,7 @@ import {statSync} from 'node:fs'
 
 const voice=k=>assert(statSync('public/voice/'+k+'.mp3').size>1000,k)
 for(const name of Object.keys(lines))voice(name)
-const sets={joke:p.jokes,dub:p.dubbing,draw:p.sketches,quiz:p.quiz,puzzle:p.puzzles,advice:p.advice,meme:p.memeTasks,chain:p.relayTasks,court:p.charges}
+const sets={joke:p.jokes,dub:p.dubbing,draw:p.sketches,quiz:p.quiz,puzzle:p.puzzles,advice:p.advice,meme:p.memeTasks,chain:p.relayTasks}
 let count=0
 for(const [kind,items] of Object.entries(sets)){
  const text=items.map(x=>!Array.isArray(x)?x:x[kind==='dub'?1:0])
@@ -20,7 +20,7 @@ for(const [kind,items] of Object.entries(sets)){
  })
  count+=items.length
 }
-assert.equal(count,240)
+assert.equal(count,224)
 for(const id of p.photos)assert(statSync('public/photos/'+id+'.jpg').size>4000)
 assert.equal(new Set(p.photos).size,60)
 for(const [tag,items] of Object.entries({...sets,photos:p.photos})){
@@ -70,4 +70,4 @@ for(const [i,kind] of app.kinds.entries()){
  }
  app.command('skip')
 }
-console.log('240 prompts, clips, 60 photos, room rematches, practice refresh OK')
+console.log('224 prompts, clips, 60 photos, room rematches, practice refresh OK')

@@ -5,7 +5,7 @@ import {statSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {santaLines,lines} from '../lib/lines.js'
 import * as p from '../lib/prompts.js'
-const files={joke:p.jokes,dub:p.dubbing,draw:p.sketches,quiz:p.quiz,puzzle:p.puzzles,advice:p.advice,meme:p.memeTasks,chain:p.relayTasks,court:p.charges}
+const files={joke:p.jokes,dub:p.dubbing,draw:p.sketches,quiz:p.quiz,puzzle:p.puzzles,advice:p.advice,meme:p.memeTasks,chain:p.relayTasks}
 assert.deepEqual(Object.keys(santaLines).sort(),Object.keys(lines).sort())
 for(const key of [...Object.keys(lines),...Object.entries(files).flatMap(([k,a])=>a.map((_,i)=>'n'+k+i))]){
  assert(index['santa/'+key+'.mp3'][0]>1000)

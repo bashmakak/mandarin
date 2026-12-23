@@ -15,7 +15,7 @@ import Practice from './practice.jsx'
 import {Face,names,Scene,LevelCards,SantaBot} from './cast'
 import {QR,Sketch,Pic,useMusic} from './widgets'
 import {X,Pause,Play,Maximize,Minimize,CircleHelp,Tv as TV,Smartphone,LogOut,SkipForward,Check,Copy,Settings2,Crown} from 'lucide-react'
-const types={odd:'Не тот вопрос',address:'Новогоднее обращение',...filmNames,meme:'Мемодел',court:'Новогодний суд',portrait:'Фоторобот',chain:'Испорченный художник',joke:'Шутка зашла',quiz:'Квиз',puzzle:'С подвохом',artist:'Подпиши шедевр',draw:'Кривые ручки',dub:'Дубляж',advice:'Плохие советы'}
+const types={odd:'Не тот вопрос',address:'Новогоднее обращение',...filmNames,meme:'Мемодел',portrait:'Фоторобот',chain:'Испорченный художник',joke:'Шутка зашла',quiz:'Квиз',puzzle:'С подвохом',artist:'Подпиши шедевр',draw:'Кривые ручки',dub:'Дубляж',advice:'Плохие советы'}
 const oddTimes=[[5,'Блиц','5–8 мин'],[10,'Замес','10–16 мин'],[15,'Марафон','16–23 мин']]
 const filmTimes=[[5,'Блиц','6–10 мин'],[10,'Замес','12–20 мин'],[15,'Марафон','18–30 мин']]
 const times=[[7,'Блиц','7–10 мин'],[14,'Замес','15–20 мин'],[21,'Марафон','25–30 мин']]
@@ -54,11 +54,11 @@ function Round(props){
 function StandardRound({s,send,busy,voice,hold}){
  const [value,write]=useState(''),part=useAnswerPage(s,voice)
  const split=s.screen&&s.pool.length>6
- const {stage:st,kind,screen:tv,drawing:draw}=s,show=st==='show',vote=st==='vote',caption=st==='caption',bet=st==='bet',court=kind==='court',portrait=kind==='portrait',chain=kind==='chain'
+ const {stage:st,kind,screen:tv,drawing:draw}=s,show=st==='show',vote=st==='vote',caption=st==='caption',bet=st==='bet',portrait=kind==='portrait',chain=kind==='chain'
  const player=id=>s.players.find(p=>p.id===id),art=player(s.artist),mine=player(s.id)
  const count=s.players.filter(p=>p.ready).length,total=s.players.filter(p=>p.expected).length
  const can=!s.sent&&!tv&&!busy&&s.eligible
- const controls=st==='verdict'?[['Оправдать',0],['Виновен',1]]:bet?[0,25,50,100].map(n=>[n?n+'% · '+Math.floor((mine?.points||0)*n/100)+' очк.':'Без ставки',n]):st==='guess'?s.players.map(p=>[p.name,p.id]):null
+ const controls=bet?[0,25,50,100].map(n=>[n?n+'% · '+Math.floor((mine?.points||0)*n/100)+' очк.':'Без ставки',n]):st==='guess'?s.players.map(p=>[p.name,p.id]):null
  let title=art&&!s.pic&&!show&&!s.eligible?art.name+' рисует втайне от всех':caption?(s.eligible?'Придумай подпись к рисунку':'Как подписать этот шедевр?'):vote&&art?'Чья подпись смешнее?':s.question
  let desc=show?(s.opts?s.why:s.pool.length===0?'Никто не успел! Идём дальше.':s.pool.length===1?'Одна работа — вне конкурса':s.pool[0].votes?'За каждый голос +'+(s.double?200:100):'Никто не проголосовал'):vote?'Выбирайте лучшее. За себя нельзя':caption?'Подписи анонимны до конца голосования':s.opts?'Кто быстрее ответит верно?  +500 / +450 / +400  ·  дальше +300':draw?art?'Остальные скоро придумают подписи':'Нарисуйте на телефонах':kind==='advice'?'Дайте самый неудачный совет':kind==='dub'?'Напишите реплику персонажа':'Придумайте смешной ответ'
  let hint=kind==='meme'?'Подпись к фото…':'Твоя версия…'
@@ -69,19 +69,14 @@ function StandardRound({s,send,busy,voice,hold}){
   desc=show?'Каждый шаг цепочки даёт +50':'Идея → рисунок → описание → новый рисунок'
   hint=st==='task'?'Одна сцена, которую можно нарисовать':'Опиши чужой рисунок'
  }
- if(court){
-  title=player(s.defendant)?.name+' · '+s.question
-  desc=show?(s.result?'Виновен! Чистить мандарины.':'Оправдан! Улик маловато.'):st==='task'?(s.id===s.defendant?'Ты под судом! Пока друзья пишут улики, придумай алиби.':'Придумайте по одной нелепой улике. За улику +100.'):st==='defend'?(s.eligible?'Твоё последнее слово. Оправдайся!':'Слово подсудимому. Читаем улики.'):(s.eligible||tv?'Ваш вердикт? При равенстве голосов оправдываем.':'Присяжные решают твою судьбу.')
-  hint=st==='task'?'Наша главная улика…':'Я могу всё объяснить…'
- }
  if(portrait){
   title=show?'Это '+player(s.target)?.name+'!':s.target?'Нарисуй игрока «'+player(s.target)?.name+'»':st==='task'?'Художники рисуют одного из вас':title
   desc=show?'Угадали · '+s.result+(s.result?' · +200 за узнаваемость':' · портреты засекречены'):st==='task'?(s.eligible?'Без букв и имён. Никому не показывай экран!':'Сыщики, не подглядывайте! Скоро угадывать.'):(s.eligible?'Выбери, кто на портретах':'Сыщики выбирают. За разгадку +200 сыщику и каждому художнику.')
  }
  const first=s.players.filter(p=>p.fast===1)
- const poolVisible=vote||show||st==='guess'||st==='defend'||st==='verdict'
+ const poolVisible=vote||show||st==='guess'
  return <section className={'round '+(split?'split ':'')+(poolVisible?'compact':'')+(s.pool.length>8?' twelve':'')}>
- <div className="roundtop"><span>{s.idx+1} / {s.length}</span><b>{s.finale?'ФИНАЛ · ':''}{types[kind]}</b><span>{{show:'Итоги',bet:'Ставки',vote:'Голоса',caption:'Подписи',verdict:'Вердикт',defend:'Защита',guess:'Сыщики',sketch:'2 / 4',describe:'3 / 4',redraw:'4 / 4'}[st]||'Задание'}</span></div>
+ <div className="roundtop"><span>{s.idx+1} / {s.length}</span><b>{s.finale?'ФИНАЛ · ':''}{types[kind]}</b><span>{{show:'Итоги',bet:'Ставки',vote:'Голоса',caption:'Подписи',guess:'Сыщики',sketch:'2 / 4',describe:'3 / 4',redraw:'4 / 4'}[st]||'Задание'}</span></div>
  {s.double&&!show&&<div className="bonus">×2 · За голос 200 очков!</div>}
  {s.face!==undefined&&!vote&&!show&&<Face n={s.face} cls="actor"/>}
  <h1>{title}</h1>
@@ -89,7 +84,6 @@ function StandardRound({s,send,busy,voice,hold}){
  {show&&first.length>0&&<div className="bonus">⚡ {first.map(p=>p.name).join(' · ')} · +500 за скорость и ответ</div>}
  {s.stake>0&&<small>Твоя ставка · {s.stake}</small>}
  {s.photo&&!poolVisible&&<><Meme id={s.photo}/><a className="photoLink" href={'https://www.pexels.com/photo/'+s.photo+'/'} target="_blank" rel="noreferrer">Фото · Pexels</a></>}
- {s.defense&&<div className="plea">«{s.defense}»</div>}
  {s.gallery&&<Gallery s={s}/>}
  {s.relay!==undefined&&(Array.isArray(s.relay)?<div className="bigpic thumb"><Pic data={s.relay}/></div>:<div className="plea">{s.relay||'Сосед не успел. Импровизируй!'}</div>)}
  {s.pic&&<div className={'bigpic '+(vote||show?'thumb':'')}><Pic data={s.pic}/></div>}
@@ -98,7 +92,7 @@ function StandardRound({s,send,busy,voice,hold}){
  {s.opts&&<div className="opts">{s.opts.map((v,i)=><button key={i} className={(show&&i===s.correct?'correct ':'')+(s.mine===i?'picked ':'')+(show&&s.mine===i&&i!==s.correct?'wrong':'')} disabled={!can||show} onClick={()=>send(i)}><b>{'АБВГ'[i]}</b>{v}{show&&i===s.correct&&<Check/>}</button>)}</div>}
  {poolVisible&&s.pool.length>0&&<div className={'pool '+(kind==='draw'||portrait?'pics ':'')+(s.photo?'memes ':'')+(s.pool.length<=4?'few':'')}>{(split?s.pool.slice(6*part,6*part+6):s.pool).map((a,i)=><button key={a.num} data-reading={voice?.reading===a.num||undefined} disabled={!vote||!can||a.mine} className={(vote&&a.mine?'ours ':'')+(vote&&s.mine===a.num?'picked ':'')+(show&&a.votes&&a.votes===s.pool[0].votes?'winner':'')} onClick={()=>send(a.num)}>
  <b>{a.num+1}</b>{s.photo?<Meme id={s.photo} caption={a.data}/>:typeof a.data==='string'?<span>{a.data}</span>:<Pic data={a.data}/>}
- {a.mine&&vote&&<small>Твоя работа</small>}{show&&<small className="unmask" style={{animationDelay:i*.32+'s'}}>{player(a.author)?.name}{!portrait&&!court?' · ♥ '+a.votes:''}</small>}</button>)}</div>}
+ {a.mine&&vote&&<small>Твоя работа</small>}{show&&<small className="unmask" style={{animationDelay:i*.32+'s'}}>{player(a.author)?.name}{!portrait?' · ♥ '+a.votes:''}</small>}</button>)}</div>}
  {controls&&s.eligible&&<div className="opts">{controls.map(([label,id])=><button key={id} disabled={!can} className={s.mine===id?'picked':''} onClick={()=>send(id)}>{label}</button>)}</div>}
  {!tv&&!show&&!vote&&!controls&&s.eligible&&!s.sent&&!s.opts&&(draw?<Sketch send={send} busy={busy}/>:<form className="answer" onSubmit={e=>{e.preventDefault();if(value.trim())send(value)}}><textarea autoFocus={!s.practice} maxLength={96} placeholder={caption?'Твоя подпись':kind==='dub'?'Что он скажет?':hint} value={value} onChange={e=>write(e.target.value)}/><small>{value.length} / 96</small><button className="primary" disabled={busy||!value.trim()}>Отправить</button></form>)}
  {!tv&&!show&&s.sent&&<div className="accepted"><Check/>{bet?'Ставка принята':vote?'Голос принят':draw?'Рисунок принят':'Ответ принят'}{!controls&&!vote&&typeof s.mine==='string'&&<p>{s.mine}</p>}</div>}
