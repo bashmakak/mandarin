@@ -7,7 +7,7 @@ import {Cameo} from './ded.jsx'
 import {Prop} from './props.jsx'
 import {Face} from './cast.jsx'
 
-export default function Practice({initialMode='mix',level,name,icon,exit,music,Round,Ranking,Timer,Confetti,types}){
+export default function Practice({initialMode='mix',level,singleRound=false,returnToEditor=false,name,icon,exit,music,Round,Ranking,Timer,Confetti,types}){
  const model=useRef(null)
  if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level)
  const [v,set]=useState(()=>model.current.state())
@@ -36,11 +36,12 @@ export default function Practice({initialMode='mix',level,name,icon,exit,music,R
 
  }
  const final=v.stage==='final',playing=started&&!final
+ const exitLabel=returnToEditor?'К редактору':level?'К уровням':'В главное меню'
  const speeds=<div className="speed" role="group" aria-label="Скорость таймера">{[1,2,5].map(n=><button key={n} aria-pressed={v.speed===n} onClick={()=>cmd('speed',n)}>×{n}</button>)}</div>
  const iconButton=(label,action,child)=><button className="circle" aria-label={label} title={label} onClick={action}>{child}</button>
  return <>
  <header>
-  <div className="left">{iconButton('Выйти из теста',()=>playing?open('exit'):exit(),<LogOut/>)}<strong className="testlabel">ТЕСТ</strong></div>
+  <div className="left">{iconButton(returnToEditor?'Вернуться к редактору':'Выйти из теста',()=>playing?open('exit'):exit(),<LogOut/>)}<strong className="testlabel">ТЕСТ</strong></div>
   {playing&&!v.arena&&!['air','standings'].includes(v.stage)&&<Cameo s={v} voice={music.voice} hold={!!panel} key={'host-'+ v.turn}/>}
   {playing&&v.stage!=='upload'&&<Timer s={v} key={v.turn}/>}
   <div className="right">{playing&&v.stage!=='upload'&&iconButton(v.paused?'Продолжить':'Пауза',()=>cmd('pause'),v.paused?<Play/>:<Pause/>)}
@@ -49,7 +50,7 @@ export default function Practice({initialMode='mix',level,name,icon,exit,music,R
  {!started?<main className="practice-home">
  <h1>{level?.title||'Игра с ботами'}</h1>
  <p>Ты и четыре бота · {v.length} {v.length===1?"раунд":[2,3,4].includes(v.length)?"раунда":"раундов"}</p>
- {level?<small>Пробная партия · ответы ботов условные</small>:<Modes mode={v.mode} change={mode=>reset(mode)}/>}
+ {level?<small>{singleRound?'Проверка одного раунда без финальных ставок':'Пробная партия'} · ответы ботов условные</small>:<Modes mode={v.mode} change={mode=>reset(mode)}/>}
  {v.mode==='film'&&<small>В тесте фото остаются на устройстве. Боты используют примеры из игры. В одиночных заданиях можно передать ход боту.</small>}
  <div className="test-team">{v.players.map((p,i)=><div key={p.id}><Face n={p.icon}/><span>{i?p.name:'Ты'}</span></div>)}</div>
  <div className="testsettings"><span>Скорость таймера</span>{speeds}</div>
@@ -60,7 +61,7 @@ export default function Practice({initialMode='mix',level,name,icon,exit,music,R
  <VoiceTest voice={music.voice}/>
  </main>:final?<main className="final"><Confetti/><Cameo s={v} voice={music.voice} spot="champion"/><h1>Тест завершён!</h1><Host s={v} voice={music.voice}/><Highlights s={v}/><Ranking s={v}/>{v.canReplay&&<button className="roundselect" onClick={()=>cmd('replay')}>Повторить обращение</button>}<button className="roundselect" onClick={()=>{music.voice.stop();reset();start(false)}}>{level?'К началу теста':'Сменить режим'}</button>
  <button className="primary" onClick={()=>{reset();play(0)}}>Сыграть ещё раз</button>
- <button className="roundselect" onClick={()=>open('rounds')}>Выбрать раунд</button><button className="showlink" onClick={exit}>{level?'К уровням':'В главное меню'}</button></main>:
+ <button className="roundselect" onClick={()=>open('rounds')}>Выбрать раунд</button><button className="showlink" onClick={exit}>{exitLabel}</button></main>:
  <>
  <div className="testbar">
  <button onClick={()=>open('rounds')}><List/>Раунды</button>{speeds}
@@ -75,7 +76,7 @@ export default function Practice({initialMode='mix',level,name,icon,exit,music,R
  </>}
  {(panel||v.paused)&&<div className="shade" onClick={e=>{if(e.target===e.currentTarget)open('')}}><aside role="dialog" aria-modal="true">
  {panel&&<button className="circle close" aria-label="Закрыть" onClick={()=>open('')}><X/></button>}
- {panel==='music'?music.dialog():panel==='exit'?<><h2>Выйти из теста?</h2><p>Результаты пробной партии не сохранятся.</p><button className="primary" onClick={exit}>{level?'К уровням':'В главное меню'}</button><button className="roundselect" onClick={()=>open('')}>Остаться</button></>:panel==='rounds'?<>
+ {panel==='music'?music.dialog():panel==='exit'?<><h2>Выйти из теста?</h2><p>Результаты пробной партии не сохранятся.</p><button className="primary" onClick={exit}>{exitLabel}</button><button className="roundselect" onClick={()=>open('')}>Остаться</button></>:panel==='rounds'?<>
  <h2>Выбери раунд</h2>{started&&<button className="roundselect" onClick={()=>{music.voice.stop();music.voice.pause(false);reset();start(false);open('')}}>{level?'К началу теста':'Сменить режим'}</button>}<small>{started?'Тест начнётся с выбранного раунда. Очки обнулятся.':'После него игра продолжится по порядку.'}</small>
  <div className="roundlist">{model.current.kinds.map((kind,i)=><button key={i} className={'track '+(started&&i===v.idx?'chosen':'')} onClick={()=>play(i)}><b>{i+1}</b><Prop kind={kind}/><span>{i===v.length-1&&!level&&!['odd','film'].includes(v.mode)?'Финал · ':''}{types[kind]}</span></button>)}<button className="track encore" onClick={()=>play(v.length)}><Face n={0}/>Новогоднее обращение</button></div>
  </>:<><h2>Пауза на мандарины</h2><Face n={3}/><button className="primary" onClick={()=>cmd('pause')}>Продолжить</button></>}
