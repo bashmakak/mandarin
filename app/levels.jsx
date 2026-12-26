@@ -1,6 +1,6 @@
 'use client'
 import {useState,useRef,useEffect,useMemo} from 'react'
-import {Plus,Upload,Download,Play,Pencil,Trash2,ChevronUp,ChevronDown,Check,X,Copy,Bot,ArrowLeft,Layers,Share2,GripVertical,Search,Monitor,Smartphone,AlertCircle,ChevronLeft,ChevronRight,Undo2,List,MoreHorizontal} from 'lucide-react'
+import {Plus,Upload,Download,Play,Pencil,Trash2,ChevronUp,ChevronDown,Check,X,Copy,Bot,ArrowLeft,Layers,Share2,GripVertical,Search,Monitor,Smartphone,AlertCircle,ChevronLeft,ChevronRight,Undo2,List,MoreHorizontal,ImagePlus} from 'lucide-react'
 import {photos} from '../lib/prompts.js'
 import {picture,templates} from '../lib/memes.js'
 import {isQuiz,roundCount,validateLevel,levelKinds,maxRounds} from '../lib/levels.js'
@@ -8,6 +8,8 @@ import {freshRound,editableRound,blankLevel,rules,bankRounds,templateLevel,round
 import {create,act,view} from '../lib/game.js'
 import {Scene,LevelCards} from './cast.jsx'
 import {Prop} from './props.jsx'
+import {isLevelPhotoData,checkLevelPhoto,maxLevelPhotoChars,maxLevelRequest} from '../lib/film-storage.js'
+import {shrinkPhoto} from './photo-file.js'
 
 const examples={joke:'Напиши ситуацию или вопрос, на который хочется ответить смешно.',dub:'Опиши ситуацию. Какую реплику должен произнести герой?',advice:'Какой плохой совет должны дать игроки?',draw:'Например, дед пытается собрать ёлку.',artist:'Что должен нарисовать один игрок?',meme:'Как подписать этот кадр?',quiz:'Напиши вопрос с одним верным ответом.',puzzle:'Напиши вопрос с подвохом.',chain:'Задай тему для забавной цепочки.'}
 const titleOf=l=>l.title.trim()||'Без названия'
@@ -56,7 +58,7 @@ function Preview({round,Round,idx,length,final,isOpen,onClose,onTest,testDisable
  <div className="lvTabs" role="group" aria-label="Экран превью"><button aria-pressed={device==='phone'} onClick={()=>setDevice('phone')}><Smartphone size={17}/> Телефон</button><button aria-pressed={device==='tv'} onClick={()=>setDevice('tv')}><Monitor size={17}/> ТВ</button></div>
  <button className="lvSoft lvWide" disabled={testDisabled} onClick={onTest}><Bot size={18}/> Проверить раунд с ботами</button>{!hasTest&&<small>Тест доступен до создания комнаты.</small>}
  <div className={'lvPreview '+(device==='tv'?'lvTv':'lvPhone')} inert aria-hidden="true"><div className={device==='tv'?'tv':'phone'}><Round s={state} busy send={()=>{}} hold={true} key={round.kind+device+String(result)}/></div></div>
- {round.kind==='meme'&&!round.photo&&<small>Показана временная картинка. Перед запуском выбери мем.</small>}
+ {round.kind==='meme'&&!round.photo&&<small>Показана временная картинка. Выбери мем или своё фото.</small>}
  {isQuiz(round.kind)&&<><small>В игре варианты перемешиваются.</small><button className="lvSoft" disabled={round.correct<0} onClick={()=>setResult(v=>!v)}>{result?'Показать вопрос':'Показать результат'}</button>{result&&round.correct>=0&&<small>Верный ответ: {round.opts[round.correct]||'—'}. {round.why}</small>}</>}
  <div className="lvPreviewInfo"><b>{levelKinds[round.kind]}</b><small>{rules[round.kind]}</small>{final&&<small>Финал: перед заданием игроки делают ставки.</small>}</div>
 
@@ -64,9 +66,9 @@ function Preview({round,Round,idx,length,final,isOpen,onClose,onTest,testDisable
 }
 export default function Levels({room,close,launch,test,busy,Round,resume,consumeResume}){
  const [library,setLibrary]=useState({saved:[],drafts:[]}),[record,setRecord]=useState(null),[notice,notify]=useState(''),[error,fail]=useState(''),[persisted,setPersisted]=useState(true)
- const [panel,setPanel]=useState(null),[kind,setKind]=useState('joke'),[query,setQuery]=useState(''),[photo,setPhoto]=useState(''),[bulk,setBulk]=useState(''),[bulkPreview,setBulkPreview]=useState(null),[incoming,setIncoming]=useState(null),[bankSelected,setBankSelected]=useState([])
+ const [panel,setPanel]=useState(null),[kind,setKind]=useState('joke'),[query,setQuery]=useState(''),[photo,setPhoto]=useState(''),[bulk,setBulk]=useState(''),[bulkPreview,setBulkPreview]=useState(null),[incoming,setIncoming]=useState(null),[bankSelected,setBankSelected]=useState([]),[photoLoading,setPhotoLoading]=useState(false)
  const [position,setPosition]=useState(null),[undo,setUndo]=useState(null),[players,setPlayers]=useState(5),[previewOpen,setPreviewOpen]=useState(false),[roundsOpen,setRoundsOpen]=useState(false),[showCheck,setShowCheck]=useState(false),[confirm,ask]=useState(null)
- const input=useRef(null),root=useRef(null),editor=useRef(null),titleInput=useRef(null),question=useRef(null),latest=useRef(null),drag=useRef(null)
+ const input=useRef(null),ownPhotoInput=useRef(null),root=useRef(null),editor=useRef(null),titleInput=useRef(null),question=useRef(null),latest=useRef(null),drag=useRef(null)
  const active=record?.level.rounds[record.index],level=record?.level,index=record?.index||0
  const issues=useMemo(()=>level?levelIssues(level):[],[level])
  const warnings=useMemo(()=>level?levelWarnings(level):[],[level])
@@ -168,7 +170,7 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
   if(!file)return
   fail('');notify('')
   try{
-   if(file.size>100000)throw Error('Файл слишком большой.')
+   if(file.size>maxLevelRequest+100000)throw Error('Файл слишком большой.')
    const parsed=parseLevelFile(await file.text());setIncoming(parsed);setPanel('import')
   }catch(e){fail(e.message)}
  }
@@ -196,7 +198,21 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
    test(l,r,single)
   }catch(e){fail(e.message);setShowCheck(true)}
  }
- function openPhotos(){setQuery('');setPhoto(active.photo);setPanel('photos')}
+ function openPhotos(){setQuery('');setPhoto(isLevelPhotoData(active.photo)?'':active.photo);setPanel('photos')}
+ async function pickOwnPhoto(e){
+  const file=e.target.files?.[0];e.target.value=''
+  if(!file||photoLoading)return
+  const start=latest.current,target=start?.level.rounds[start.index]
+  if(!target||target.kind!=='meme')return
+  fail('');setPhotoLoading(true)
+  try{
+   const image=await shrinkPhoto(file,{maxChars:maxLevelPhotoChars,level:true});checkLevelPhoto(image)
+   const now=latest.current
+   if(!now||now.level.rounds[now.index]!==target){fail('Раунд изменился. Выбери фото ещё раз.');return}
+   update({photo:image});setPanel(null)
+  }catch{fail(file.size>25*1024*1024?'Фото больше 25 МБ.':'Не удалось открыть фото. Попробуй другой снимок или скриншот.')}
+  finally{setPhotoLoading(false)}
+ }
  function openBank(){fail('');setKind(active.kind);setQuery('');setPanel('replace')}
  function chooseType(v){update({kind:v});setPanel(null)}
  const rowLabel=(r,i)=>'Раунд '+(i+1)+' · '+levelKinds[r.kind]
@@ -272,7 +288,12 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
    {active.opts.map((v,i)=><div className={'lvOption lvAnswer-'+i+(active.correct===i?' lvCorrect':'')} key={i}><button id={i===0?'lv-field-correct':undefined} aria-label={'Верный ответ '+(i+1)} aria-pressed={active.correct===i} onClick={()=>update({correct:i})}>{active.correct===i?<Check/>:'АБВГ'[i]}</button><label><input id={'lv-field-opts'+i} value={v} maxLength={44} placeholder={'Вариант '+'АБВГ'[i]} aria-label={'Вариант '+(i+1)} onChange={e=>update({opts:active.opts.map((a,j)=>j===i?e.target.value:a)})}/><span className="lvFieldFoot"><IssueText issues={activeIssues} field={'opts'+i}/><small>{v.length}/44</small></span></label></div>)}
    <IssueText issues={activeIssues} field="opts"/><IssueText issues={activeIssues} field="correct"/>
    <label className="lvField">Пояснение (необязательно)<textarea rows={2} id="lv-field-why" maxLength={100} value={active.why} placeholder="Появится после ответа" onChange={e=>update({why:e.target.value})}/><span className="lvFieldFoot"><IssueText issues={activeIssues} field="why"/><small>{active.why.length}/100</small></span></label></div>}
-   {active.kind==='meme'&&<div className="lvMemeField"><b>Изображение</b>{active.photo&&<img src={picture(active.photo)} alt={templates[active.photo]?.name||'Мем'}/>}<button id="lv-field-photo" className="lvSoft lvWide" onClick={openPhotos}>{active.photo?'Выбрать другой мем':'Выбрать мем'}</button><IssueText issues={activeIssues} field="photo"/></div>}
+   {active.kind==='meme'&&<div className="lvMemeField"><b>Изображение</b>{active.photo&&<img src={picture(active.photo)} alt={isLevelPhotoData(active.photo)?'Своё фото':templates[active.photo]?.name||'Мем'}/>}
+   <input type="file" ref={ownPhotoInput} hidden accept="image/*" aria-label="Своё фото из галереи" onChange={pickOwnPhoto}/>
+   <div className="lvPhotoChoices"><button id="lv-field-photo" className="lvSoft" onClick={openPhotos}><Layers/>Выбрать мем</button><button className="lvSoft lvOwnPhoto" disabled={photoLoading||busy} onClick={()=>ownPhotoInput.current?.click()}><ImagePlus/>{photoLoading?'Готовим фото…':isLevelPhotoData(active.photo)?'Заменить фото':'Своё фото'}</button></div>
+   {active.photo&&<button className="lvSoft lvRemovePhoto" onClick={()=>update({photo:''})}><Trash2/>Убрать изображение</button>}
+   <small>Свои фото сохраняются в файле уровня. Во время игры снимок смогут увидеть участники комнаты.</small>
+   <IssueText issues={activeIssues} field="photo"/></div>}
    {finale(level,index)&&<div className="lvFinalHint"><b>Финальный раунд</b><small>По текущим правилам игры перед ним игроки делают ставки. Последний раунд можно изменить перестановкой.</small></div>}
    <div className="lvRoundBottom"><button className="lvSoft" disabled={!index} onClick={()=>select(index-1)}><ChevronLeft/>Назад</button><button className="lvSoft" disabled={!remaining} onClick={()=>addAt(index+1)}><Plus/>Раунд</button><button className="lvSoft" onClick={()=>index===level.rounds.length-1?saveReady():select(index+1)}>{index===level.rounds.length-1?'Готово':'Далее'}<ChevronRight/></button></div>
   </section>
@@ -285,7 +306,7 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
  {['add','type'].includes(panel)&&<><div className="lvTypeGrid">{Object.keys(levelKinds).map(k=><button className="lvKindCard" key={k} onClick={()=>panel==='type'?chooseType(k):(setKind(k),setPanel('source'))}><Prop kind={k}/><span><b>{levelKinds[k]}</b><small>{rules[k]}</small></span><ChevronRight size={17}/></button>)}</div>{panel==='add'&&<button className="lvSoft" onClick={()=>{setKind('joke');setBulkPreview(null);setPanel('bulk')}}>Вставить сразу несколько заданий</button>}</>}
  {panel==='source'&&<><b>{levelKinds[kind]}</b><p>{rules[kind]}</p><button className="lvGo" onClick={()=>insert([freshRound(kind)])}><Plus/>Своё задание</button><button className="lvSoft" onClick={()=>{setQuery('');setBankSelected([]);setPanel('bank')}}><Layers/>Выбрать из банка игры</button><button className="lvSoft" onClick={()=>{setBulk('');setBulkPreview(null);setPanel('bulk')}}>Вставить список</button></>}
  {['bank','replace'].includes(panel)&&<><div className="lvSearch"><Search size={18}/><input aria-label="Поиск заданий" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Найти по тексту"/></div><small>{levelKinds[kind]} · {bank.length} заданий</small><div className="lvBank">{bank.map(({r,i})=><button key={i} aria-pressed={panel==='bank'?bankSelected.includes(i):undefined} className="lvBankItem" onClick={()=>panel==='replace'?(update(editableRound(r)),setPanel(null)):setBankSelected(a=>a.includes(i)?a.filter(x=>x!==i):[...a,i])}>{r.photo&&<img src={picture(r.photo)} alt=""/>}<span>{r.text}{isQuiz(r.kind)&&<small>Верный: {r.opts[r.correct]}</small>}</span>{bankSelected.includes(i)?<Check size={17}/>:<Plus size={17}/>}</button>)}</div>{!bank.length&&<p>Ничего не найдено.</p>}{panel==='bank'&&<div className="lvBankActions"><button className="lvGo lvWide" disabled={!bankSelected.length||bankSelected.length>remaining} onClick={()=>{const all=bankRounds(kind);insert(bankSelected.map(i=>all[i]))}}>Добавить выбранные ({bankSelected.length}/{remaining})</button></div>}</>}
- {panel==='photos'&&<><div className="lvSearch"><Search size={18}/><input value={query} aria-label="Поиск мемов" onChange={e=>setQuery(e.target.value)} placeholder="Поиск по названию"/></div><div className="lvGallery">{(active.photo&&!photos.includes(active.photo)?[active.photo,...photos]:photos).filter(id=>(templates[id]?.name||'Фото из сохранённого уровня').toLowerCase().includes(query.toLowerCase())).map(id=><button key={id} aria-pressed={id===photo} onClick={()=>setPhoto(id)}><img src={picture(id)} loading="lazy" alt=""/><small>{templates[id]?.name||'Фото из сохранённого уровня'}</small></button>)}</div>{photo&&<div className="lvChosenPhoto"><img src={picture(photo)} alt={templates[photo]?.name||'Мем'}/><button className="lvGo" onClick={()=>{update({photo});setPanel(null)}}><Check/>Выбрать этот мем</button></div>}</>}
+ {panel==='photos'&&<><button className="lvGo" disabled={photoLoading} onClick={()=>ownPhotoInput.current?.click()}><ImagePlus/>{photoLoading?'Готовим фото…':'Загрузить своё фото'}</button><div className="lvSearch"><Search size={18}/><input value={query} aria-label="Поиск мемов" onChange={e=>setQuery(e.target.value)} placeholder="Поиск по названию"/></div><div className="lvGallery">{(active.photo&&!isLevelPhotoData(active.photo)&&!photos.includes(active.photo)?[active.photo,...photos]:photos).filter(id=>(templates[id]?.name||'Фото из сохранённого уровня').toLowerCase().includes(query.toLowerCase())).map(id=><button key={id} aria-pressed={id===photo} onClick={()=>setPhoto(id)}><img src={picture(id)} loading="lazy" alt=""/><small>{templates[id]?.name||'Фото из сохранённого уровня'}</small></button>)}</div>{photo&&<div className="lvChosenPhoto"><img src={picture(photo)} alt={templates[photo]?.name||'Мем'}/><button className="lvGo" onClick={()=>{update({photo});setPanel(null)}}><Check/>Выбрать этот мем</button></div>}</>}
  {panel==='bulk'&&<><label className="lvField">Тип задания<select value={kind} onChange={e=>{setKind(e.target.value);setBulkPreview(null)}}>{Object.keys(levelKinds).map(k=><option key={k} value={k}>{levelKinds[k]}</option>)}</select></label><small>{isQuiz(kind)?'Один вопрос в блоке: вопрос, четыре строки A) … B) … C) … D) …, Ответ: B; необязательное пояснение. Между вопросами пустая строка.':'Одно задание в строке. Перед добавлением можно проверить весь список.'} Доступно {remaining} мест.</small><textarea rows={7} maxLength={40000} aria-label="Список заданий" value={bulk} placeholder={isQuiz(kind)?'Вопрос?\nA) ...\nB) ...\nC) ...\nD) ...\nОтвет: B':'Первое задание\nВторое задание'} onChange={e=>{setBulk(e.target.value);setBulkPreview(null)}}/><button className="lvSoft" disabled={!bulk.trim()} onClick={()=>{try{const rows=bulkRounds(kind,bulk);if(rows.length>maxRounds)throw Error('Не больше 21 задания за раз.');setBulkPreview(rows.map(r=>({r,checked:true})))}catch(e){fail(e.message);notify('')}}}>Проверить список</button>
  {bulkPreview&&<><div className="lvBank">{bulkPreview.map((row,i)=><label className="lvBulkRow" key={i}><input type="checkbox" checked={row.checked} onChange={e=>setBulkPreview(a=>a.map((x,j)=>j===i?{...x,checked:e.target.checked}:x))}/><span>{row.r.text}</span></label>)}</div><button className="lvGo" disabled={!bulkPreview.some(x=>x.checked)||bulkPreview.filter(x=>x.checked).length>remaining} onClick={()=>insert(bulkPreview.filter(x=>x.checked).map(x=>x.r))}>Добавить выбранные ({bulkPreview.filter(x=>x.checked).length})</button></>}</>}
  {panel==='import'&&incoming&&<><h3>{titleOf(incoming.level)}</h3><p>{roundCount(incoming.level.rounds.length)} · {incoming.draft?'Черновик':'Готовый уровень'}</p><small>Импорт создаст новую копию и не заменит существующие уровни.</small><div className="lvBar"><button className="lvSoft" onClick={()=>setPanel(null)}>Отмена</button><button className="lvGo" onClick={acceptImport}><Upload/>Импортировать</button></div></>}

@@ -8,6 +8,8 @@ import {Pic} from './widgets.jsx'
 
 import {publicLines,pageOf} from '../lib/narration.js'
 import {modes} from '../lib/game.js'
+import {isLevelPhotoRef} from '../lib/film-storage.js'
+import {request} from './transport.js'
 const name=(s,id)=>s.players.find(p=>p.id===id)?.name
 export function useAnswerPage(s,voice){
  const [page,set]=useState(0)
@@ -72,8 +74,34 @@ export function Host({s,voice,hold=false}){
 export function VoiceTest({voice}){
  return <button className="voiceTest" onClick={()=>{if(!voice.enabled)voice.toggle();else voice.listen()}}><Volume2 size={19}/>{voice.enabled?(voice.preview?'Остановить пример':'Послушать · '+voice.title):'Включить диктора'}</button>
 }
-export function Meme({id,caption}){
- return <div className={'snapshot '+(caption?'captioned':'')}><img alt={templates[id]?.name||"Фото для мема"} src={picture(id)}/>{caption&&<strong>{caption}</strong>}</div>
+// Fetch once per displayed round, not once for every answer card. Blob URLs never leave the browser.
+export function useLevelPhoto(id,auth){
+ const [state,set]=useState(null)
+ const code=auth?.code,key=auth?.key
+ useEffect(()=>{
+  if(!isLevelPhotoRef(id)||!code||!key)return
+  let active=true,object=null,timer
+  const stop=new AbortController()
+  async function load(attempt=0){
+   try{
+    const res=await request({action:'photo',code,key,id},stop.signal)
+    if(!res.ok)throw Error('Фото недоступно')
+    const blob=await res.blob()
+    if(active){object=URL.createObjectURL(blob);set({id,url:object})}
+   }catch{if(active&&attempt<2)timer=setTimeout(()=>load(attempt+1),900);else if(active)set({id,error:true})}
+  }
+  load()
+  return ()=>{active=false;stop.abort();clearTimeout(timer);if(object)URL.revokeObjectURL(object)}
+ },[id,code,key])
+ return isLevelPhotoRef(id)?(state?.id===id?state:{id}):{id,url:picture(id)}
+}
+export function Meme({id,caption,image}){
+ const src=image?.url||picture(id)
+ return <div className={'snapshot '+(caption?'captioned':'')}>{src?<img alt={templates[id]?.name||"Фото для мема"} src={src}/>:<div className="lvPhotoPlaceholder">{image?.error?'Не удалось загрузить фото':'Загружаем фото…'}</div>}{caption&&<strong>{caption}</strong>}</div>
+}
+function HighlightMeme({id,caption,auth}){
+ const image=useLevelPhoto(id,auth)
+ return <Meme id={id} caption={caption} image={image}/>
 }
 export function Gallery({s}){
  const [i,go]=useState(0),n=s.gallery.length
@@ -85,11 +113,11 @@ export function Gallery({s}){
  return <><div className="rail">{s.gallery[i].map(({author,data},j)=><div key={i+'-'+j}><b>{j+1} · {name(s,author)}</b>{!data?<em>Не успел</em>:typeof data==='string'?<strong>{data}</strong>:<Pic data={data}/>}</div>)}</div>
  <div className="pager">{s.gallery.map((_,j)=><button key={j} aria-pressed={i===j} onClick={()=>go(j)}>{j+1}</button>)}</div></>
 }
-export function Highlights({s}){
+export function Highlights({s,auth}){
  if(!s.best)return null
  return <div className="highlights">{['wit','art'].map(k=>{
   const a=s.best[k]
   return a?<article key={k}><b>{k==='wit'?'Шутка вечера':'В музей!'} · {name(s,a.id)}</b>
-  {a.photo?<Meme id={a.photo} caption={a.data}/>:<><small>{a.text}</small>{a.pic&&<Pic data={a.pic}/>}{typeof a.data==='string'?<strong>{a.data}</strong>:<Pic data={a.data}/>}</>}</article>:null
+  {a.photo?<HighlightMeme id={a.photo} caption={a.data} auth={auth}/>:<><small>{a.text}</small>{a.pic&&<Pic data={a.pic}/>}{typeof a.data==='string'?<strong>{a.data}</strong>:<Pic data={a.data}/>}</>}</article>:null
  })}</div>
 }

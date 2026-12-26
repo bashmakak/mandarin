@@ -1,34 +1,64 @@
 import {create,act,tick,view} from '../lib/game.js'
-import {assets,pathOf,readPhoto,visiblePhoto} from '../lib/film-storage.js'
+import {assets,pathOf,readPhoto,visiblePhoto,isLevelPhotoData,checkLevelPhoto,maxLevelRequest} from '../lib/film-storage.js'
+import {validateLevel} from '../lib/levels.js'
 const ttl=8*3600000
 const codegen=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('')
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type, apikey','Access-Control-Max-Age':'3600','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}
 const reply=(o,status=200)=>Response.json(o,{status,headers:cors})
+async function boundedBody(req){
+ const reader=req.body?.getReader(),decoder=new TextDecoder()
+ if(!reader)return ''
+ let result='',size=0
+ try{
+  while(true){const {done,value}=await reader.read();if(done)break
+   size+=value.length;if(size>maxLevelRequest){await reader.cancel();throw Error('Слишком большой запрос')}
+   result+=decoder.decode(value,{stream:true})
+  }
+  return result+decoder.decode()
+ }finally{reader.releaseLock()}
+}
+// The JSON file stays portable on the device. Only private storage references enter room state.
+async function prepareLevel(level,db,pending){
+ const clean=validateLevel(level),known=new Map()
+ for(const r of clean.rounds){
+  if(!isLevelPhotoData(r.photo))continue
+  const data=r.photo
+  if(!known.has(data)){
+   const id='level:'+crypto.randomUUID()
+   pending.push(id)
+   await db.put(pathOf(id),checkLevelPhoto(data))
+   known.set(data,id)
+  }
+  r.photo=known.get(data)
+ }
+ return clean
+}
 export async function game(req,db,publicKey){
  const received=Date.now()
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors})
  if(req.method!=='POST'||!publicKey||req.headers.get('apikey')!==publicKey)return reply({error:'Нет доступа'},403)
- let pending=null
+ let pending=null,levelPending=[],prepared=null
  try{
-  if(!req.headers.get('content-type')?.startsWith('application/json')||Number(req.headers.get('content-length'))>245000)return reply({error:'Слишком большой запрос'},400)
-  const raw=await req.text()
-  if(raw.length>240000)return reply({error:'Слишком большой запрос'},400)
+  if(!req.headers.get('content-type')?.startsWith('application/json')||Number(req.headers.get('content-length'))>maxLevelRequest)return reply({error:'Слишком большой запрос'},400)
+  let raw;try{raw=await boundedBody(req)}catch{return reply({error:'Слишком большой запрос'},400)}
   let o
   try{o=JSON.parse(raw)}catch{return reply({error:'Некорректный запрос'},400)}
   const {key,code,action}=o||{}
   if(typeof key!=='string'||!/^[a-f0-9]{40}$/.test(key))return reply({error:'Обнови страницу'},400)
-  if(raw.length>23000&&!(action==='send'&&typeof o.value?.image==='string'))return reply({error:'Слишком большой запрос'},400)
+  const levelAction=(action==='create'||action==='level')&&!!o.level
+  if(!levelAction&&(raw.length>240000||raw.length>23000&&!(action==='send'&&typeof o.value?.image==='string')))return reply({error:'Слишком большой запрос'},400)
   if(action==='create'){
    const first=create('',key)
    if(o.level){
-    try{act(first,{key,turn:first.turn,action:'level',level:o.level},Date.now())}
+    try{validateLevel(o.level)}catch(e){return reply({error:e.message},400)}
+    try{prepared=await prepareLevel(o.level,db,levelPending);act(first,{key,turn:first.turn,action:'level',level:prepared},Date.now())}
     catch(e){return reply({error:e.message},400)}
    }
    await db.cleanup(received).catch(()=>console.warn('cleanup pending'))
    for(let i=0;i<4;i++){
     const t=Date.now(),s={...first,code:codegen()}
     const topic=crypto.randomUUID()
-    if(await db.create({code:s.code,revision:1,topic,data:s,expires:t+ttl}))return reply({...view(s,key,t),revision:1,topic})
+    if(await db.create({code:s.code,revision:1,topic,data:s,expires:t+ttl})){levelPending=[];return reply({...view(s,key,t),revision:1,topic})}
    }
    return reply({error:'Не вышло создать комнату. Попробуй ещё раз.'},503)
   }
@@ -57,15 +87,20 @@ export async function game(req,db,publicKey){
     pending=crypto.randomUUID()
     await db.put(pathOf(pending),bytes)
    }
+   if(action==='level'&&s.stage==='lobby'&&o.turn===s.turn&&(s.screen===key||s.players[0]?.key===key)&&!prepared){
+    try{validateLevel(o.level)}catch(e){return reply({error:e.message},400)}
+    prepared=await prepareLevel(o.level,db,levelPending)
+   }
    if(action!=='read'){
     const draft=structuredClone(s)
-    try{act(draft,o,t,received,pending);dirty=true}
+    try{act(draft,action==='level'&&prepared?{...o,level:prepared}:o,t,received,pending);dirty=true}
     catch(e){error=e.message}
     if(!error)s=draft
    }
    if(dirty){
     if(!await db.update(code,rev,{data:s,revision:rev+1,expires:t+ttl}))continue
     if(pending&&assets(s).includes(pending))pending=null
+    if(levelPending.length)levelPending=levelPending.filter(id=>!assets(s).includes(id))
     if(before.length)await db.remove(before.filter(x=>!assets(s).includes(x)).map(pathOf)).catch(()=>console.warn('photo cleanup pending'))
     rev++
    }
@@ -76,5 +111,5 @@ export async function game(req,db,publicKey){
   }
   return reply({error:'Много ответов сразу. Повтори отправку.'},409)
  }catch(e){console.error('game request failed',e.name);return reply({error:'Сервер не ответил. Попробуй ещё раз.'},503)}
- finally{if(pending)await db.remove([pathOf(pending)]).catch(()=>{})}
+ finally{const unused=[...(pending?[pending]:[]),...levelPending];if(unused.length)await db.remove(unused.map(pathOf)).catch(()=>{})}
 }

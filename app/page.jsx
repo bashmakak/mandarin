@@ -2,9 +2,10 @@
 import {request,listen} from './transport.js'
 const gamePath=new URL('./',location.href).pathname
 import {useState,useEffect,useRef} from 'react'
-import {Modes,Host,useAnswerPage,Meme,Gallery,Highlights} from './show.jsx'
+import {Modes,Host,useAnswerPage,Meme,Gallery,Highlights,useLevelPhoto} from './show.jsx'
 import {modes} from '../lib/game.js'
 import {source} from '../lib/memes.js'
+import {isLevelPhotoData} from '../lib/film-storage.js'
 import {OddRound,Address} from './newyear.jsx'
 import {Cameo} from './ded.jsx'
 import Film from './film.jsx'
@@ -25,7 +26,7 @@ const roomCode=x=>x.toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,5)
 function read(k){try{return localStorage.getItem(k)}catch{}}
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 async function api(o){
- const res=await request(o,AbortSignal.timeout?.(o.value?.image?22000:9000))
+ const res=await request(o,AbortSignal.timeout?.(o.level?.rounds?.some(r=>isLevelPhotoData(r.photo))?60000:o.value?.image?22000:9000))
  return await res.json()
 }
 function Confetti(){
@@ -52,7 +53,8 @@ function Round(props){
  if(props.s.kind==='address')return <Address {...props}/>
  return props.s.film?<Film {...props}/>:<StandardRound {...props}/>
 }
-function StandardRound({s,send,busy,voice,hold}){
+function StandardRound({s,send,busy,voice,hold,auth}){
+ const photoImage=useLevelPhoto(s.photo,auth)
  const [value,write]=useState(''),part=useAnswerPage(s,voice)
  const split=s.screen&&s.pool.length>6
  const {stage:st,kind,screen:tv,drawing:draw}=s,show=st==='show',vote=st==='vote',caption=st==='caption',bet=st==='bet',portrait=kind==='portrait',chain=kind==='chain'
@@ -84,7 +86,7 @@ function StandardRound({s,send,busy,voice,hold}){
  <p className="desc">{desc}</p>
  {show&&first.length>0&&<div className="bonus">⚡ {first.map(p=>p.name).join(' · ')} · +500 за скорость и ответ</div>}
  {s.stake>0&&<small>Твоя ставка · {s.stake}</small>}
- {s.photo&&!poolVisible&&<><Meme id={s.photo}/><a className="photoLink" href={source(s.photo)} target="_blank" rel="noreferrer">Источник кадра</a></>}
+ {s.photo&&!poolVisible&&<><Meme id={s.photo} image={photoImage}/>{source(s.photo)&&<a className="photoLink" href={source(s.photo)} target="_blank" rel="noreferrer">Источник кадра</a>}</>}
  {s.gallery&&<Gallery s={s}/>}
  {s.relay!==undefined&&(Array.isArray(s.relay)?<div className="bigpic thumb"><Pic data={s.relay}/></div>:<div className="plea">{s.relay||'Сосед не успел. Импровизируй!'}</div>)}
  {s.pic&&<div className={'bigpic '+(vote||show?'thumb':'')}><Pic data={s.pic}/></div>}
@@ -92,7 +94,7 @@ function StandardRound({s,send,busy,voice,hold}){
  {show&&art&&s.pic&&<p>Художник — {art.name} · +200</p>}
  {s.opts&&<div className="opts">{s.opts.map((v,i)=><button key={i} className={(show&&i===s.correct?'correct ':'')+(s.mine===i?'picked ':'')+(show&&s.mine===i&&i!==s.correct?'wrong':'')} disabled={!can||show} onClick={()=>send(i)}><b>{'АБВГ'[i]}</b>{v}{show&&i===s.correct&&<Check/>}</button>)}</div>}
  {poolVisible&&s.pool.length>0&&<div className={'pool '+(kind==='draw'||portrait?'pics ':'')+(s.photo?'memes ':'')+(s.pool.length<=4?'few':'')}>{(split?s.pool.slice(6*part,6*part+6):s.pool).map((a,i)=><button key={a.num} data-reading={voice?.reading===a.num||undefined} disabled={!vote||!can||a.mine} className={(vote&&a.mine?'ours ':'')+(vote&&s.mine===a.num?'picked ':'')+(show&&a.votes&&a.votes===s.pool[0].votes?'winner':'')} onClick={()=>send(a.num)}>
- <b>{a.num+1}</b>{s.photo?<Meme id={s.photo} caption={a.data}/>:typeof a.data==='string'?<span>{a.data}</span>:<Pic data={a.data}/>}
+ <b>{a.num+1}</b>{s.photo?<Meme id={s.photo} caption={a.data} image={photoImage}/>:typeof a.data==='string'?<span>{a.data}</span>:<Pic data={a.data}/>}
  {a.mine&&vote&&<small>Твоя работа</small>}{show&&<small className="unmask" style={{animationDelay:i*.32+'s'}}>{player(a.author)?.name}{!portrait?' · ♥ '+a.votes:''}</small>}</button>)}</div>}
  {controls&&s.eligible&&<div className="opts">{controls.map(([label,id])=><button key={id} disabled={!can} className={s.mine===id?'picked':''} onClick={()=>send(id)}>{label}</button>)}</div>}
  {!tv&&!show&&!vote&&!controls&&s.eligible&&!s.sent&&!s.opts&&(draw?<Sketch send={send} busy={busy}/>:<form className="answer" onSubmit={e=>{e.preventDefault();if(value.trim())send(value)}}><textarea autoFocus={!s.practice} maxLength={96} placeholder={caption?'Твоя подпись':kind==='dub'?'Что он скажет?':hint} value={value} onChange={e=>write(e.target.value)}/><small>{value.length} / 96</small><button className="primary" disabled={busy||!value.trim()}>Отправить</button></form>)}
@@ -261,7 +263,7 @@ export default function Game(){
  <button className="showlink" onClick={()=>pop('link')}>Позвать друзей</button></main>)}
  {playing&&<Round auth={keys.current} voice={tv?music.voice:null} s={s} busy={busy} send={value=>perform('send',{value})} key={s.turn}/>}
  {s?.stage==='final'&&<main className="final"><Cameo s={s} voice={tv?music.voice:null} spot="champion"/><div className="podium">{s.players.filter(p=>p.points===Math.max(...s.players.map(x=>x.points))).map(p=><Face n={p.icon} key={p.id}/>)}</div>
- <h1>{s.players.filter(p=>p.points===Math.max(...s.players.map(x=>x.points))).length>1?'Делим золото!':'Победитель — '+s.players.slice().sort((a,b)=>b.points-a.points)[0].name+'!'}</h1><Highlights s={s}/>{tv&&<Host s={s} voice={music.voice}/>}<Ranking s={s}/>{s.host?<>{s.canReplay&&<button className="roundselect" onClick={()=>perform('replay')}>Повторить обращение</button>}<button className="primary" onClick={()=>perform('again')}>Ещё партия</button></>:<p>Сделай скрин на память!</p>}</main>}
+ <h1>{s.players.filter(p=>p.points===Math.max(...s.players.map(x=>x.points))).length>1?'Делим золото!':'Победитель — '+s.players.slice().sort((a,b)=>b.points-a.points)[0].name+'!'}</h1><Highlights s={s} auth={keys.current}/>{tv&&<Host s={s} voice={music.voice}/>}<Ranking s={s}/>{s.host?<>{s.canReplay&&<button className="roundselect" onClick={()=>perform('replay')}>Повторить обращение</button>}<button className="primary" onClick={()=>perform('again')}>Ещё партия</button></>:<p>Сделай скрин на память!</p>}</main>}
  {playing&&s.paused&&<div className="shade"><aside><h2>Пауза на мандарины</h2><Cameo s={s} spot="breakTime"/>{s.host?<button className="primary" onClick={()=>perform('pause')}>Продолжить</button>:<p>Скоро продолжим</p>}</aside></div>}
  {levelOpen&&(!s||s.stage==='lobby'&&s.host)&&<Levels busy={busy} room={s?.code} close={()=>{openLevels(false);if(!s)history.replaceState(null,'',gamePath)}} launch={level=>perform(s?'level':'create',{level})} Round={Round} resume={trialResume} consumeResume={()=>setTrialResume(null)} test={!s?(level,draft,single)=>{setTrial(level);setTrialResume(draft);setTrialSingle(!!single);openLevels(false);page('test')}:null}/>}
  {modal&&<div className="shade" onClick={e=>{if(e.target===e.currentTarget)pop('')}}><aside role="dialog"><button className="circle close" aria-label="Закрыть" onClick={()=>pop('')}><X/></button>

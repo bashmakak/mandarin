@@ -5,22 +5,8 @@ import {Camera,Check,Images,ImagePlus} from 'lucide-react'
 import {filmNames} from '../lib/film.js'
 import {Face} from './cast.jsx'
 import {Host,useAnswerPage} from './show.jsx'
+import {shrinkPhoto} from './photo-file.js'
 
-async function shrink(file){
- const url=URL.createObjectURL(file),img=new Image()
- try{
-  img.src=url;await img.decode()
-  const c=document.createElement('canvas'),ctx=c.getContext('2d')
-  for(const [side,q] of [[1200,.82],[1024,.72],[864,.64],[720,.55],[560,.5]]){
-   const k=Math.min(1,side/Math.max(img.naturalWidth,img.naturalHeight))
-   c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k))
-   ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
-   const src=c.toDataURL('image/jpeg',q)
-   if(src.startsWith('data:image/jpeg;')&&src.length<228000)return src
-  }
-  throw Error()
- }finally{URL.revokeObjectURL(url)}
-}
 function Upload({s,send,busy}){
  const [image,set]=useState(''),[wait,loading]=useState(false),[error,warn]=useState(''),[truth,write]=useState(''),[target,choose]=useState('')
  const input=useRef(null),story=s.kind==='story',pixels=s.kind==='pixels'
@@ -28,7 +14,7 @@ function Upload({s,send,busy}){
   const file=e.target.files?.[0]
   if(!file)return
   e.target.value='';loading(true);warn('');set('')
-  try{set(await shrink(file))}catch{warn('Этот снимок не открылся. Выбери другой или сделай скриншот.')}finally{loading(false)}
+  try{set(await shrinkPhoto(file))}catch{warn('Этот снимок не открылся. Выбери другой или сделай скриншот.')}finally{loading(false)}
  }
  return <div className="filmUpload">
   <input type="file" hidden accept="image/*" aria-label="Снимок из галереи" ref={input} onChange={pick}/>

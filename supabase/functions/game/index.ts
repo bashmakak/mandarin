@@ -575,6 +575,41 @@ var puzzles = [
 var legacyPhotos = [733835, 2315712, 3319894, 3760809, 3961063, 4329921, 4669909, 4670593, 5257822, 5480700, 5900037, 6113547, 6194157, 6260625, 6517189, 7447043, 7455191, 7544706, 7620776, 7710217, 7867634, 7926730, 7927358, 8237003, 8416234, 8559963, 8638845, 8885504, 8907170, 9969407, 10160029, 10220311, 10677964, 11340435, 11556738, 12955914, 13529141, 14588926, 14714712, 16417902, 16589528, 16733331, 17813e3, 19139243, 19554848, 20179574, 20376039, 29013595, 29209426, 29952135, 30258556, 32230182, 32919409, 35371032, 36763328, 36812990, 37477829, 40567252, 40854277, 40894992];
 var photos = ["r0_0", "u109", "u110", "r3_0", "u27", "u22", "u47", "r7_0", "r8_0", "r10_0", "r11_1", "r12_0", "r14_0", "r15_0", "r17_0", "r19_0", "r21_0", "r23_0", "r26_0", "r29_0", "r30_0", "r33_0", "r34_0", "r40_0", "r57_0", "r71_0", "r72_0", "r74_2", "r75_0", "r78_0", "r79_0", "r80_0", "r81_1", "r83_0", "r84_0", "r86_2", "r87_0", "r88_1", "r91_0", "r93_1", "r96_0", "i16", "i37", "i44", "i58", "i74", "i75", "i77", "i9", "mdoge", "mgrumpycat", "mnoidea", "mseagull", "msuccess", "mtenguy", "u8", "u33", "u54", "u55", "u71"];
 
+// lib/film-storage.js
+var prefix = "data:image/jpeg;base64,";
+var maxLevelPhotoChars = 8e4;
+var maxLevelRequest = 18e5;
+var isLevelPhotoData = (id) => typeof id === "string" && id.startsWith(prefix) && id.length <= maxLevelPhotoChars;
+var isLevelPhotoRef = (id) => typeof id === "string" && /^level:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id);
+function checkLevelPhoto(id) {
+  if (!isLevelPhotoData(id)) throw Error("Фото слишком большое.");
+  return readPhoto(id);
+}
+function readPhoto(src) {
+  if (typeof src !== "string" || !src.startsWith(prefix) || src.length > 23e4) throw Error("Фото слишком большое. Выбери другой снимок.");
+  const body = atob(src.slice(prefix.length)), n = body.length;
+  if (!body.startsWith("ÿØÿ") || !body.endsWith("ÿÙ") || n < 100) throw Error("Нужен снимок в формате JPEG.");
+  let frame = false;
+  for (let i = 2; i < n - 4; ) {
+    if (body.charCodeAt(i) !== 255) break;
+    const m = body.charCodeAt(i + 1), len = body.charCodeAt(i + 2) * 256 + body.charCodeAt(i + 3);
+    if (m === 218 && frame) return Uint8Array.from(body, (x) => x.charCodeAt(0));
+    if (len < 2 || i + 2 + len > n || m === 225 || m === 237 || m === 254) break;
+    if ([192, 193, 194].includes(m)) {
+      const h = body.charCodeAt(i + 5) * 256 + body.charCodeAt(i + 6), w = body.charCodeAt(i + 7) * 256 + body.charCodeAt(i + 8);
+      if (!h || !w || h > 1280 || w > 1280 || len < 8) break;
+      frame = true;
+    }
+    i += 2 + len;
+  }
+  throw Error("Не удалось прочитать фото. Попробуй другой снимок.");
+}
+var assets = (s) => [.../* @__PURE__ */ new Set([...Object.values(s?.film?.photos || {}), ...(s?.custom?.rounds || []).map((r) => r.photo).filter(isLevelPhotoRef)])];
+var pathOf = (id) => isLevelPhotoRef(id) ? "level/" + id.slice(6) + ".jpg" : "film/" + id + ".jpg";
+function visiblePhoto(v, id) {
+  return typeof id === "string" && !!id && (isLevelPhotoRef(id) ? v.photo === id || Object.values(v.best || {}).some((x) => x?.photo === id) : v.frame === id || v.pool?.some((x) => x.frame === id));
+}
+
 // lib/levels.js
 var levelKinds = { joke: "Дуэль", dub: "Комикс", draw: "Рисовашка", quiz: "Викторина", meme: "Подпись к фото", puzzle: "С подвохом", advice: "Стендап · плохие советы", artist: "Подпиши рисунок", chain: "Испорченный художник" };
 var maxRounds = 21;
@@ -583,7 +618,7 @@ var clean = (v, n, msg, optional = false) => {
   if (typeof v !== "string" || v.length > n || !optional && !v.trim()) throw Error(msg);
   return v.replace(/\s+/g, " ").trim();
 };
-function validateLevel(raw) {
+function validateLevel(raw, { stored = false } = {}) {
   const title = clean(raw?.title, 48, "Дай уровню название до 48 символов.");
   if (!Array.isArray(raw.rounds) || !raw.rounds.length || raw.rounds.length > maxRounds) throw Error("Уровень должен содержать от 1 до 21 раунда.");
   const rounds = raw.rounds.map((v, i) => {
@@ -599,13 +634,20 @@ function validateLevel(raw) {
       r.why = clean(v.why ?? "", 100, label + "Сократи пояснение до 100 символов.", true);
     }
     if (kind === "meme") {
-      if (!photos.includes(v.photo) && !legacyPhotos.includes(v.photo)) throw Error(label + "Выбери картинку.");
+      if (isLevelPhotoData(v.photo)) {
+        try {
+          checkLevelPhoto(v.photo);
+        } catch {
+          throw Error(label + "Фото повреждено или слишком большое. Выбери другой снимок.");
+        }
+      } else if (!(stored && isLevelPhotoRef(v.photo)) && !photos.includes(v.photo) && !legacyPhotos.includes(v.photo)) throw Error(label + "Выбери картинку.");
       r.photo = v.photo;
     }
     return r;
   });
   const level = { title, rounds };
-  if (new TextEncoder().encode(JSON.stringify(level)).length > 22600) throw Error("Слишком много текста. Сократи задания или раздели уровень на два.");
+  const textOnly = { title, rounds: rounds.map((r) => isLevelPhotoData(r.photo) ? { ...r, photo: "own" } : r) };
+  if (new TextEncoder().encode(JSON.stringify(textOnly)).length > 22600) throw Error("Слишком много текста. Сократи задания или раздели уровень на два.");
   return level;
 }
 function customDeck(s, shuffle2) {
@@ -989,7 +1031,7 @@ function act(s, o, t, received = t, asset = null) {
     return;
   }
   if (action === "level" && host && lobby) {
-    const level = validateLevel(o.level);
+    const level = validateLevel(o.level, { stored: true });
     if (!s.custom) s.normalLength = s.length;
     s.custom = level;
     s.length = level.rounds.length;
@@ -1145,47 +1187,59 @@ function view(s, key, t) {
   };
 }
 
-// lib/film-storage.js
-var prefix = "data:image/jpeg;base64,";
-function readPhoto(src) {
-  if (typeof src !== "string" || !src.startsWith(prefix) || src.length > 23e4) throw Error("Фото слишком большое. Выбери другой снимок.");
-  const body = atob(src.slice(prefix.length)), n = body.length;
-  if (!body.startsWith("ÿØÿ") || !body.endsWith("ÿÙ") || n < 100) throw Error("Нужен снимок в формате JPEG.");
-  let frame = false;
-  for (let i = 2; i < n - 4; ) {
-    if (body.charCodeAt(i) !== 255) break;
-    const m = body.charCodeAt(i + 1), len = body.charCodeAt(i + 2) * 256 + body.charCodeAt(i + 3);
-    if (m === 218 && frame) return Uint8Array.from(body, (x) => x.charCodeAt(0));
-    if (len < 2 || i + 2 + len > n || m === 225 || m === 237 || m === 254) break;
-    if ([192, 193, 194].includes(m)) {
-      const h = body.charCodeAt(i + 5) * 256 + body.charCodeAt(i + 6), w = body.charCodeAt(i + 7) * 256 + body.charCodeAt(i + 8);
-      if (!h || !w || h > 1280 || w > 1280 || len < 8) break;
-      frame = true;
-    }
-    i += 2 + len;
-  }
-  throw Error("Не удалось прочитать фото. Попробуй другой снимок.");
-}
-var assets = (s) => Object.values(s?.film?.photos || {});
-var pathOf = (id) => "film/" + id + ".jpg";
-function visiblePhoto(v, id) {
-  return typeof id === "string" && !!id && (v.frame === id || v.pool?.some((x) => x.frame === id));
-}
-
 // server/game.js
 var ttl = 8 * 36e5;
 var codegen = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (n) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[n % 32]).join("");
 var cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type, apikey", "Access-Control-Max-Age": "3600", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
 var reply = (o, status = 200) => Response.json(o, { status, headers: cors });
+async function boundedBody(req) {
+  const reader = req.body?.getReader(), decoder = new TextDecoder();
+  if (!reader) return "";
+  let result = "", size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.length;
+      if (size > maxLevelRequest) {
+        await reader.cancel();
+        throw Error("Слишком большой запрос");
+      }
+      result += decoder.decode(value, { stream: true });
+    }
+    return result + decoder.decode();
+  } finally {
+    reader.releaseLock();
+  }
+}
+async function prepareLevel(level, db2, pending) {
+  const clean2 = validateLevel(level), known = /* @__PURE__ */ new Map();
+  for (const r of clean2.rounds) {
+    if (!isLevelPhotoData(r.photo)) continue;
+    const data = r.photo;
+    if (!known.has(data)) {
+      const id = "level:" + crypto.randomUUID();
+      pending.push(id);
+      await db2.put(pathOf(id), checkLevelPhoto(data));
+      known.set(data, id);
+    }
+    r.photo = known.get(data);
+  }
+  return clean2;
+}
 async function game(req, db2, publicKey2) {
   const received = Date.now();
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST" || !publicKey2 || req.headers.get("apikey") !== publicKey2) return reply({ error: "Нет доступа" }, 403);
-  let pending = null;
+  let pending = null, levelPending = [], prepared = null;
   try {
-    if (!req.headers.get("content-type")?.startsWith("application/json") || Number(req.headers.get("content-length")) > 245e3) return reply({ error: "Слишком большой запрос" }, 400);
-    const raw = await req.text();
-    if (raw.length > 24e4) return reply({ error: "Слишком большой запрос" }, 400);
+    if (!req.headers.get("content-type")?.startsWith("application/json") || Number(req.headers.get("content-length")) > maxLevelRequest) return reply({ error: "Слишком большой запрос" }, 400);
+    let raw;
+    try {
+      raw = await boundedBody(req);
+    } catch {
+      return reply({ error: "Слишком большой запрос" }, 400);
+    }
     let o;
     try {
       o = JSON.parse(raw);
@@ -1194,12 +1248,19 @@ async function game(req, db2, publicKey2) {
     }
     const { key, code, action } = o || {};
     if (typeof key !== "string" || !/^[a-f0-9]{40}$/.test(key)) return reply({ error: "Обнови страницу" }, 400);
-    if (raw.length > 23e3 && !(action === "send" && typeof o.value?.image === "string")) return reply({ error: "Слишком большой запрос" }, 400);
+    const levelAction = (action === "create" || action === "level") && !!o.level;
+    if (!levelAction && (raw.length > 24e4 || raw.length > 23e3 && !(action === "send" && typeof o.value?.image === "string"))) return reply({ error: "Слишком большой запрос" }, 400);
     if (action === "create") {
       const first2 = create("", key);
       if (o.level) {
         try {
-          act(first2, { key, turn: first2.turn, action: "level", level: o.level }, Date.now());
+          validateLevel(o.level);
+        } catch (e) {
+          return reply({ error: e.message }, 400);
+        }
+        try {
+          prepared = await prepareLevel(o.level, db2, levelPending);
+          act(first2, { key, turn: first2.turn, action: "level", level: prepared }, Date.now());
         } catch (e) {
           return reply({ error: e.message }, 400);
         }
@@ -1208,7 +1269,10 @@ async function game(req, db2, publicKey2) {
       for (let i = 0; i < 4; i++) {
         const t = Date.now(), s = { ...first2, code: codegen() };
         const topic = crypto.randomUUID();
-        if (await db2.create({ code: s.code, revision: 1, topic, data: s, expires: t + ttl })) return reply({ ...view(s, key, t), revision: 1, topic });
+        if (await db2.create({ code: s.code, revision: 1, topic, data: s, expires: t + ttl })) {
+          levelPending = [];
+          return reply({ ...view(s, key, t), revision: 1, topic });
+        }
       }
       return reply({ error: "Не вышло создать комнату. Попробуй ещё раз." }, 503);
     }
@@ -1241,10 +1305,18 @@ async function game(req, db2, publicKey2) {
         pending = crypto.randomUUID();
         await db2.put(pathOf(pending), bytes);
       }
+      if (action === "level" && s.stage === "lobby" && o.turn === s.turn && (s.screen === key || s.players[0]?.key === key) && !prepared) {
+        try {
+          validateLevel(o.level);
+        } catch (e) {
+          return reply({ error: e.message }, 400);
+        }
+        prepared = await prepareLevel(o.level, db2, levelPending);
+      }
       if (action !== "read") {
         const draft = structuredClone(s);
         try {
-          act(draft, o, t, received, pending);
+          act(draft, action === "level" && prepared ? { ...o, level: prepared } : o, t, received, pending);
           dirty = true;
         } catch (e) {
           error = e.message;
@@ -1254,6 +1326,7 @@ async function game(req, db2, publicKey2) {
       if (dirty) {
         if (!await db2.update(code, rev, { data: s, revision: rev + 1, expires: t + ttl })) continue;
         if (pending && assets(s).includes(pending)) pending = null;
+        if (levelPending.length) levelPending = levelPending.filter((id) => !assets(s).includes(id));
         if (before.length) await db2.remove(before.filter((x) => !assets(s).includes(x)).map(pathOf)).catch(() => console.warn("photo cleanup pending"));
         rev++;
       }
@@ -1271,7 +1344,8 @@ async function game(req, db2, publicKey2) {
     console.error("game request failed", e.name);
     return reply({ error: "Сервер не ответил. Попробуй ещё раз." }, 503);
   } finally {
-    if (pending) await db2.remove([pathOf(pending)]).catch(() => {
+    const unused = [...pending ? [pending] : [], ...levelPending];
+    if (unused.length) await db2.remove(unused.map(pathOf)).catch(() => {
     });
   }
 }
