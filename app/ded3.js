@@ -46,6 +46,16 @@ export async function lookup(key){
   if(result instanceof Blob){remember(key,result);return result}
  }catch{}
 }
+const mobile=()=>typeof navigator!=='undefined'&&(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.maxTouchPoints>1)
+export function speechError(reason,stage){
+ const phone='Закрой тяжёлые вкладки и повтори. Если не поможет, скачай уровень и озвучь его на компьютере.'
+ if(reason==='memory')return 'Для Деда № 3 не хватило оперативной памяти. '+phone
+ if(reason==='silent'||reason==='long')return 'Не удалось дочитать фразу. Попробуй сократить вопрос или написать числа словами.'
+ if(reason==='engine version'||reason==='integrity'||reason==='format')return 'Файл голоса не прошёл проверку. Обнови страницу и повтори.'
+ if(reason==='runtime'||stage==='build'||stage==='render')return (stage==='render'?'Сбой при озвучке вопроса. ':'Не удалось запустить загруженную модель. ')+phone
+ if(stage==='download'||/network|fetch|HTTP|timeout|load failed/i.test(reason))return 'Загрузка прервалась. Проверь интернет и повтори. Сохранённые части загрузятся с устройства.'
+ return 'Браузер не смог открыть модуль озвучки. Обнови страницу или открой уровень на компьютере.'
+}
 function release(){clearTimeout(timer);clearTimeout(idle);worker?.terminate();worker=null}
 export function cancelSpeech(reason=''){
  release();current='';queue.length=0;message='';error=reason;notify()
@@ -53,7 +63,7 @@ export function cancelSpeech(reason=''){
 function next(){
  if(current)return
  clearTimeout(idle)
- if(!queue.length){idle=setTimeout(release,90000);notify();return}
+ if(!queue.length){idle=setTimeout(release,mobile()?10000:90000);notify();return}
  current=queue.shift()
  message='Подготовка голоса…';notify()
  run(current).catch(()=>cancelSpeech('Не удалось запустить голос. Попробуй в Chrome на компьютере.'))
@@ -63,12 +73,13 @@ async function run(key){
  if(current!==key)return
  if(exists){current='';message='';next();return}
  if(!worker){
-  worker=new Worker('./public/ded3/worker.js?v=2',{type:'module'})
-  worker.onerror=()=>cancelSpeech('Не удалось запустить голос. Проверь подключение или открой игру на компьютере.')
+  worker=new Worker('./public/ded3/worker.js?v=3',{type:'module'})
   const active=worker
+  let stage='start'
+  worker.onerror=worker.onmessageerror=()=>{if(worker===active)cancelSpeech(speechError('',stage))}
   worker.onmessage=async({data})=>{
    if(active!==worker)return
-   if(data.failed){cancelSpeech('Не удалось озвучить. Проверь сеть и свободную память, затем повтори.');return}
+   if(data.failed){cancelSpeech(speechError(data.reason,stage));return}
    if(data.output){
     clearTimeout(timer)
     const blob=new Blob([data.output],{type:'audio/wav'}),key=current
@@ -77,12 +88,13 @@ async function run(key){
     if(active!==worker)return
     current='';message='';next();return
    }
-   message=data.progress!=null?'Загрузка голоса · '+data.progress+'%':'Озвучиваю…'+(data.seconds?' Записано '+data.seconds+' с':'')
+   stage=data.stage==='build'?'build':data.progress!=null?'download':'render'
+   message=stage==='build'?'Файлы загружены. Запускаю Деда…':data.stage==='retry'?'Повторная запись…':data.progress!=null?'Загрузка голоса · '+data.progress+'%':'Озвучиваю…'+(data.seconds?' Записано '+data.seconds+' с':'')
    notify()
   }
  }
  timer=setTimeout(()=>cancelSpeech('Слишком долго. Закрой лишние вкладки и повтори.'),900000)
- worker.postMessage({text:key})
+ worker.postMessage({text:key,mobile:mobile()})
 }
 export function generate(rounds){
  error=''

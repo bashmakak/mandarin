@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {phrase,visibleQuestion,unpackAudio} from '../app/ded3.js'
+import {phrase,visibleQuestion,unpackAudio,speechError} from '../app/ded3.js'
 import {shortPauses} from '../public/ded3/pace.js'
 import {create,view,act} from '../lib/game.js'
 const a=new Float32Array(96000)
@@ -32,3 +32,26 @@ assert.equal(unpackAudio([r],packed()).length,1)
 bytes[24]=0
 assert.deepEqual(unpackAudio([r],packed()),[])
 assert.deepEqual(unpackAudio([r],[{index:0,wav:'https://example.invalid'}]),[])
+
+assert.match(speechError('memory','build'),/оперативной памяти/)
+assert.match(speechError('','build'),/загруженную модель/)
+assert.match(speechError('runtime','render'),/озвучке вопроса/)
+assert.match(speechError('silent','render'),/сократить вопрос/)
+
+// Simulate an iPhone running out of disk space on the last write. The
+// verified bytes are already in memory and should still be used.
+const {loadParts}=await import('../public/ded3/loader.js')
+const events=[]
+const access={
+ truncate(){},write(data){return data.length},
+ async flush(){throw new Error('quota')},async close(){events.push('closed')}
+}
+const dir={async getFileHandle(){return {async createSyncAccessHandle(){return access}}}}
+const originalFetch=globalThis.fetch
+Object.defineProperty(navigator,'storage',{configurable:true,value:{async getDirectory(){return {async getDirectoryHandle(){return dir}}}}})
+globalThis.fetch=async()=>{events.push('fetch');return new Response(new Uint8Array(32))}
+try{
+ const runtime={write_part(){events.push('write')},end_part(){events.push('ready')}}
+ await loadParts({runtime,manifest:{parts:[{file:'test',bytes:32,blake3:'test'}]},baseUrl:'https://example.invalid/',parallel:1})
+ assert.deepEqual(events,['fetch','write','closed','ready'])
+}finally{delete navigator.storage;globalThis.fetch=originalFetch}

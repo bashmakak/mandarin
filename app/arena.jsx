@@ -67,7 +67,7 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
  const intro=task?(comic?'Озвучь персонажа':stand?'Придумай реплику для Деда':'Придумай смешной ответ'):read?'Реплика со сцены':null
  const tag=count?(comic?'Дубль ':'Выход ')+(index+1)+' / '+count:''
  const result=solo?'Вне конкурса':!high?'Без голосов':tie?'Ничья!':comic?'Лучший дубль':count>1?'Победа в этой дуэли':'Есть победитель!'
- const help=s.screen?(comic?'Смешно? Жми ♥ на телефоне':'Выбирай на телефоне'):!s.eligible?'Твой выход! Голосуют остальные':s.sent?(s.mine===-1?'Пропущено':'Голос принят'):comic?'':'Нажми на лучшую реплику'
+ const help=s.screen?(comic?'Смешно? Жми ♥ на телефоне':'Выбирай на телефоне'):!s.eligible?'Твой выход! Голосуют остальные':s.sent?(s.mine===-1?'Несмешно':'Голос принят'):comic?'':'Нажми на лучшую реплику'
  const hint=intro||(vote?help:open?(comic&&!done?'Автор дубля':result):'')
  const big=stand&&(read||task),award=open&&count>0&&high>0&&(!comic||done)
  return <section className={['round','arena',format,s.stage,freeze?'frozen':'',big?'big':'',pool.length===3?'triple':''].join(' ')} style={{'--tempo':s.speed||1}}>
@@ -97,7 +97,7 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
  {task&&mine&&!s.sent&&<form className="answer" onSubmit={e=>{e.preventDefault();if(text.trim())send(text)}}>
  <textarea autoFocus={!s.practice} maxLength={96} aria-label="Твоя реплика" placeholder={intro+'…'} value={text} onChange={e=>set(e.target.value)}/>
  <button className="primary" disabled={!text.trim()||busy}>Отправить</button></form>}
- {vote&&comic&&s.eligible&&!s.sent&&<div className="likeLine"><button disabled={busy} onClick={()=>send(-1)}>Пропустить</button><button disabled={busy} onClick={()=>send(pool[0].num)}><Heart fill="#ff365e"/> Смешно</button></div>}
+ {vote&&comic&&s.eligible&&!s.sent&&<div className="likeLine"><button disabled={busy} onClick={()=>send(-1)}>Несмешно</button><button disabled={busy} onClick={()=>send(pool[0].num)}><Heart fill="#ff365e"/> Смешно</button></div>}
  {(hint||task)&&<div className="applause">{task&&s.sent?<><Check/>Отправлено</>:hint}{task&&<b>{s.players.filter(p=>p.ready).length} / {s.players.length}</b>}{done&&mine&&<b>{sign(mine.gain)} за раунд</b>}</div>}
  </section>
 }

@@ -12,7 +12,7 @@
 // evicts a cached part; other errors are reported as they are.
 
 const PARALLEL_PARTS = 2;
-const PUSH_BYTES = 4 << 20; // coalesce network chunks into writes of this size
+const PUSH_BYTES = 512 << 10; // coalesce network chunks into writes of this size
 
 // Relaxed SIMD: a function using `i32x4.relaxed_dot_i8x16_i7x16_add_s` (0xfd 0x93 0x02), the
 // instruction the relaxed kernels are built on. Engines without the proposal reject it.
@@ -87,7 +87,7 @@ async function instantiate(distUrl, glueName, build, threads) {
  * `{ done, total, network, cache }` byte counts. Parts are cached in the OPFS directory
  * `cacheName`, one file per part named by its BLAKE3.
  */
-export async function loadParts({ runtime, manifest, baseUrl, cacheName, onProgress }) {
+export async function loadParts({ runtime, manifest, baseUrl, cacheName, onProgress, parallel = PARALLEL_PARTS }) {
   const store = await openStore(cacheName);
   const total = manifest.parts.reduce((n, part) => n + part.bytes, 0);
   const progress = { done: 0, total, network: 0, cache: 0 };
@@ -105,7 +105,7 @@ export async function loadParts({ runtime, manifest, baseUrl, cacheName, onProgr
           await loadPart({runtime,store,item,baseUrl,report(n,source){bytes+=n;report(n,source)}})
           break
         } catch(e) {
-          if(attempt>=2 || errorKind(e)==='format')throw e
+          if(attempt>=2 || e instanceof WebAssembly.RuntimeError || e instanceof RangeError || errorKind(e)==='format')throw e
           runtime.restart_part(item.index)
           report(-bytes,'network')
           await new Promise(r=>setTimeout(r,800*(attempt+1)))
@@ -113,7 +113,7 @@ export async function loadParts({ runtime, manifest, baseUrl, cacheName, onProgr
       }
     }
   };
-  await Promise.all(Array.from({ length: PARALLEL_PARTS }, lane));
+  await Promise.all(Array.from({ length: parallel }, lane));
   return progress;
 }
 
@@ -136,13 +136,17 @@ async function loadPart({ runtime, store, item: { part, index }, baseUrl, report
   const sink = await store?.writer(part);
   try {
     await pushStream(runtime, index, response.body, (n) => report(n, 'network'), sink);
+  } finally {
+    // Release the file handle before building the engine. A cache failure
+    // must not abort inference or cause a second download of a valid part.
+    await sink?.close();
+  }
+  try {
     runtime.end_part(index);
   } catch (error) {
-    sink?.close();
-    if (errorKind(error) !== 'format') await store?.remove(part); // bad bytes, or a cut-off download
+    if (errorKind(error) === 'integrity') await store?.remove(part);
     throw error;
   }
-  sink?.close();
 }
 
 /** Pushes a byte stream into part `index` in writes of about PUSH_BYTES; returns the bytes. */
@@ -221,7 +225,8 @@ async function openStore(cacheName) {
       } catch {
         return null; // no sync access handles (or another tab holds the file): don't cache
       }
-      access.truncate(0);
+      try { await access.truncate(0); }
+      catch { try { await access.close(); } catch {} return null; }
       let offset = 0;
       let failed = false; // e.g. quota exceeded: keep loading, just stop caching this part
       return {
@@ -233,12 +238,9 @@ async function openStore(cacheName) {
             failed = true;
           }
         },
-        close() {
-          try {
-            access.flush();
-          } finally {
-            access.close();
-          }
+        async close() {
+          try { await access.flush(); } catch {}
+          try { await access.close(); } catch {}
         },
       };
     },
