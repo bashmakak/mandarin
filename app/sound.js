@@ -1,4 +1,5 @@
 import {createDirector,recording} from '../lib/grandpa.js'
+import {visibleQuestion,lookup} from './ded3.js'
 import {clip} from './audio.js'
 import {newPrompt,promptAudio} from './prompt-audio.js'
 import {useEffect,useRef,useState} from 'react'
@@ -8,7 +9,7 @@ export const narrators=[{id:'grandpa',title:'Дедушка',style:'Коротк
 const effects=new Set(['roll','boing','rim'])
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 export function useVoice(music){
- const director=useRef(null)
+ const director=useRef(null),spoken=useRef(new Set())
  if(!director.current)director.current=createDirector()
  const mouth=useRef(null),frost=useRef(null)
  const ctx=useRef(null),seq=useRef(0),last=useRef(null),talking=useRef(false),paused=useRef(false)
@@ -44,6 +45,30 @@ export function useVoice(music){
   if(!enabled)return
   const short=actor==='grandpa'
   if(short){
+   const text=!sample&&visibleQuestion(round)
+   if(text){
+    const id=round.code+':'+round.turn,token=seq.current
+    if(spoken.current.has(id))return
+    if(spoken.current.size>=128)spoken.current.delete(spoken.current.values().next().value)
+    spoken.current.add(id)
+    unlock()
+    const c=ctx.current,start=performance.now()
+    let buffer,timer
+    if(c)try{
+     buffer=await Promise.race([lookup(text).then(async b=>b?c.decodeAudioData(await b.arrayBuffer()):null),
+      new Promise(resolve=>{timer=setTimeout(()=>resolve(null),900)})])
+    }catch{}finally{clearTimeout(timer)}
+    if(token!==seq.current||paused.current)return
+    const elapsed=performance.now()-start
+    if(buffer){
+     if(c.state!=='running'||elapsed>900||buffer.duration*1000+elapsed+150>(round.due-round.server)/(round.speed||1))return
+     duck(true)
+     try{
+      await new Promise(resolve=>{last.current=playLine(c,buffer,buffer.duration,1,'grandpa',mouth,resolve)})
+     }finally{if(token===seq.current){last.current=null;mouth.current=null;duck(false)}}
+     return
+    }
+   }
    const take=sample?11:director.current(round)
    if(take==null)return
    keys=sample?[11,0]:[take];extra=null

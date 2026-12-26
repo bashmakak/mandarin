@@ -1,4 +1,6 @@
 'use client'
+import {VoiceStudio,VoiceProgress} from './voice-studio.jsx'
+import {exportAudio,unpackAudio,importAudio,generate} from './ded3.js'
 import {useState,useRef,useEffect,useMemo} from 'react'
 import {Plus,Upload,Download,Play,Pencil,Trash2,ChevronUp,ChevronDown,Check,X,Copy,Bot,ArrowLeft,Layers,Share2,GripVertical,Search,Monitor,Smartphone,AlertCircle,ChevronLeft,ChevronRight,Undo2,List,MoreHorizontal,ImagePlus} from 'lucide-react'
 import {photos} from '../lib/prompts.js'
@@ -17,8 +19,10 @@ const dateOf=t=>new Date(t||Date.now()).toLocaleString('ru-RU',{day:'numeric',mo
 const finale=(level,i)=>i>0&&i===level.rounds.length-1&&!['chain','artist'].includes(level.rounds[i]?.kind)
 const draftRecord=(level,target=null)=>({key:null,raw:null,target:target?.key||null,base:target?.raw||null,index:0,level:{title:level.title,rounds:level.rounds.map(editableRound)}})
 const fileName=(level,draft)=>((titleOf(level).replace(/[^а-яёa-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'Уровень')+(draft?'-черновик':'')+'.mandarin.json')
-function makeFile(level,draft){
+async function makeFile(level,draft){
  const payload=draft?packDraft(level):packLevel(level)
+ const audio=await exportAudio(payload.level.rounds)
+ if(audio.length)payload.ded3=audio
  return new File([JSON.stringify(payload,null,2)],fileName(level,draft),{type:'application/json'})
 }
 function downloadFile(file){
@@ -65,6 +69,7 @@ function Preview({round,Round,idx,length,final,isOpen,onClose,onTest,testDisable
  </section>
 }
 export default function Levels({room,close,launch,test,busy,Round,resume,consumeResume}){
+ const [autoVoice,setAutoVoice]=useState(false)
  const [library,setLibrary]=useState({saved:[],drafts:[]}),[record,setRecord]=useState(null),[notice,notify]=useState(''),[error,fail]=useState(''),[persisted,setPersisted]=useState(true)
  const [panel,setPanel]=useState(null),[kind,setKind]=useState('joke'),[query,setQuery]=useState(''),[photo,setPhoto]=useState(''),[bulk,setBulk]=useState(''),[bulkPreview,setBulkPreview]=useState(null),[incoming,setIncoming]=useState(null),[bankSelected,setBankSelected]=useState([]),[photoLoading,setPhotoLoading]=useState(false)
  const [position,setPosition]=useState(null),[undo,setUndo]=useState(null),[players,setPlayers]=useState(5),[previewOpen,setPreviewOpen]=useState(false),[roundsOpen,setRoundsOpen]=useState(false),[showCheck,setShowCheck]=useState(false),[confirm,ask]=useState(null)
@@ -154,12 +159,13 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
   if(errors.length){setShowCheck(true);focusIssue(errors[0]);return}
   let saved
   try{saved=commitDraft(localStorage,r)}catch{fail('Не удалось сохранить уровень. Скачай файл уровня или освободи место.');return}
+  if(autoVoice)generate(saved.level.rounds)
   shelf(true);notify(saved.conflict?'Исходный уровень изменился в другой вкладке. Сохранена отдельная копия.':'Уровень «'+saved.level.title+'» готов к игре.')
   if(play)launch(saved.level)
  }
  async function exportFile(l,asDraft=false,share=false){
   try{
-   const file=makeFile(l,asDraft)
+   const file=await makeFile(l,asDraft)
    if(share&&navigator.canShare?.({files:[file]})){
     try{await navigator.share({files:[file],title:titleOf(l)});return}catch(e){if(e.name==='AbortError')return}
    }
@@ -170,13 +176,17 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
   if(!file)return
   fail('');notify('')
   try{
-   if(file.size>maxLevelRequest+100000)throw Error('Файл слишком большой.')
-   const parsed=parseLevelFile(await file.text());setIncoming(parsed);setPanel('import')
+   if(file.size>maxLevelRequest+34000000)throw Error('Файл слишком большой.')
+   const text=await file.text(),parsed=parseLevelFile(text),raw=JSON.parse(text)
+   if(JSON.stringify(raw.level).length>maxLevelRequest+100000)throw Error('Файл слишком большой.')
+   parsed.audio=unpackAudio(parsed.level.rounds,raw.ded3)
+   setIncoming(parsed);setPanel('import')
   }catch(e){fail(e.message)}
  }
- function acceptImport(){
+ async function acceptImport(){
   if(!incoming)return
   const parsed=incoming;setIncoming(null);setPanel(null)
+  if(parsed.audio?.length)await importAudio(parsed.audio)
   if(parsed.draft){startEditing(parsed.level);notify('Черновик импортирован.');return}
   try{const item=commitDraft(localStorage,draftRecord(parsed.level));reload();notify('Уровень «'+item.level.title+'» импортирован.')}
   catch(e){startEditing(parsed.level);fail('Не удалось сохранить импорт. Скачай резервную копию.')}
@@ -244,6 +254,7 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
  <input ref={input} hidden type="file" accept=".json,application/json" onChange={e=>{importFile(e.target.files?.[0]);e.target.value=''}}/>
  {!record?<div className="lvLibrary">
   <div className="lvLibraryHero"><LevelCards/><h1>Мои уровни</h1></div>
+  <VoiceProgress setAuto={setAutoVoice}/>
   <div className="lvLibraryHead"><button className="lvGo" onClick={()=>startEditing(blankLevel())}><Plus/>Создать с нуля</button><button className="lvSoft lvImport" onClick={()=>input.current.click()}><Upload/>Импорт</button></div>
   <div className="lvSectionTitle"><b>Сохранённые</b><small>{library.saved.length+library.drafts.length} на этом устройстве</small></div>
   {library.drafts.map(item=>savedCard(item,true))}
@@ -284,6 +295,7 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
     const el=question.current,start=el?.selectionStart??active.text.length,end=el?.selectionEnd??start
     const text=active.text.slice(0,start)+'@'+active.text.slice(end);if(text.length>150)return;update({text});requestAnimationFrame(()=>{el?.focus();el?.setSelectionRange(start+1,start+1)})
    }}>+ Имя игрока</button><small>@ в тексте = ник одного игрока.</small></div>}
+   <VoiceStudio level={level} round={active} auto={autoVoice} setAuto={setAutoVoice}/>
    {isQuiz(active.kind)&&<div className="lvQuizFields"><b>Варианты ответа</b><small>Выбери правильный ответ. В игре варианты перемешаются.</small>
    {active.opts.map((v,i)=><div className={'lvOption lvAnswer-'+i+(active.correct===i?' lvCorrect':'')} key={i}><button id={i===0?'lv-field-correct':undefined} aria-label={'Верный ответ '+(i+1)} aria-pressed={active.correct===i} onClick={()=>update({correct:i})}>{active.correct===i?<Check/>:'АБВГ'[i]}</button><label><input id={'lv-field-opts'+i} value={v} maxLength={44} placeholder={'Вариант '+'АБВГ'[i]} aria-label={'Вариант '+(i+1)} onChange={e=>update({opts:active.opts.map((a,j)=>j===i?e.target.value:a)})}/><span className="lvFieldFoot"><IssueText issues={activeIssues} field={'opts'+i}/><small>{v.length}/44</small></span></label></div>)}
    <IssueText issues={activeIssues} field="opts"/><IssueText issues={activeIssues} field="correct"/>
@@ -309,7 +321,7 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
  {panel==='photos'&&<><button className="lvGo" disabled={photoLoading} onClick={()=>ownPhotoInput.current?.click()}><ImagePlus/>{photoLoading?'Готовим фото…':'Загрузить своё фото'}</button><div className="lvSearch"><Search size={18}/><input value={query} aria-label="Поиск мемов" onChange={e=>setQuery(e.target.value)} placeholder="Поиск по названию"/></div><div className="lvGallery">{(active.photo&&!isLevelPhotoData(active.photo)&&!photos.includes(active.photo)?[active.photo,...photos]:photos).filter(id=>(templates[id]?.name||'Фото из сохранённого уровня').toLowerCase().includes(query.toLowerCase())).map(id=><button key={id} aria-pressed={id===photo} onClick={()=>setPhoto(id)}><img src={picture(id)} loading="lazy" alt=""/><small>{templates[id]?.name||'Фото из сохранённого уровня'}</small></button>)}</div>{photo&&<div className="lvChosenPhoto"><img src={picture(photo)} alt={templates[photo]?.name||'Мем'}/><button className="lvGo" onClick={()=>{update({photo});setPanel(null)}}><Check/>Выбрать этот мем</button></div>}</>}
  {panel==='bulk'&&<><label className="lvField">Тип задания<select value={kind} onChange={e=>{setKind(e.target.value);setBulkPreview(null)}}>{Object.keys(levelKinds).map(k=><option key={k} value={k}>{levelKinds[k]}</option>)}</select></label><small>{isQuiz(kind)?'Один вопрос в блоке: вопрос, четыре строки A) … B) … C) … D) …, Ответ: B; необязательное пояснение. Между вопросами пустая строка.':'Одно задание в строке. Перед добавлением можно проверить весь список.'} Доступно {remaining} мест.</small><textarea rows={7} maxLength={40000} aria-label="Список заданий" value={bulk} placeholder={isQuiz(kind)?'Вопрос?\nA) ...\nB) ...\nC) ...\nD) ...\nОтвет: B':'Первое задание\nВторое задание'} onChange={e=>{setBulk(e.target.value);setBulkPreview(null)}}/><button className="lvSoft" disabled={!bulk.trim()} onClick={()=>{try{const rows=bulkRounds(kind,bulk);if(rows.length>maxRounds)throw Error('Не больше 21 задания за раз.');setBulkPreview(rows.map(r=>({r,checked:true})))}catch(e){fail(e.message);notify('')}}}>Проверить список</button>
  {bulkPreview&&<><div className="lvBank">{bulkPreview.map((row,i)=><label className="lvBulkRow" key={i}><input type="checkbox" checked={row.checked} onChange={e=>setBulkPreview(a=>a.map((x,j)=>j===i?{...x,checked:e.target.checked}:x))}/><span>{row.r.text}</span></label>)}</div><button className="lvGo" disabled={!bulkPreview.some(x=>x.checked)||bulkPreview.filter(x=>x.checked).length>remaining} onClick={()=>insert(bulkPreview.filter(x=>x.checked).map(x=>x.r))}>Добавить выбранные ({bulkPreview.filter(x=>x.checked).length})</button></>}</>}
- {panel==='import'&&incoming&&<><h3>{titleOf(incoming.level)}</h3><p>{roundCount(incoming.level.rounds.length)} · {incoming.draft?'Черновик':'Готовый уровень'}</p><small>Импорт создаст новую копию и не заменит существующие уровни.</small><div className="lvBar"><button className="lvSoft" onClick={()=>setPanel(null)}>Отмена</button><button className="lvGo" onClick={acceptImport}><Upload/>Импортировать</button></div></>}
+ {panel==='import'&&incoming&&<><h3>{titleOf(incoming.level)}</h3><p>{roundCount(incoming.level.rounds.length)} · {incoming.draft?'Черновик':'Готовый уровень'}</p>{incoming.audio?.length>0&&<p>Записей Деда в файле — {incoming.audio.length}</p>}<small>Импорт создаст новую копию и не заменит существующие уровни.</small><div className="lvBar"><button className="lvSoft" onClick={()=>setPanel(null)}>Отмена</button><button className="lvGo" onClick={acceptImport}><Upload/>Импортировать</button></div></>}
  {error&&<p role="alert" className="lvInlineError">{error}</p>}
  </section></div>}
  {confirm&&<div className="lvOverlay"><section className="lvDialog" role="dialog" aria-modal="true"><h3>{confirm.type==='exit'?'Черновик не сохранён':'Удалить «'+titleOf(confirm.item.level)+'»?'}</h3>{confirm.type==='exit'&&<><p>Хранилище недоступно. Скачай копию, чтобы не потерять работу.</p><button className="lvSoft" onClick={()=>exportFile(level,true)}><Download/>Скачать черновик</button></>}<div className="lvBar"><button className="lvSoft" onClick={()=>ask(null)}>Отмена</button><button className="lvGo" onClick={()=>confirm.type==='exit'?confirmExit():remove(confirm.item)}>{confirm.type==='exit'?'Выйти':'Удалить'}</button></div></section></div>}
