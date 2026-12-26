@@ -721,7 +721,7 @@ function deck(s) {
     return question;
   };
   if (mode === "odd") return Array.from({ length: s.length }, odd);
-  const remarks = [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15];
+  const remarks = [0, 1, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15];
   const reel = { mix: "jpmhfmbdqcajmbpjdaqcb", art: "dfdhddfddhfdddfhdffdd", fun: "jmbbjamjbmjajbjmjajbm" }[mode];
   let list = reel.slice(0, s.length - 1) + { mix: "q", art: "d", fun: "j" }[mode];
   if (mode === "mix" && s.length === 7) list = "jpmdbaq";
@@ -912,6 +912,7 @@ function scores(s, t) {
     s.gains[id] = points;
   }
   s.pool.sort((a, b) => b.vote - a.vote);
+  if (s.arena?.groups.length > 1 && s.arena.format !== "comic") delete s.arena;
   phase(s, "show", t, s.arena ? 6 : chain ? Math.max(9, gallery(s).length * 6) : r.opts ? 12 : 16);
 }
 function beginBroadcast(s, t) {
@@ -978,6 +979,7 @@ function advance(s, t) {
   makePool(s);
   if (r.kind === "portrait" && s.pool.length) return phase(s, "guess", t, 25);
   if (s.pool.length < 2) return scores(s, t);
+  if (s.arena && s.players.length >= 7) delete s.arena;
   if (s.arena) return beginArena(s, t);
   phase(s, "vote", t, s.pool.length > 8 ? 37 : 28);
 }
@@ -1085,7 +1087,7 @@ function act(s, o, t, received = t, asset = null) {
     }
     return;
   }
-  if (action === "skip" && s.screen === key && (s.due || s.stage === "upload") && !s.paused) {
+  if (action === "skip" && (s.screen === key || host && s.stage === "upload") && (s.due || s.stage === "upload") && !s.paused) {
     advance(s, t);
     return;
   }
@@ -1112,7 +1114,7 @@ function act(s, o, t, received = t, asset = null) {
   }
   done[pl.id] = v;
   if (s.players.every((p) => !canAct(s, p.id) || done[p.id] !== void 0)) {
-    const floor = s.arena && s.stage === "vote" ? s.due - s.duration * 1e3 + (s.arena.format === "stand" ? 1600 : (s.duration - (s.arena.format === "comic" ? 4 : 6)) * 1e3) : 0;
+    const floor = s.stage === "vote" && s.pool.length > 6 && !s.arena ? s.due - s.duration * 1e3 + 12e3 : s.arena && s.stage === "vote" ? s.due - s.duration * 1e3 + (s.arena.format === "stand" ? 1600 : (s.duration - (s.arena.format === "comic" ? 4 : 6)) * 1e3) : 0;
     s.due = Math.min(s.due, Math.max(floor, t + (s.arena && s.stage === "vote" ? 1e3 : 2400)));
   }
 }

@@ -1,7 +1,7 @@
 import {media as root} from '../lib/media.js'
 import {createPlaylist,songs} from '../lib/playlist.js'
 import index from '../media.json' with {type:'json'}
-import {statSync} from 'node:fs'
+import {statSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {santaLines,lines} from '../lib/lines.js'
 import * as p from '../lib/prompts.js'
@@ -11,7 +11,14 @@ for(const key of [...Object.keys(lines),...Object.entries(files).flatMap(([k,a])
  assert(index['santa/'+key+'.mp3'][0]>1000)
  assert(index['voice/'+key+'.mp3'][0]>1000)
 }
-songs.forEach((s,i)=>assert(statSync('public/music/'+i+'.mp3').size>100000))
+// The public build streams the tracks. Verify their actual sizes even in a fresh checkout.
+await Promise.all(songs.map(async (_,i)=>{
+ const path='music/'+i+'.mp3'
+ const size=existsSync('public/'+path)?statSync('public/'+path).size:
+  await fetch(root+path,{method:'HEAD'}).then(res=>{assert(res.ok);return Number(res.headers.get('content-length'))})
+ assert(size>100000)
+ assert.equal(size,index[path][0])
+}))
 const mem=new Map()
 const store={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)}
 let state,blocked=false,attempts=0
@@ -27,6 +34,7 @@ const media={
 }
 const setup=()=>createPlaylist(media,store,s=>state=s)
 const player=setup()
+assert.equal(state.volume,.1)
 assert.equal(attempts,0)
 player.active(true)
 assert.equal(attempts,1)

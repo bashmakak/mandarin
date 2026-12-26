@@ -93,6 +93,11 @@ function Air({s,voice,hold}){
  useEffect(()=>{voice?.pause(freeze)},[freeze])
  useEffect(()=>{
   if(!voice?.enabled||s.speed>2)return
+  if(voice.short){
+   if(line.closing)voice.speak([],null,false,s)
+   return ()=>voice.stop()
+  }
+  if(line.answer&&!voice.names){voice.stop();return}
   const text=line.entrance?opening:line.answer||line.lead
   setSilent(!voice.readAddress(text,s.speed,()=>setSilent(true),line.closing?Math.max(1,timeLeft-3.5):timeLeft))
   return ()=>voice.stop()
@@ -106,12 +111,13 @@ function Air({s,voice,hold}){
   {line.entrance?<div className="airLocation">Великий Устюг · праздничный выпуск</div>:<div className="teleprompter" aria-live="polite" key={line.number}>
    <div>{line.answer?line.lead:line.lead.replace(/\s*—$/u,"")}{!line.closing&&(line.answer?<> <strong className="revealPunch">{line.answer}</strong></>:<span className="airDots" aria-hidden="true">…</span>)}</div>
   </div>}
-  {voice&&!voice.enabled?<button className="voiceTest" onClick={voice.toggle}>Включить голос Деда</button>:silent&&voice?.enabled?<button className="voiceTest" onClick={()=>{voice.unlock();setSilent(!voice.readAddress(line.entrance?opening:line.answer||line.lead,s.speed,()=>setSilent(true),timeLeft))}}>Воспроизвести реплику</button>:s.speed>2?<small>Для озвучки выбери скорость ×1 или ×2.</small>:null}
+  {voice&&!voice.enabled?<button className="voiceTest" onClick={voice.toggle}>Включить голос Деда</button>:silent&&voice?.enabled&&!voice.short?<button className="voiceTest" onClick={()=>{voice.unlock();setSilent(!voice.readAddress(line.entrance?opening:line.answer||line.lead,s.speed,()=>setSilent(true),timeLeft))}}>Воспроизвести реплику</button>:s.speed>2?<small>Для озвучки выбери скорость ×1 или ×2.</small>:null}
  </section>
 }
 export function Address({s,send,busy,voice,hold}){
  useEffect(()=>{
   if(s.stage!=='compose'||!voice?.enabled)return
+  if(voice.short){voice.speak([],null,false,s);return ()=>voice.stop()}
   voice.readAddress(instructions,1,null,9)
   voice.prepareAddress(opening)
   voice.prepareAddress()
@@ -123,7 +129,7 @@ export function Address({s,send,busy,voice,hold}){
   <div className="roundtop"><Mail/><b>Бонус без очков</b></div>
   <h1>Новогоднее обращение</h1>
   {voice&&!voice.enabled&&<button className="voiceTest" onClick={voice.toggle}>Включить голос Деда</button>}
-  {s.screen?<><div className="mailSanta"><Mail size={72}/></div><p className="desc">У каждого на телефоне своё начало фразы. Допишите его втайне от остальных. Скоро я всё это зачитаю!</p></>:<>
+  {s.screen?<><div className="mailSanta"><Mail size={72}/></div><p className="desc">У каждого на телефоне своё начало фразы. Допишите его втайне от остальных. Скоро увидим всё на экране!</p></>:<>
    <p className="desc">Тайно закончи фразу за Деда Мороза. Она попадёт в общую речь.</p>
    <div className="speechStart">{s.question?.replace(/\s*—$/u,"")}…</div>
    <Pen {...{s,send,busy}} max={80} placeholder="Только продолжение фразы"/>

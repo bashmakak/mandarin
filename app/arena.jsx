@@ -46,25 +46,6 @@ function Panel({s}){
  {drive&&<i className="wheel"/>}
  </div>
 }
-function Sound({voice,s,freeze}){
- const played=useRef(false)
- useEffect(()=>()=>voice.stop(),[])
- useEffect(()=>{
-  voice.pause(freeze)
-  if(freeze||!voice.enabled||played.current)return
-  played.current=true
-  const talk=s.stage==='perform'||s.stage==='vote'&&s.arena.format!=='stand'
-  if(talk)voice.speak([],s.pool.map(a=>({num:a.num,text:a.data})),false,s)
-  else if(s.stage==='show'||s.stage==='reveal'){
-   const high=Math.max(0,...s.pool.map(a=>a.votes))
-   const winners=s.pool.filter(a=>a.votes===high)
-   const name=high&&winners.length===1?player(s,winners[0].author)?.name:null
-   const quip=high&&s.stage==='show'&&s.arena.format==='stand'&&s.comment
-   voice.speak([high?'rim':'boing',quip],quip?null:name,false,s)
-  }
- },[freeze,voice.enabled])
- return null
-}
 function Signature({s,entry,champ}){
  const p=player(s,entry.author)
  return <div className={'byline'+(champ?' gold':'')}><Face n={p.icon}/>{champ&&<Crown className="tiara" fill="#ffd52b"/>}<span>{p.name}</span><b>♥ {entry.votes}</b></div>
@@ -83,14 +64,14 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
   return ()=>clearInterval(handle)
  },[freeze,finalComic,tie,s.speed])
  const pool=finalComic?[leaders[page]]:s.pool
- const intro=task?(comic?'Озвучь персонажа':stand?'Придумай реплику для Деда':'Придумай смешной ответ'):read?'Слушаем Деда':null
+ const intro=task?(comic?'Озвучь персонажа':stand?'Придумай реплику для Деда':'Придумай смешной ответ'):read?'Реплика со сцены':null
  const tag=count?(comic?'Дубль ':'Выход ')+(index+1)+' / '+count:''
- const result=solo?'Вне конкурса':!high?'Без голосов':tie?'Ничья!':comic?'Лучший дубль':'Есть победитель!'
+ const result=solo?'Вне конкурса':!high?'Без голосов':tie?'Ничья!':comic?'Лучший дубль':count>1?'Победа в этой дуэли':'Есть победитель!'
  const help=s.screen?(comic?'Смешно? Жми ♥ на телефоне':'Выбирай на телефоне'):!s.eligible?'Твой выход! Голосуют остальные':s.sent?(s.mine===-1?'Пропущено':'Голос принят'):comic?'':'Нажми на лучшую реплику'
  const hint=intro||(vote?help:open?(comic&&!done?'Автор дубля':result):'')
  const big=stand&&(read||task),award=open&&count>0&&high>0&&(!comic||done)
  return <section className={['round','arena',format,s.stage,freeze?'frozen':'',big?'big':'',pool.length===3?'triple':''].join(' ')} style={{'--tempo':s.speed||1}}>
- {voice&&(task?<Host s={s} voice={voice} hold={hold}/>:<Sound voice={voice} s={s} freeze={freeze}/>)}
+ {voice&&<Host s={s} voice={voice} hold={hold}/>}
  {!!award&&<Confetti/>}
  <div className="arenaTitle"><b>{s.idx+1} · {title[format]}</b>{s.double&&<b>×2</b>}<span>{s.finale?'ФИНАЛ · ':''}{finalComic?'Итоги':tag}</span></div>
  <h1>{s.question}</h1>

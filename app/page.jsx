@@ -77,6 +77,10 @@ function StandardRound({s,send,busy,voice,hold,auth}){
   desc=show?'Угадали · '+s.result+(s.result?' · +200 за узнаваемость':' · портреты засекречены'):st==='task'?(s.eligible?'Без букв и имён. Никому не показывай экран!':'Сыщики, не подглядывайте! Скоро угадывать.'):(s.eligible?'Выбери, кто на портретах':'Сыщики выбирают. За разгадку +200 сыщику и каждому художнику.')
  }
  const first=s.players.filter(p=>p.fast===1)
+ const shared=['advice','dub','joke'].includes(kind)&&s.players.length>=7
+ if(shared&&vote)desc='Один голос на все ответы. За себя нельзя.'
+ const [choice,choose]=useState(null)
+ const ballot=vote&&s.pool.length>6&&!tv&&!s.sent
  const poolVisible=vote||show||st==='guess'
  return <section className={'round '+(split?'split ':'')+(poolVisible?'compact':'')+(s.pool.length>8?' twelve':'')}>
  <div className="roundtop"><span>{s.idx+1} / {s.length}</span><b>{s.finale?'ФИНАЛ · ':''}{types[kind]}</b><span>{{show:'Итоги',bet:'Ставки',vote:'Голоса',caption:'Подписи',guess:'Сыщики',sketch:'2 / 4',describe:'3 / 4',redraw:'4 / 4'}[st]||'Задание'}</span></div>
@@ -93,11 +97,12 @@ function StandardRound({s,send,busy,voice,hold,auth}){
  {split&&<span className="part">Работы {part*6+1}–{Math.min(s.pool.length,part*6+6)} из {s.pool.length}</span>}
  {show&&art&&s.pic&&<p>Художник — {art.name} · +200</p>}
  {s.opts&&<div className="opts">{s.opts.map((v,i)=><button key={i} className={(show&&i===s.correct?'correct ':'')+(s.mine===i?'picked ':'')+(show&&s.mine===i&&i!==s.correct?'wrong':'')} disabled={!can||show} onClick={()=>send(i)}><b>{'АБВГ'[i]}</b>{v}{show&&i===s.correct&&<Check/>}</button>)}</div>}
- {poolVisible&&s.pool.length>0&&<div className={'pool '+(kind==='draw'||portrait?'pics ':'')+(s.photo?'memes ':'')+(s.pool.length<=4?'few':'')}>{(split?s.pool.slice(6*part,6*part+6):s.pool).map((a,i)=><button key={a.num} data-reading={voice?.reading===a.num||undefined} disabled={!vote||!can||a.mine} className={(vote&&a.mine?'ours ':'')+(vote&&s.mine===a.num?'picked ':'')+(show&&a.votes&&a.votes===s.pool[0].votes?'winner':'')} onClick={()=>send(a.num)}>
+ {poolVisible&&s.pool.length>0&&<div className={'pool '+(kind==='draw'||portrait?'pics ':'')+(s.photo?'memes ':'')+(s.pool.length<=4?'few':'')}>{(split?s.pool.slice(6*part,6*part+6):s.pool).map((a,i)=><button key={a.num} data-reading={voice?.reading===a.num||undefined} disabled={!vote||!can||a.mine} className={(vote&&a.mine?'ours ':'')+(vote&&(ballot?choice:s.mine)===a.num?'picked ':'')+(show&&a.votes&&a.votes===s.pool[0].votes?'winner':'')} onClick={()=>ballot?choose(a.num):send(a.num)}>
  <b>{a.num+1}</b>{s.photo?<Meme id={s.photo} caption={a.data} image={photoImage}/>:typeof a.data==='string'?<span>{a.data}</span>:<Pic data={a.data}/>}
  {a.mine&&vote&&<small>Твоя работа</small>}{show&&<small className="unmask" style={{animationDelay:i*.32+'s'}}>{player(a.author)?.name}{!portrait?' · ♥ '+a.votes:''}</small>}</button>)}</div>}
+ {ballot&&choice!=null&&<button className="primary commitVote" disabled={busy} onClick={()=>send(choice)}>Проголосовать за № {choice+1}</button>}
  {controls&&s.eligible&&<div className="opts">{controls.map(([label,id])=><button key={id} disabled={!can} className={s.mine===id?'picked':''} onClick={()=>send(id)}>{label}</button>)}</div>}
- {!tv&&!show&&!vote&&!controls&&s.eligible&&!s.sent&&!s.opts&&(draw?<Sketch send={send} busy={busy}/>:<form className="answer" onSubmit={e=>{e.preventDefault();if(value.trim())send(value)}}><textarea autoFocus={!s.practice} maxLength={96} placeholder={caption?'Твоя подпись':kind==='dub'?'Что он скажет?':hint} value={value} onChange={e=>write(e.target.value)}/><small>{value.length} / 96</small><button className="primary" disabled={busy||!value.trim()}>Отправить</button></form>)}
+ {!tv&&!show&&!vote&&!controls&&s.eligible&&!s.sent&&!s.opts&&(draw?<Sketch send={send} busy={busy} turn={s.turn}/>:<form className="answer" onSubmit={e=>{e.preventDefault();if(value.trim())send(value)}}><textarea autoFocus={!s.practice} maxLength={96} placeholder={caption?'Твоя подпись':kind==='dub'?'Что он скажет?':hint} value={value} onChange={e=>write(e.target.value)}/><small>{value.length} / 96</small><button className="primary" disabled={busy||!value.trim()}>Отправить</button></form>)}
  {!tv&&!show&&s.sent&&<div className="accepted"><Check/>{bet?'Ставка принята':vote?'Голос принят':draw?'Рисунок принят':'Ответ принят'}{!controls&&!vote&&typeof s.mine==='string'&&<p>{s.mine}</p>}</div>}
  {!tv&&!show&&!s.eligible&&art&&<p>{caption?'Ты художник. Сейчас твои друзья придумывают подписи.':'Дождись рисунка и придумай к нему подпись'}</p>}
  {!show&&<div className="readyline"><span>{vote?'Голосов':'Готово'} · {count} / {total}</span>{(tv||s.practice)&&!vote&&s.players.filter(p=>p.expected).map(p=><Face key={p.id} cls={p.ready?'':'pending'} n={p.icon}/>)}</div>}
@@ -231,7 +236,7 @@ export default function Game(){
  {playing&&!selecting&&<Timer s={s} off={off} key={s.turn}/>}
  <div className="right">
  {playing&&!selecting&&s.host&&<button className="circle" aria-label={s.paused?'Продолжить':'Пауза'} onClick={()=>perform('pause')}>{s.paused?<Play/>:<Pause/>}</button>}
- {playing&&tv&&!s.paused&&<button className="circle" aria-label="Пропустить этап" onClick={()=>pop('skip')}><SkipForward/></button>}
+ {playing&&(tv||selecting&&s.host)&&!s.paused&&<button className="circle" aria-label={selecting?'Продолжить без остальных фото':'Пропустить этап'} onClick={()=>pop('skip')}><SkipForward/></button>}
  {((!s&&mode==='home')||tv)&&music.settings(()=>pop('music'))}
  {!playing&&<button className="circle" aria-label="Правила" onClick={()=>pop('rules')}><CircleHelp/></button>}
  {(!s||tv)&&<button className="circle fs" aria-label="На весь экран" onClick={()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>warn('Полный экран недоступен'))}catch{warn('Полный экран недоступен')}}}>{full?<Minimize/>:<Maximize/>}</button>}
@@ -271,7 +276,7 @@ export default function Game(){
  {modal==='music'&&music.dialog()}
  {modal==='link'&&<><h2>Ссылка на игру</h2><QR url={qr}/><p>{qr}</p><small>Отправь ссылку друзьям или покажи им QR-код.</small></>}
  {modal==='exit'&&<><h2>Выйти из комнаты?</h2><p>{tv?'Запомни адрес этой страницы, чтобы вернуться к экрану игры.':'Пока партия идёт, вернуться можно по QR в том же браузере.'}</p><button className="primary" onClick={()=>{if(!tv&&s.stage==='lobby')perform('leave');else home()}}>Выйти</button></>}
- {modal==='skip'&&<><h2>{s?.stage==='air'?'Показать следующую часть?':'Завершить этап?'}</h2><p>{s?.stage==='air'?'Текущая реплика закончится сразу.':'Ответы, которые ещё не отправили, не засчитаются.'}</p><button className="primary" onClick={()=>perform('skip')}>Завершить</button></>}
+ {modal==='skip'&&<><h2>{selecting?'Завершить выбор фото?':s?.stage==='air'?'Показать следующую часть?':'Завершить этап?'}</h2><p>{selecting?'Уже загруженные фото останутся в игре. Если их нет, передадим ход или пропустим задание.':s?.stage==='air'?'Текущая реплика закончится сразу.':'Ответы, которые ещё не отправили, не засчитаются.'}</p><button className="primary" onClick={()=>perform('skip')}>Завершить</button></>}
  {modal==='kick'&&<><h2>Убрать игрока {old.current.name}?</h2><button className="primary" onClick={()=>perform('kick',{id:old.current.id})}>Убрать</button></>}
  </aside></div>}
  {(error||offline)&&<div role="alert" className="toast">{error||'Нет связи. Подключаемся снова…'}</div>}

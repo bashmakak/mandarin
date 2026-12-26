@@ -18,9 +18,9 @@ export function useAnswerPage(s,voice){
  useEffect(()=>{
   if(!split||s.paused)return
   if(current!==null){set(current);return}
-  const timer=setInterval(()=>set(p=>1-p),s.stage==='show'?8500:7300)
+  const timer=setInterval(()=>set(p=>1-p),(s.stage==='show'?6400:5600)/(s.speed||1))
   return ()=>clearInterval(timer)
- },[split,current,s.stage,s.paused])
+ },[split,current,s.stage,s.paused,s.speed])
  return current??page
 }
 export function Modes({mode,change,disabled}){
@@ -31,45 +31,23 @@ export function Modes({mode,change,disabled}){
  )}</div><small>{{odd:'У одного из вас другой вопрос. Вычислите его по ответам.',film:'Пять игр с фото из галереи. Снимки увидят все в комнате.',mix:'Шутки, рисунки, квиз и вопросы с подвохом',art:'Рисуйте друг друга и подписывайте чужие шедевры',fun:'Дуэли, стендап Деда Мороза, комиксы и мемы'}[mode]}</small></div>
 }
 function cue(s){
- let st=s.stage
- if(st==='lobby')return 'welcome'
- if(s.kind==='odd'&&st!=='show')return null
- if(s.film&&!['show','vote'].includes(st))return null
- if(st==='task'||st==='bet')return s.voice
- if(st==='final')return s.players.filter(p=>p.points===Math.max(...s.players.map(q=>q.points))).length===1?'nhost6':'tie'
- if(st==='vote')return s.kind==='draw'?'nhost8':s.idx%4?'vote'+s.idx%4:'nhost7'
- if(st!=='show')return st
- if(s.kind==='chain')return 'gallery'
- if(!s.players.some(p=>p.gain>0))return s.opts?'wrong':'blank'
- if(s.opts)return 'right'
- return s.comment||(s.kind==='portrait'?'detect':'nhost2')
+ if(s.stage==='lobby')return 'welcome'
+ if(s.kind==='odd'||s.film)return null
+ if(s.stage==='task'||s.stage==='bet')return s.voice
+ if(s.stage==='final')return s.players.filter(p=>p.points===Math.max(...s.players.map(q=>q.points))).length===1?'nhost6':'tie'
+ if(['sketch','redraw','describe','caption','guess'].includes(s.stage))return s.stage
+ return null
 }
 export function Host({s,voice,hold=false}){
- const [late,setLate]=useState(false),last=useRef(''),key=cue(s),lines=voice.lines
- const leader=s.players.slice().sort((a,b)=>s.stage==='show'?b.gain-a.gain:b.points-a.points)[0]
- const pending=s.players.filter(p=>p.expected&&!p.ready)
- const top=s.stage==='show'&&leader?.gain>0&&!['chain','portrait','odd'].includes(s.kind)&&!s.opts&&s.pool?.[0]?.votes>s.pool?.[1]?.votes
- const salutation=late?pending[0]?.name:top?name(s,s.pool[0].author):key==='nhost6'?leader?.name:null
+ const last=useRef('')
  useEffect(()=>()=>voice.stop(),[])
  useEffect(()=>{voice.pause(!!(hold||s.paused))},[hold,s.paused])
  useEffect(()=>{
   if(!voice.enabled||s.paused||hold||last.current===s.turn)return
-  last.current=s.turn;setLate(false)
-  const sound=s.stage==='final'?'roll':s.stage==='show'?(leader.gain>0?'rim':'boing'):null
-  const replies=publicLines(s)
-  const extra=replies.length?replies:(s.film&&s.stage==='upload'||s.levelTitle&&s.stage==='task'&&!s.artist&&s.kind!=='odd')?s.question:salutation
-  voice.speak([sound,s.stage==='task'&&s.double?'double':null,key],extra,false,s)
+  last.current=s.turn
+  voice.speak([cue(s)],publicLines(s),false,s)
  },[s.turn,voice.enabled,hold,s.paused])
-
- useEffect(()=>{
-  if(s.stage!=='task'||s.paused||hold||pending.length!==1||s.artist||s.duration<30||late||!voice.enabled)return
-  const remain=s.due-s.server
-  if(remain<4000)return
-  const id=setTimeout(()=>{if(!voice.talking.current){setLate(true);voice.speak(['wait'],pending[0].name)}},Math.max(0,remain-9900)/(s.speed||1))
-  return ()=>clearTimeout(id)
- },[s.turn,s.paused,hold,pending.length,s.speed,voice.enabled,late])
- if(s.stage==='lobby'||!voice.enabled||!lines[key]||!['show','final'].includes(s.stage)&&!late)return null
- return <div className="quip"><span>{salutation&&<b>{salutation}! </b>}{lines[late?'wait':key]}</span></div>
+ return null
 }
 export function VoiceTest({voice}){
  return <button className="voiceTest" onClick={()=>{if(!voice.enabled)voice.toggle();else voice.listen()}}><Volume2 size={19}/>{voice.enabled?(voice.preview?'Остановить пример':'Послушать · '+voice.title):'Включить диктора'}</button>

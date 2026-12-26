@@ -116,7 +116,8 @@ export default function Film({s,auth,busy,send,voice,hold}){
    {vote&&a.mine&&<small>Твоя работа</small>}{show&&<small>{story&&a.author===s.by?'Правда · ':''}{name(a.author)} · {a.votes} ♥</small>}
   </button>)}</div>}
   {s.sent&&<div className="accepted"><Check/>{upload?s.mine?'Фото принято':'Ход пропущен':vote?'Голос принят':'Ответ принят'}</div>}
-  {upload&&s.sent&&!s.due&&<small>Ждём остальных. Игра продолжится автоматически.</small>}
+  {upload&&!s.due&&(tv||s.host)&&<small>Кто-то вышел? Нажми ⏭ вверху, чтобы продолжить без него.</small>}
+  {upload&&s.sent&&!s.due&&!s.host&&<small>Ждём остальных. Ведущий может продолжить без них.</small>}
   {!reveal&&!(tv&&upload)&&<div className="readyline"><span>{vote?'Голосов':'Готово'} · {s.answers} / {s.players.filter(p=>p.expected).length||(whose?s.players.length-1:1)}</span></div>}
   
   {voice&&<Host s={s} voice={voice} hold={hold}/>}

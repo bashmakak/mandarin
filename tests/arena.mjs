@@ -42,9 +42,9 @@ for(const size of [3,4,5,7,12]){
     assert.throws(()=>go(keys[0],'send',{value:0}))
    }
    if(s.stage==='vote'){
-    assert(v.players.every(p=>!p.expected&&!p.ready))
-    assert(format==='comic'?v.pool.length===1:[2,3].includes(v.pool.length))
-    if(format==='stand')assert.deepEqual(read.splice(0),v.pool.map(e=>e.data))
+    if(size<7)assert(v.players.every(p=>!p.expected&&!p.ready))
+    assert(size>=7?v.pool.length===size:format==='comic'?v.pool.length===1:[2,3].includes(v.pool.length))
+    if(size<7&&format==='stand')assert.deepEqual(read.splice(0),v.pool.map(e=>e.data))
     lines.push(...v.pool.map(e=>e.data));seen.push(v.pool.length)
     const old=s.turn
     go('tv','pause');assert(!tick(s,s.due+5000));go('tv','pause')
@@ -55,7 +55,7 @@ for(const size of [3,4,5,7,12]){
      if(other)assert.throws(()=>go(key,'send',{value:other.num}))
      if(!u.eligible){assert(mine);continue}
      const chosen=u.pool.find(a=>!a.mine)
-     const value=format==='comic'&&key==='p0'?-1:chosen.num
+     const value=size<7&&format==='comic'&&key==='p0'?-1:chosen.num
      go(key,'send',{value})
      if(value>=0)expected[s.pool.find(e=>e.num===value).id]+=100
      assert.throws(()=>go(key,'send',{value}))
@@ -64,6 +64,8 @@ for(const size of [3,4,5,7,12]){
     assert.throws(()=>go(keys[0],'send',{turn:old,value:0}))
    }else next()
   }
+  if(size>=7){assert.deepEqual(seen,[size]);assert.equal(tv().arena,undefined)}
+  if(size>=4)assert.equal(tv().pool.length,size)
   assert.deepEqual(lines.sort(),keys.map(k=>'реплика '+k).sort())
   assert(tv().players.every(p=>p.points===expected[p.id]))
   next()

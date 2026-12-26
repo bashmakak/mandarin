@@ -971,6 +971,24 @@
 .station .liveMeter i:last-child{animation-delay:-.12s}
 @keyframes meter{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.station .liveMeter i{animation:none}}
+.soundPanel .actors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.soundPanel .actors span svg{width:48px;height:48px}
+.phone .round:has(.toolbox){gap:9px;max-width:780px}
+.phone .round:has(.toolbox) h1{font-size:clamp(17px,5.1vw,25px)}
+.phone .round:has(.toolbox) .desc{font-size:14px;margin:0}
+.phone .toolbox{width:min(95vw,700px);max-width:unset;gap:10px}
+.phone .toolbox .paint{width:100%;height:auto;max-width:none;aspect-ratio:3/2;touch-action:none}
+.clearDraw{display:flex;gap:12px}
+.clearDraw button{padding:10px 18px;border:3px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink)}
+.clearDraw button:last-child{background:#ffbf59}
+.phone .primary.commitVote{position:sticky;bottom:max(14px,env(safe-area-inset-bottom));z-index:6;box-shadow:0 6px var(--ink),0 0 22px 10px #201142aa}
+@media (orientation:landscape) and (max-height:520px){
+ .phone .toolbox{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:6px 12px;width:min(94vw,calc(125dvh + 220px))}
+ .phone .toolbox .paint{grid-row:1/5}
+ .phone .toolbox .bar{flex-wrap:wrap;justify-content:center;gap:6px}
+ .phone .toolbox .bar button{width:36px;height:36px}
+ .phone .toolbox .primary{font-size:14px;padding:10px 5px}
+}
 
 .shell .round.arena,.shell .round.podiumBreak{width:min(94vw,1580px);gap:clamp(10px,1.8vh,22px);animation:none;--ink:#221333;--yellow:#ffda3e;--paper:#fff8df}
 .arena{position:relative;isolation:isolate;--rim:clamp(3px,.3vw,6px)}

@@ -1,23 +1,26 @@
+import {createDirector,recording} from '../lib/grandpa.js'
 import {clip} from './audio.js'
 import {newPrompt,promptAudio} from './prompt-audio.js'
 import {useEffect,useRef,useState} from 'react'
 import {lines,santaLines} from '../lib/lines.js'
 import {createFrost,playLine} from './frost.js'
-export const narrators=[{id:'classic',title:'Дед Мороз',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
+export const narrators=[{id:'grandpa',title:'Дедушка',style:'Короткие реплики'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
 const effects=new Set(['roll','boing','rim'])
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 export function useVoice(music){
+ const director=useRef(null)
+ if(!director.current)director.current=createDirector()
  const mouth=useRef(null),frost=useRef(null)
  const ctx=useRef(null),seq=useRef(0),last=useRef(null),talking=useRef(false),paused=useRef(false)
  const [sampleState,status]=useState('')
  const [reading,mark]=useState(null)
- const [enabled,set]=useState(true),[names,setNames]=useState(true),[error,fail]=useState('')
- const [actor,pick]=useState('classic'),[preview,previewing]=useState(false)
+ const [enabled,set]=useState(true),[names,setNames]=useState(false),[error,fail]=useState('')
+ const [actor,pick]=useState('grandpa'),[preview,previewing]=useState(false)
  useEffect(()=>{
   try{
    set(localStorage.getItem('voice')!=='0')
-   setNames(localStorage.getItem('readNames')!=='0')
-   pick(localStorage.getItem('narrator')==='santa'?'santa':'classic')
+   setNames(localStorage.getItem('readRepliesOnce')==='1')
+   const id=localStorage.getItem('narratorV2');if(narrators.some(v=>v.id===id))pick(id)
   }catch{}
   return ()=>{stop();frost.current?.dispose();frost.current=null;ctx.current?.close();ctx.current=null}
  },[])
@@ -39,10 +42,16 @@ export function useVoice(music){
  async function speak(keys,extra,sample=false,round={}){
   stop()
   if(!enabled)return
+  const short=actor==='grandpa'
+  if(short){
+   const take=sample?11:director.current(round)
+   if(take==null)return
+   keys=sample?[11,0]:[take];extra=null
+  }
   unlock()
   const c=ctx.current,token=seq.current
   if(!c||paused.current)return
-  const prompt=round.stage==='task'&&newPrompt(round.voice)
+  const prompt=!short&&round.stage==='task'&&newPrompt(round.voice)
   const queue=names?(Array.isArray(extra)?extra:extra?[{text:extra}]:[]):[]
   const speed=round.speed||1
   const deadline=round.due?c.currentTime+Math.max(0,round.due-round.server)/1000/speed:Infinity
@@ -53,7 +62,7 @@ export function useVoice(music){
   if(sample&&queue.length)status('Загружаю голос…')
   previewing(sample);duck(true)
   try{
-   for(let key of keys.filter(Boolean)){
+   for(let key of keys.filter(k=>k===0||k)){
     if(token!==seq.current)return
     if(prompt&&key===round.voice){
      let buffer
@@ -71,9 +80,9 @@ export function useVoice(music){
     }
     const base=actor==='santa'&&!effects.has(key)?'santa/':'voice/'
     let buffer
-    try{buffer=await c.decodeAudioData(await clip(base+key))}
+    try{buffer=await c.decodeAudioData(await (short?recording(key):clip(base+key)))}
     catch{if(token===seq.current&&!queue.length)fail('Не загрузилась запись диктора.');continue}
-    if(token!==seq.current)return
+    if(token!==seq.current||short&&deadline-c.currentTime<buffer.duration)return
     if(!paused.current&&c.state!=='running'){
      fail('Нажми «Прослушать», чтобы разрешить звук.')
      return
@@ -115,7 +124,7 @@ export function useVoice(music){
  }
  function select(id){
   if(id===actor||!narrators.some(n=>n.id===id))return
-  stop();pick(id);save('narrator',id)
+  stop();pick(id);save('narratorV2',id)
  }
  function prepareAddress(text){
   if(!enabled)return
@@ -200,12 +209,12 @@ export function useVoice(music){
   }
   return ()=>bells.forEach(b=>b.stop())
  }
- return {sampleState,reading,mouth,unlock,stop,speak,prepareAddress,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
+ return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
   lines:actor==='santa'?santaLines:lines,
   title:narrators.find(n=>n.id===actor).title,
   tryLine(text){if(preview)stop();else speak([],text,true)},
   listen(){if(preview)stop();else speak(['test'],null,true)},
   toggle(){stop();if(!enabled)unlock();set(!enabled);save('voice',enabled?'0':'1')},
-  toggleNames(){stop();setNames(!names);save('readNames',names?'0':'1')}
+  toggleNames(){stop();setNames(!names);save('readRepliesOnce',names?'0':'1')}
  }
 }
