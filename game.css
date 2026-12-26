@@ -106,10 +106,14 @@
 .chosenLevel{background:#321a74d6;border:2px solid #a492fc;border-radius:22px;padding:18px;width:100%;margin:12px 0}
 .chosenLevel h2{margin:8px 0;font-size:clamp(24px,3vw,48px)}
 .chosenLevel>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.lvShade{position:fixed;inset:0;z-index:15;overflow:hidden;background:#20142f;text-align:left}
+.lvShade{position:fixed;inset:0;z-index:15;overflow:hidden;overflow:clip;background:#20142f;text-align:left}
+/* Transform the non-scrolling window so fixed dialogs share the keyboard offset. */
+.lvWindow{position:absolute;inset:0 0 auto;height:var(--lvViewport,100%);transform:translateY(var(--lvOffset,0px))}
+.lvShort .lvTop{position:static}
+.lvWindow .lvField textarea,.lvWindow .lvDialog textarea{max-height:max(88px,calc(var(--lvViewport,100dvh) - 110px))}
 .lvPanel{
  --paper:#20142f;--surface:#2a1d3c;--hover:#332346;--line:#453653;--text:#f4effa;--sub:#b0a5bf;--accent:#ffda46;--good:#a1e2c9;
- width:100%;height:var(--lvViewport,100dvh);overflow-y:auto;overscroll-behavior:contain;
+ width:100%;height:100%;scroll-padding:70px 0 16px;overflow-y:auto;overscroll-behavior:contain;
  padding:0 clamp(16px,3vw,40px) max(16px,env(safe-area-inset-bottom));background:var(--paper);color:var(--text);outline:none;
  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;scrollbar-color:#746286 var(--paper);color-scheme:dark;
 }
@@ -280,7 +284,8 @@
 .lvOverlay{position:fixed;inset:0;z-index:7;display:flex;justify-content:center;align-items:center;overflow:auto;background:#0d0915b8;padding:14px}
 .lvDialog{width:min(100%,620px);max-height:calc(var(--lvViewport,100dvh) - 28px);overflow:auto;display:grid;gap:13px;background:var(--paper);border:1px solid #6b587a;border-radius:10px;padding:20px;box-shadow:0 18px 60px #0e0919a0;scrollbar-color:#746286 var(--paper)}
 .lvGalleryDialog{width:min(100%,900px)}
-.lvDialog h3{line-height:1.25}
+.lvDialog>.lvSectionTitle{flex-wrap:nowrap}
+.lvDialog h3{line-height:1.25;overflow-wrap:anywhere}
 .lvTypeGrid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
 .lvKindCard{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:11px 0;min-height:56px;text-align:left;border-bottom:1px solid var(--line)}
 .lvKindCard b{display:block;font-size:15px;font-weight:650}
@@ -293,7 +298,7 @@
 .lvBankItem,.lvBulkRow{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;border-bottom:1px solid var(--line);padding:12px 4px;min-height:48px;font-size:14px}
 .lvBankItem span,.lvBulkRow span{flex:1;overflow-wrap:anywhere}
 .lvBankItem small{display:block;margin-top:5px}
-.lvBankItem svg{flex-shrink:0;color:var(--sub)}
+.lvBankItem svg{flex-shrink:0;color:#634c6e}
 .lvBankItem[aria-pressed=true]{background:var(--surface);color:var(--good)}
 .lvBankItem[aria-pressed=true] svg{color:var(--good)}
 .lvBankItem img{width:65px;height:60px;object-fit:contain;border-radius:4px}
@@ -578,11 +583,11 @@
 .lvKindCard svg:last-child{color:#634c6e}
 .lvKindCard:not(:disabled):hover{background:#ffda3e}
 .lvBank,.lvGallery{border:0;gap:7px}
-.lvBankItem,.lvBulkRow{background:var(--lvCream);color:var(--lvInk);border:2px solid var(--lvInk);border-radius:10px;box-shadow:0 2px var(--lvInk)}
+.lvBank .lvBankItem,.lvBulkRow{background:var(--lvCream);color:var(--lvInk);border:2px solid var(--lvInk);border-radius:10px;box-shadow:0 2px var(--lvInk)}
 .lvBankItem small{color:#634c6e}
 .lvBankItem[aria-pressed=true]{background:#a5f8dc;color:var(--lvInk)}
 .lvBankItem[aria-pressed=true] svg{color:#226149}
-.lvBankItem:not(:disabled):hover{background:#ffed9b}
+.lvBankItem:not(:disabled):not([aria-pressed=true]):hover{background:#ffed9b}
 .lvSearch{background:#fff9f0;color:#221330;border:3px solid var(--lvInk);border-radius:12px}
 .lvBankActions,.lvChosenPhoto{background:#503296;border-color:#8970d3}
 .lvGallery button{background:#35216b;border:2px solid var(--lvInk);border-radius:9px}

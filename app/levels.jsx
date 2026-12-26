@@ -1,4 +1,5 @@
 'use client'
+import {followKeyboard} from './level-viewport.js'
 import {VoiceStudio,VoiceProgress} from './voice-studio.jsx'
 import {exportAudio,unpackAudio,importAudio,generate} from './ded3.js'
 import {useState,useRef,useEffect,useMemo} from 'react'
@@ -95,14 +96,12 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
  }
  useEffect(()=>{
   reload();const overflow=document.body.style.overflow;document.body.style.overflow='hidden'
-  root.current?.focus()
-  const viewport=window.visualViewport
-  const resize=()=>{if(root.current)root.current.style.setProperty('--lvViewport',(viewport?.height||window.innerHeight)+'px')}
-  resize();viewport?.addEventListener('resize',resize)
+  root.current.focus({preventScroll:true})
+  const unfollow=followKeyboard(root.current)
   if(resume){startEditing(resume.level,null,resume);consumeResume?.()}
   const dismissMenus=e=>root.current?.querySelectorAll('details[open]').forEach(menu=>{if(!menu.contains(e.target))menu.open=false})
   window.addEventListener('storage',reload);window.addEventListener('pointerdown',dismissMenus)
-  return ()=>{document.body.style.overflow=overflow;window.removeEventListener('storage',reload);window.removeEventListener('pointerdown',dismissMenus);viewport?.removeEventListener('resize',resize)}
+  return ()=>{document.body.style.overflow=overflow;window.removeEventListener('storage',reload);window.removeEventListener('pointerdown',dismissMenus);unfollow()}
  },[])
  useEffect(()=>{
   if(!record||persisted)return
@@ -125,7 +124,13 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
  }
  function patch(p,index=latest.current.index){const r=latest.current;fail('');write({...r,index,level:{...r.level,...p}})}
  function update(p){const r=latest.current;patch({rounds:r.level.rounds.map((v,i)=>i===r.index?{...v,...p}:v)})}
- function scrollToRound(){if(matchMedia('(max-width:700px)').matches)requestAnimationFrame(()=>editor.current?.scrollIntoView({block:'start'}));else editor.current?.scrollTo({top:0})}
+ function scrollToRound(){
+  if(!matchMedia('(max-width:700px)').matches)return
+  requestAnimationFrame(()=>{
+   const panel=root.current,round=editor.current
+   if(panel&&round)panel.scrollTop+=round.getBoundingClientRect().top-panel.querySelector('.lvTop').getBoundingClientRect().bottom-9
+  })
+ }
  function select(i,scroll=true){
   const r=latest.current;if(i<0||i>=r.level.rounds.length)return
   write({...r,index:i},{quiet:true});setRoundsOpen(false);if(scroll)scrollToRound()
@@ -244,7 +249,7 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
  </div></article>
  const confirmExit=()=>{ask(null);shelf(true)}
  return <div className="lvShade" onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();back()}}}>
- <Scene/><section tabIndex={-1} ref={root} className={'lvPanel '+(record?'lvEditing':'lvShelf')} role="dialog" aria-modal="true" aria-label="Мои уровни">
+ <Scene/><div className="lvWindow"><section tabIndex={-1} ref={root} className={'lvPanel '+(record?'lvEditing':'lvShelf')} role="dialog" aria-modal="true" aria-label="Мои уровни">
  <div className="lvTop">
  <div className="lvTopStart"><IconButton label={record?'К списку уровней':'Закрыть'} Icon={record?ArrowLeft:X} onClick={back} disabled={busy}/>{record?<h2>Свой уровень</h2>:<h2 className="lvLibraryTopLabel">Мандариновый замес</h2>}</div>
  {record?<div className="lvTopActions"><span className={'lvSaveState '+(persisted?'':'bad')}>{persisted?'Сохранено':'Не сохранено'}</span><button className="lvGo" disabled={busy} onClick={()=>saveReady()}>Готово</button></div>:null}
@@ -295,11 +300,11 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
     const el=question.current,start=el?.selectionStart??active.text.length,end=el?.selectionEnd??start
     const text=active.text.slice(0,start)+'@'+active.text.slice(end);if(text.length>150)return;update({text});requestAnimationFrame(()=>{el?.focus();el?.setSelectionRange(start+1,start+1)})
    }}>+ Имя игрока</button><small>@ в тексте = ник одного игрока.</small></div>}
-   <VoiceStudio level={level} round={active} auto={autoVoice} setAuto={setAutoVoice}/>
    {isQuiz(active.kind)&&<div className="lvQuizFields"><b>Варианты ответа</b><small>Выбери правильный ответ. В игре варианты перемешаются.</small>
    {active.opts.map((v,i)=><div className={'lvOption lvAnswer-'+i+(active.correct===i?' lvCorrect':'')} key={i}><button id={i===0?'lv-field-correct':undefined} aria-label={'Верный ответ '+(i+1)} aria-pressed={active.correct===i} onClick={()=>update({correct:i})}>{active.correct===i?<Check/>:'АБВГ'[i]}</button><label><input id={'lv-field-opts'+i} value={v} maxLength={44} placeholder={'Вариант '+'АБВГ'[i]} aria-label={'Вариант '+(i+1)} onChange={e=>update({opts:active.opts.map((a,j)=>j===i?e.target.value:a)})}/><span className="lvFieldFoot"><IssueText issues={activeIssues} field={'opts'+i}/><small>{v.length}/44</small></span></label></div>)}
    <IssueText issues={activeIssues} field="opts"/><IssueText issues={activeIssues} field="correct"/>
    <label className="lvField">Пояснение (необязательно)<textarea rows={2} id="lv-field-why" maxLength={100} value={active.why} placeholder="Появится после ответа" onChange={e=>update({why:e.target.value})}/><span className="lvFieldFoot"><IssueText issues={activeIssues} field="why"/><small>{active.why.length}/100</small></span></label></div>}
+   <VoiceStudio level={level} round={active} auto={autoVoice} setAuto={setAutoVoice}/>
    {active.kind==='meme'&&<div className="lvMemeField"><b>Изображение</b>{active.photo&&<img src={picture(active.photo)} alt={isLevelPhotoData(active.photo)?'Своё фото':templates[active.photo]?.name||'Мем'}/>}
    <input type="file" ref={ownPhotoInput} hidden accept="image/*" aria-label="Своё фото из галереи" onChange={pickOwnPhoto}/>
    <div className="lvPhotoChoices"><button id="lv-field-photo" className="lvSoft" onClick={openPhotos}><Layers/>Выбрать мем</button><button className="lvSoft lvOwnPhoto" disabled={photoLoading||busy} onClick={()=>ownPhotoInput.current?.click()}><ImagePlus/>{photoLoading?'Готовим фото…':isLevelPhotoData(active.photo)?'Заменить фото':'Своё фото'}</button></div>
@@ -325,5 +330,5 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
  {error&&<p role="alert" className="lvInlineError">{error}</p>}
  </section></div>}
  {confirm&&<div className="lvOverlay"><section className="lvDialog" role="dialog" aria-modal="true"><h3>{confirm.type==='exit'?'Черновик не сохранён':'Удалить «'+titleOf(confirm.item.level)+'»?'}</h3>{confirm.type==='exit'&&<><p>Хранилище недоступно. Скачай копию, чтобы не потерять работу.</p><button className="lvSoft" onClick={()=>exportFile(level,true)}><Download/>Скачать черновик</button></>}<div className="lvBar"><button className="lvSoft" onClick={()=>ask(null)}>Отмена</button><button className="lvGo" onClick={()=>confirm.type==='exit'?confirmExit():remove(confirm.item)}>{confirm.type==='exit'?'Выйти':'Удалить'}</button></div></section></div>}
- </section></div>
+ </section></div></div>
 }
