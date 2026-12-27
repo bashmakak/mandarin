@@ -43,7 +43,7 @@ export function useMusic(active,warm){
   return ()=>{events.forEach(event=>window.removeEventListener(event,resume,true));document.removeEventListener('visibilitychange',resume)}
  },[active])
  useEffect(()=>{
-  if(warm&&voice.enabled&&!voice.short&&voice.names)voice.prepareAddress()
+  if(warm&&voice.enabled&&(voice.short||voice.names))voice.prepareAddress()
  },[warm,voice.enabled,voice.names,voice.short])
  function dialog(){
   return <div className="soundPanel">
@@ -66,8 +66,8 @@ export function useMusic(active,warm){
       <span aria-hidden="true">{n.id==="santa"?<SantaBot/>:<Face n={n.id==="grandpa"?0:6}/>}</span><b>{n.title}</b>{voice.actor===n.id&&<Check size={18}/>}
      </button>)}</div>
     <button className="audition" disabled={!voice.enabled} onClick={voice.listen}>{voice.preview?<Pause size={17}/>:<Play size={17}/>} {voice.preview?'Остановить пример':'Прослушать голос'}</button>
-    {voice.short?<small>Читает озвученные в «Моих уровнях» вопросы один раз. Ответы игроков остаются на экране.</small>:<label className="reader"><input type="checkbox" disabled={!voice.enabled} checked={voice.names} onChange={voice.toggleNames}/> Читать ответы один раз, без имён</label>}
-    {!voice.short&&voice.enabled&&voice.names&&<details className="sampleText"><summary onClick={()=>voice.prepareAddress()}>Проверить на своей фразе</summary>
+    {voice.short?<small>Читает вопросы и победившие ответы один раз, без имён. Голос загружается в фоне (17 МБ плюс движок).</small>:<label className="reader"><input type="checkbox" disabled={!voice.enabled} checked={voice.names} onChange={voice.toggleNames}/> Читать ответы один раз, без имён</label>}
+    {voice.enabled&&(voice.short||voice.names)&&<details className="sampleText"><summary onClick={()=>voice.prepareAddress()}>Проверить на своей фразе</summary>
      <textarea aria-label="Фраза для диктора" value={example} maxLength={96} onChange={e=>edit(e.target.value)}/>
      <button className="audition" disabled={!example.trim()} onClick={()=>voice.tryLine(example.trim())}>{voice.preview?'Остановить':'Прочитать вслух'}</button>
      <small role="status">{voice.sampleState}</small>

@@ -1,11 +1,12 @@
+import {dedLine,readDed} from './ded-reader.js'
 import {createDirector,recording} from '../lib/grandpa.js'
-import {visibleQuestion,lookup} from './ded3.js'
+import {lookup} from './ded3.js'
 import {clip} from './audio.js'
 import {newPrompt,promptAudio} from './prompt-audio.js'
 import {useEffect,useRef,useState} from 'react'
 import {lines,santaLines} from '../lib/lines.js'
 import {createFrost,playLine} from './frost.js'
-export const narrators=[{id:'grandpa',title:'Дедушка',style:'Короткие реплики'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
+export const narrators=[{id:'grandpa',title:'Дед № 3',style:'Вопросы и победители'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
 const effects=new Set(['roll','boing','rim'])
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 export function useVoice(music){
@@ -45,29 +46,10 @@ export function useVoice(music){
   if(!enabled)return
   const short=actor==='grandpa'
   if(short){
-   const text=!sample&&visibleQuestion(round)
-   if(text){
-    const id=round.code+':'+round.turn,token=seq.current
-    if(spoken.current.has(id))return
-    if(spoken.current.size>=128)spoken.current.delete(spoken.current.values().next().value)
-    spoken.current.add(id)
-    unlock()
-    const c=ctx.current,start=performance.now()
-    let buffer,timer
-    if(c)try{
-     buffer=await Promise.race([lookup(text).then(async b=>b?c.decodeAudioData(await b.arrayBuffer()):null),
-      new Promise(resolve=>{timer=setTimeout(()=>resolve(null),900)})])
-    }catch{}finally{clearTimeout(timer)}
-    if(token!==seq.current||paused.current)return
-    const elapsed=performance.now()-start
-    if(buffer){
-     if(c.state!=='running'||elapsed>900||buffer.duration*1000+elapsed+150>(round.due-round.server)/(round.speed||1))return
-     duck(true)
-     try{
-      await new Promise(resolve=>{last.current=playLine(c,buffer,buffer.duration,1,'grandpa',mouth,resolve)})
-     }finally{if(token===seq.current){last.current=null;mouth.current=null;duck(false)}}
-     return
-    }
+   const line=dedLine(round,sample,extra)
+   if(line){
+    const token=seq.current
+    return readDed(line,round,sample,{seen:spoken.current,unlock,context:()=>ctx.current,error:fail,preview:previewing,lookup,prepare:prepareAddress,live:()=>token===seq.current,duck,last,play:playLine,mouth})
    }
    const take=sample?11:director.current(round)
    if(take==null)return
@@ -149,13 +131,13 @@ export function useVoice(music){
  }
  function select(id){
   if(id===actor||!narrators.some(n=>n.id===id))return
-  stop();pick(id);save('narratorV2',id)
+  stop();frost.current?.dispose();frost.current=null;pick(id);save('narratorV2',id)
  }
  function prepareAddress(text){
   if(!enabled)return
   if(!ctx.current)unlock()
   if(!ctx.current)return
-  if(!frost.current)frost.current=createFrost(ctx.current)
+  if(!frost.current)frost.current=createFrost(ctx.current,actor==='grandpa')
   if(!text)return frost.current.warm()
   return frost.current.prepare(text)
  }

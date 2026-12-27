@@ -5,11 +5,11 @@ export const opening='Так, тихо. Мы уже в эфире? А, ну да
 export const instructions='У каждого на телефоне начало фразы. Допишите его. Я зачитаю всё, что вы там насочиняли.'
 
 // One local voice per TV, kept warm for replay. Never store players' phrases on disk.
-export function createFrost(context){
+export function createFrost(context,ded=false){
  const memory=new Map(),pending=new Map()
  let worker,broken=false,counter=0
  function shut(){
-  broken=true
+  broken=true;setTimeout(()=>{broken=false},2500)
   worker?.terminate()
   worker=null
   for(const resolve of pending.values())resolve(null)
@@ -18,7 +18,7 @@ export function createFrost(context){
  function warm(){
   if(worker||broken)return
   try{
-   worker=new Worker('./public/frost/speaker.js?v=3')
+   worker=new Worker(ded?'./public/frost/ded329.js?v=1':'./public/frost/speaker.js?v=3')
    worker.onerror=shut
    worker.onmessageerror=shut
    worker.onmessage=({data})=>{
@@ -29,7 +29,7 @@ export function createFrost(context){
   }catch{shut()}
  }
  async function make(text){
-  if(Object.prototype.hasOwnProperty.call(clips,text)){
+  if(!ded&&Object.prototype.hasOwnProperty.call(clips,text)){
    try{
     return await context.decodeAudioData(await clip('frost/'+clips[text]))
    }catch{/* Synthesize the line when the clip is missing. */}
