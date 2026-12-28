@@ -47,12 +47,12 @@
 .airShow{gap:1.5vh}
 .airShow>.studio{position:relative;isolation:isolate;width:min(100%,1170px,124vh);aspect-ratio:2;overflow:hidden;border:5px solid #201137;border-radius:28px;box-shadow:0 7px #241039;container-type:inline-size;background:#271357}
 .studio>.winterShow{display:block;position:absolute;width:100%;height:100%;inset:0}
-.station{position:absolute;top:7%;left:4%;background:#df2949;border:2px solid #201137;color:white;display:flex;align-items:center;gap:1cqw;font:1.68cqw Russo;letter-spacing:.03em;padding:.7cqw 1.2cqw;border-radius:.9cqw}
+.station{position:absolute;top:7%;left:4%;background:#df2949;border:2px solid #201137;color:white;display:flex;align-items:center;gap:1cqw;font:1.68cqw Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.03em;padding:.7cqw 1.2cqw;border-radius:.9cqw}
 .station i{width:1cqw;height:1cqw;background:white;border-radius:50%}
 .towerClock{position:absolute;right:4%;top:6%;width:13%}
 .flakeDrift{animation:driftSnow 6s linear infinite}
 @keyframes driftSnow{from{transform:translate(0,-20px)}to{transform:translate(10px,122px)}}
-.airShow .teleprompter,.airLocation{position:relative;display:block;min-height:3em;border:0;box-shadow:none;background:none;width:min(100%,1060px);padding:4px 12px;color:#fff9e6;font:clamp(1.25rem,2.1vw,2.35rem)/1.24 Russo;text-shadow:0 3px #241039;text-wrap:balance}
+.airShow .teleprompter,.airLocation{position:relative;display:block;min-height:3em;border:0;box-shadow:none;background:none;width:min(100%,1060px);padding:4px 12px;color:#fff9e6;font:clamp(1.25rem,2.1vw,2.35rem)/1.24 Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-shadow:0 3px #241039;text-wrap:balance}
 .airLocation{color:#ffdc55}
 .airShow .teleprompter .revealPunch,.airShow .airDots{color:#ffde53}
 .phone .airShow .teleprompter,.phone .airLocation{font-size:clamp(1.05rem,4vw,1.45rem);min-height:6em;padding:8px 0}

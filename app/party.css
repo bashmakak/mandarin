@@ -5,7 +5,7 @@
 .showForm h2{font-size:1.65rem;padding-inline:16px}
 .showForm label,.roleCard{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;gap:14px}
 .showForm input[type=checkbox],.scrap input[type=checkbox]{width:24px;height:24px;accent-color:#5ef8cd}
-.showForm select,.tape,.scrap article button{padding:10px 15px;border-radius:15px;background:#402474;border:2px solid #ab8edc;color:#fff4db;font:16px Russo}
+.showForm select,.tape,.scrap article button{padding:10px 15px;border-radius:15px;background:#402474;border:2px solid #ab8edc;color:#fff4db;font:16px Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .roleCard,.slip,.scrap article,.spotlight>div{background:#fff7de;color:#291436;border:4px solid #221133;border-radius:21px;box-shadow:0 6px #211133}
 .roleCard{padding:16px;font-size:22px}.roleCard:first-of-type{background:#ffdd49}.roleCard svg{width:41px;height:41px;flex:none}.roleCard small{color:#442858;display:block;margin-top:6px;font-size:16px;font-weight:750}
 .lobbyTools,.directorActions,.ballotBar,.reactions{flex-wrap:wrap}
@@ -15,7 +15,7 @@
 .partyTools:not(:empty){width:min(96%,530px);margin:16px auto}.partyTools .answer{width:100%}
 .reactions button,.bursts div{border-radius:50%;background:#ffdb42;color:#251035;border:3px solid #241136;box-shadow:0 4px #231333;padding:9px;display:flex;align-items:center}
 .reactions button:nth-child(2){background:#78ecd7}.reactions button:nth-child(3){background:#ff839b}.reactions button:last-child{background:#ceaaff}.reactions button:disabled{opacity:.65}
-.bursts{position:fixed;inset:0;pointer-events:none;z-index:8}.bursts div{position:absolute;bottom:2vh;border-radius:40px;gap:8px;font:19px Russo;animation:driftUp 2s both}.bursts .face,.bursts svg:first-child{width:44px;height:44px}
+.bursts{position:fixed;inset:0;pointer-events:none;z-index:8}.bursts div{position:absolute;bottom:2vh;border-radius:40px;gap:8px;font:19px Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;animation:driftUp 2s both}.bursts .face,.bursts svg:first-child{width:44px;height:44px}
 @keyframes driftUp{0%{transform:scale(.25)}20%{transform:translateY(-2vh) rotate(-8deg)}to{transform:translateY(-38vh) rotate(6deg);opacity:0}}
 .theatre.round{gap:1.5vh;width:min(95vw,1760px);container-type:inline-size}
 .theatre .bill{justify-content:space-between;width:100%;font-size:clamp(17px,1.45vw,28px)}
@@ -24,10 +24,10 @@
 .cueCard img,.cueCard canvas,.cueCard svg{max-height:18vh;max-width:26vw;border-radius:13px;object-fit:contain}
 .cueCard canvas{background:#fffce7}
 .slips{display:grid;width:100%;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(12px,1.3vw,26px);padding:7px 0 10px;align-items:stretch}
-.slip{position:relative;min-width:0;min-height:12vh;padding:13px 15px 11px 55px;font:clamp(17px,1.6vw,32px)/1.14 Russo;overflow-wrap:anywhere;gap:5px;transition:opacity .25s,transform .25s}
-.slip>b{position:absolute;top:9px;left:9px;background:#7950eb;color:white;border:3px solid #291436;box-shadow:0 3px #291436;border-radius:12px;min-width:34px;padding:4px;font:18px Russo}
+.slip{position:relative;min-width:0;min-height:12vh;padding:13px 15px 11px 55px;font:clamp(17px,1.6vw,32px)/1.14 Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere;gap:5px;transition:opacity .25s,transform .25s}
+.slip>b{position:absolute;top:9px;left:9px;background:#7950eb;color:white;border:3px solid #291436;box-shadow:0 3px #291436;border-radius:12px;min-width:34px;padding:4px;font:18px Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .slip:nth-child(3n+2)>b{background:#c22b59}.slip:nth-child(3n)>b{background:#00717f}
-.slip small{color:#763253;display:flex;align-items:center;justify-content:center;gap:6px;font:bold .93rem Nun;width:100%;min-height:21px}
+.slip small{color:#763253;display:flex;align-items:center;justify-content:center;gap:6px;font:bold .93rem Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;width:100%;min-height:21px}
 .slip canvas{width:100%;max-height:23vh;object-fit:contain}
 .theatre.dub .slip{border-radius:28px 28px 28px 5px}
 .theatre.advice .slips{background:linear-gradient(100deg,#ff579649,transparent 30% 70%,#ff579643);border-inline:9px double #e95483;border-radius:21px;padding:14px}
@@ -42,7 +42,7 @@
 @keyframes cardFlip{from{transform:perspective(600px) rotateX(75deg) scale(.75);opacity:.2}to{transform:rotate(-1deg)}}
 .ballotBar{position:sticky;bottom:6px;padding:10px;background:#301b64;border-radius:22px;width:100%;z-index:1}
 .ballotBar .primary{font-size:17px;min-height:44px;padding:8px 13px;width:auto}.ballotBar .tape{font-size:15px;padding:10px}
-.albumLinks{margin:16px auto}.albumLinks a,.scrap a{display:block;color:#ffdd48;font:20px Russo;margin:12px auto}
+.albumLinks{margin:16px auto}.albumLinks a,.scrap a{display:block;color:#ffdd48;font:20px Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:12px auto}
 .scrap{padding:32px 4vw;text-align:center;min-height:100dvh;background:radial-gradient(ellipse at top,#6435b6,transparent 65%)}
 .scrap>p{margin:20px auto;max-width:720px}.scrap form{display:flex;max-width:580px;margin:16px auto;gap:12px}
 .prints{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:24px;align-items:start;max-width:1340px;margin:30px auto}
