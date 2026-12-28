@@ -8,6 +8,7 @@ import {source} from '../lib/memes.js'
 import {isLevelPhotoData} from '../lib/film-storage.js'
 import {OddRound,Address} from './newyear.jsx'
 import {Cameo} from './ded.jsx'
+import Rehearsal from './rehearsal.jsx'
 import Film from './film.jsx'
 import {filmNames} from '../lib/film.js'
 import Levels from './levels.jsx'
@@ -116,7 +117,7 @@ export default function Game(){
  function openLibrary(){warn('');setTrialResume(null);openLevels(true)}
  function leaveTrial(){setTrial(null);setTrialSingle(false);page('home');warn('');openLevels(true);music.voice.stop();music.voice.pause(false)}
  const [s,set]=useState(null),[mode,page]=useState('home'),[code,enter]=useState(''),[name,nick]=useState(''),[icon,choose]=useState(0),[modal,pop]=useState(''),[error,warn]=useState(''),[offline,signal]=useState(false),[busy,wait]=useState(false),[full,expand]=useState(false)
- const ref=useRef(null),keys=useRef(null),off=useRef(0),music=useMusic(s?!!s.screen:mode!=='join',!!s?.screen||mode==='test'),old=useRef(null),selecting=s?.stage==='upload',playing=!!s?.due||selecting
+ const ref=useRef(null),keys=useRef(null),off=useRef(0),music=useMusic(s?!!s.screen:mode!=='join'&&mode!=='ded',!!s?.screen||mode==='test'),old=useRef(null),selecting=s?.stage==='upload',playing=!!s?.due||selecting
  function setRoom(v){ref.current=v;set(v)}
  function home(){
   openLevels(false);setTrial(null);setTrialResume(null);setTrialSingle(false);setPracticeMode('mix');keys.current=null;setRoom(null);page('home');enter('');pop('');warn('');signal(false);music.voice.stop();music.voice.pause(false);history.replaceState(null,'',gamePath)
@@ -161,7 +162,8 @@ export default function Game(){
   function screen(){expand(!!document.fullscreenElement)}
   document.addEventListener('fullscreenchange',screen)
   nick(read('nickname')||'');choose(Number(read('avatar'))||0)
-  if(query.get('test')==='1'&&!c){if(['fun','film','odd','address'].includes(query.get('mode')))setPracticeMode(query.get('mode'));page('test')}
+  if(query.get('ded')==='1'&&!c&&!query.has('levels'))page('ded')
+  else if(query.get('test')==='1'&&!c){if(['fun','film','odd','address'].includes(query.get('mode')))setPracticeMode(query.get('mode'));page('test')}
   if(query.get('levels')==='1'&&!c)openLevels(true)
   if(c){enter(c);page('join')
     let key=read((tv?'screen':'guest')+c);try{if(!tv)key=sessionStorage.getItem('guest'+c)||key}catch{}
@@ -226,6 +228,7 @@ export default function Game(){
   if(s.levelTitle)return <div className="chosenLevel"><small>Свой уровень · {roundCount(s.length)}</small><h2>{s.levelTitle}</h2><div>{pick}<button className="showlink" disabled={busy} onClick={()=>perform('mode',{mode:s.mode})}>Стандартные режимы</button></div></div>
   return <><Modes mode={s.mode} disabled={!s.host||busy} change={mode=>perform('mode',{mode})}/><div className="times">{(s.mode==='film'?filmTimes:s.mode==='odd'?oddTimes:times).map(([n,t,d])=><button key={n} className={n===s.length?'chosen':''} disabled={!s.host||busy} onClick={()=>perform('length',{length:n})}><b>{t}</b><small>{n} {n===21?'раунд':'раундов'}</small><small>{s.mode==='art'?({7:'10–15 мин',14:'20–28 мин',21:'30–40 мин'})[n]:d}</small></button>)}</div>{pick}</>}
  const begin=<button className="primary" disabled={busy||s?.players.length<3} onClick={()=>perform('start')}>{s?.players.length<3?'Ждём игроков · '+(s?.players.length||0)+'/3':'Начать игру'}</button>
+ if(mode==='ded')return <Rehearsal voice={music.voice} exit={home}/>
  if(mode==='test')return <div className="shell phone practice"><Scene/><Practice initialMode={practiceMode} level={trial} singleRound={trialSingle} returnToEditor={!!trialResume} name={name} icon={icon} exit={trial?leaveTrial:home} music={music} Round={Round} Ranking={Ranking} Timer={Timer} Confetti={Confetti} types={types}/></div>
  return <div className={'shell '+(s?(tv?'tv':'phone'):'landing')+(playing?' playing':'')}>
  <Scene/>{(s?.stage==="final"||(tv&&!s?.arena&&s?.stage==="show"&&s.players.some(p=>p.gain)))&&<Confetti key={s.turn}/>}
