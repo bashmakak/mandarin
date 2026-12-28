@@ -72,7 +72,7 @@ export default function Film({s,auth,busy,send,voice,hold}){
  const {kind:k,stage:st,screen:tv}=s,battle=k==='battle',whose=k==='whose',story=k==='story',pixels=k==='pixels',remix=k==='remix'
  const upload=st==='upload',vote=st==='vote',show=st==='show',reveal=show||st==='unmask',guess=st==='identify',can=s.eligible&&!s.sent&&!busy
  const name=id=>s.players.find(p=>p.id===id)?.name
- const split=!s.party&&tv&&s.pool.length>6
+ const split=tv&&s.pool.length>6
  let title=s.question,desc=''
  if(upload){
   if(battle||whose)desc=whose?'Выберите по одному фото. Остальные угадают, кто его прислал.':'Ищите по одному снимку в галерее. За каждый голос +100.'
@@ -116,7 +116,7 @@ export default function Film({s,auth,busy,send,voice,hold}){
    {vote&&a.mine&&<small>Твоя работа</small>}{show&&<small>{story&&a.author===s.by?'Правда · ':''}{name(a.author)} · {a.votes} ♥</small>}
   </button>)}</div>}
   {s.sent&&<div className="accepted"><Check/>{upload?s.mine?'Фото принято':'Ход пропущен':vote?'Голос принят':'Ответ принят'}</div>}
-  {upload&&!s.due&&(tv||s.host)&&<small>Кто-то вышел? Нажми «Пропустить этап» вверху, чтобы продолжить без него.</small>}
+  {upload&&!s.due&&(tv||s.host)&&<small>Кто-то вышел? Нажми ⏭ вверху, чтобы продолжить без него.</small>}
   {upload&&s.sent&&!s.due&&!s.host&&<small>Ждём остальных. Ведущий может продолжить без них.</small>}
   {!reveal&&!(tv&&upload)&&<div className="readyline"><span>{vote?'Голосов':'Готово'} · {s.answers} / {s.players.filter(p=>p.expected).length||(whose?s.players.length-1:1)}</span></div>}
   

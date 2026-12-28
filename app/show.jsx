@@ -13,7 +13,7 @@ import {request} from './transport.js'
 const name=(s,id)=>s.players.find(p=>p.id===id)?.name
 export function useAnswerPage(s,voice){
  const [page,set]=useState(0)
- const split=!s.party&&s.screen&&s.pool.length>6
+ const split=s.screen&&s.pool.length>6
  const current=split?pageOf(s.pool,voice?.reading):null
  useEffect(()=>{
   if(!split||s.paused)return

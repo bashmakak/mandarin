@@ -5,7 +5,7 @@
 .filmRound{gap:1.5vh}
 .filmUpload,.filmWait{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(100%,490px)}
 .filmWait{margin:3vh auto;background:#21133a7a;border:3px dashed #b9a8fc;border-radius:28px;padding:5vh 12px;font-size:1.45rem;color:#cce9ff}
-.filmWait svg{color:#ffdb4c}.filmWait b{font:1.8rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:white}
+.filmWait svg{color:#ffdb4c}.filmWait b{font:1.8rem Russo;color:white}
 .filmUpload .showlink{display:flex;align-items:center;gap:7px;padding:7px}
 .filmUpload small{line-height:1.35;max-width:380px}
 .filmUpload textarea{width:100%;min-height:95px;font-size:1rem}
@@ -15,10 +15,10 @@
 .filmFrame{width:100%;max-width:780px;overflow:hidden;position:relative;height:36vh;display:grid;place-items:center}
 .filmFrame img,.filmFrame canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .filmFrame canvas{image-rendering:pixelated}
-.filmFrame strong{position:absolute;inset:auto 0 0;padding:20px 8px 8px;background:linear-gradient(transparent,#130d29da);font:clamp(1rem,1.8vw,1.65rem) Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere;text-shadow:1px 2px 3px black}
+.filmFrame strong{position:absolute;inset:auto 0 0;padding:20px 8px 8px;background:linear-gradient(transparent,#130d29da);font:clamp(1rem,1.8vw,1.65rem) Russo;overflow-wrap:anywhere;text-shadow:1px 2px 3px black}
 .filmError,.filmLoad{display:flex;gap:8px;align-items:center;justify-content:center;min-height:90px}
 .filmNames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}
-.filmNames button{display:flex;align-items:center;justify-content:center;gap:6px;overflow-wrap:anywhere;padding:10px 5px;min-height:49px;border-radius:15px;background:#fff7e8;color:#22153d;box-shadow:0 4px #271341;font:1rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.filmNames button{display:flex;align-items:center;justify-content:center;gap:6px;overflow-wrap:anywhere;padding:10px 5px;min-height:49px;border-radius:15px;background:#fff7e8;color:#22153d;box-shadow:0 4px #271341;font:1rem Russo}
 .filmNames button .face{width:34px;flex-shrink:0}
 .filmNames button[aria-pressed=true]{background:#ffdf4f}
 .filmBattle .filmPool button{display:flex;position:relative;flex-direction:column;justify-content:center;align-items:center;padding:6px;gap:5px;text-align:center;overflow:hidden}

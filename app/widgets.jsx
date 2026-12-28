@@ -28,7 +28,7 @@ export function useMusic(active,warm){
  },[])
  useEffect(()=>{
   const p=player.current
-  const allowed=active&&!['r','pult','album'].some(k=>new URLSearchParams(location.search).has(k))
+  const allowed=active&&!new URLSearchParams(location.search).has('r')
   p.active(allowed)
   if(!allowed){voice.stop();return}
   // Touch release covers iOS. The same handlers allow recovery after a call or interruption.
@@ -43,7 +43,7 @@ export function useMusic(active,warm){
   return ()=>{events.forEach(event=>window.removeEventListener(event,resume,true));document.removeEventListener('visibilitychange',resume)}
  },[active])
  useEffect(()=>{
-  if(warm&&voice.enabled&&(voice.short||voice.names))voice.prepareAddress()
+  if(warm&&voice.enabled&&!voice.short&&voice.names)voice.prepareAddress()
  },[warm,voice.enabled,voice.names,voice.short])
  function dialog(){
   return <div className="soundPanel">
@@ -66,15 +66,15 @@ export function useMusic(active,warm){
       <span aria-hidden="true">{n.id==="santa"?<SantaBot/>:<Face n={n.id==="grandpa"?0:6}/>}</span><b>{n.title}</b>{voice.actor===n.id&&<Check size={18}/>}
      </button>)}</div>
     <button className="audition" disabled={!voice.enabled} onClick={voice.listen}>{voice.preview?<Pause size={17}/>:<Play size={17}/>} {voice.preview?'Остановить пример':'Прослушать голос'}</button>
-    {voice.short?<small>Читает вопросы и победившие ответы один раз, без имён. Голос загружается в фоне (17 МБ плюс движок).</small>:<label className="reader"><input type="checkbox" disabled={!voice.enabled} checked={voice.names} onChange={voice.toggleNames}/> Читать ответы один раз, без имён</label>}
-    {voice.enabled&&(voice.short||voice.names)&&<details className="sampleText"><summary onClick={()=>voice.prepareAddress()}>Проверить на своей фразе</summary>
+    {voice.short?<small>Короткие реплики по ходу игры. Задания, имена и ответы остаются на экране.</small>:<label className="reader"><input type="checkbox" disabled={!voice.enabled} checked={voice.names} onChange={voice.toggleNames}/> Читать ответы один раз, без имён</label>}
+    {!voice.short&&voice.enabled&&voice.names&&<details className="sampleText"><summary onClick={()=>voice.prepareAddress()}>Проверить на своей фразе</summary>
      <textarea aria-label="Фраза для диктора" value={example} maxLength={96} onChange={e=>edit(e.target.value)}/>
      <button className="audition" disabled={!example.trim()} onClick={()=>voice.tryLine(example.trim())}>{voice.preview?'Остановить':'Прочитать вслух'}</button>
      <small role="status">{voice.sampleState}</small>
     </details>}
     {voice.error&&<small role="alert">{voice.error}</small>}
    </section>
-   <details><summary>Музыка и озвучка</summary><small>Kevin MacLeod · <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noreferrer">incompetech.com</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Записи сжаты для сайта.<br/>Дедушка · ElevenLabs, Иван Иванович. Задания · Qwen3-TTS, <a href="./public/ded3/QWEN-LICENSE">Apache 2.0</a> и <a href="./public/ded3/LICENSE">Fusor</a>.<br/>Другие голоса · <a href="https://github.com/snakers4/silero-models">Silero v5_ru</a> · синтез, обработка тембра и громкости · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</small></details>
+   <details><summary>Музыка и озвучка</summary><small>Kevin MacLeod · <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noreferrer">incompetech.com</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Записи сжаты для сайта.<br/>Дедушка · ElevenLabs, Иван Иванович.<br/>Другие голоса · <a href="https://github.com/snakers4/silero-models">Silero v5_ru</a> · синтез, обработка тембра и громкости · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</small></details>
   </div>
  }
  function settings(open){

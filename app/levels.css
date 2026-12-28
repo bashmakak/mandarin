@@ -3,14 +3,10 @@
 .chosenLevel{background:#321a74d6;border:2px solid #a492fc;border-radius:22px;padding:18px;width:100%;margin:12px 0}
 .chosenLevel h2{margin:8px 0;font-size:clamp(24px,3vw,48px)}
 .chosenLevel>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.lvShade{position:fixed;inset:0;z-index:15;overflow:hidden;overflow:clip;background:#20142f;text-align:left}
-/* Transform the non-scrolling window so fixed dialogs share the keyboard offset. */
-.lvWindow{position:absolute;inset:0 0 auto;height:var(--lvViewport,100%);transform:translateY(var(--lvOffset,0px))}
-.lvShort .lvTop{position:static}
-.lvWindow .lvField textarea,.lvWindow .lvDialog textarea{max-height:max(88px,calc(var(--lvViewport,100dvh) - 110px))}
+.lvShade{position:fixed;inset:0;z-index:15;overflow:hidden;background:#20142f;text-align:left}
 .lvPanel{
  --paper:#20142f;--surface:#2a1d3c;--hover:#332346;--line:#453653;--text:#f4effa;--sub:#b0a5bf;--accent:#ffda46;--good:#a1e2c9;
- width:100%;height:100%;scroll-padding:70px 0 16px;overflow-y:auto;overscroll-behavior:contain;
+ width:100%;height:var(--lvViewport,100dvh);overflow-y:auto;overscroll-behavior:contain;
  padding:0 clamp(16px,3vw,40px) max(16px,env(safe-area-inset-bottom));background:var(--paper);color:var(--text);outline:none;
  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;scrollbar-color:#746286 var(--paper);color-scheme:dark;
 }
@@ -181,8 +177,7 @@
 .lvOverlay{position:fixed;inset:0;z-index:7;display:flex;justify-content:center;align-items:center;overflow:auto;background:#0d0915b8;padding:14px}
 .lvDialog{width:min(100%,620px);max-height:calc(var(--lvViewport,100dvh) - 28px);overflow:auto;display:grid;gap:13px;background:var(--paper);border:1px solid #6b587a;border-radius:10px;padding:20px;box-shadow:0 18px 60px #0e0919a0;scrollbar-color:#746286 var(--paper)}
 .lvGalleryDialog{width:min(100%,900px)}
-.lvDialog>.lvSectionTitle{flex-wrap:nowrap}
-.lvDialog h3{line-height:1.25;overflow-wrap:anywhere}
+.lvDialog h3{line-height:1.25}
 .lvTypeGrid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
 .lvKindCard{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:11px 0;min-height:56px;text-align:left;border-bottom:1px solid var(--line)}
 .lvKindCard b{display:block;font-size:15px;font-weight:650}
@@ -195,7 +190,7 @@
 .lvBankItem,.lvBulkRow{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;border-bottom:1px solid var(--line);padding:12px 4px;min-height:48px;font-size:14px}
 .lvBankItem span,.lvBulkRow span{flex:1;overflow-wrap:anywhere}
 .lvBankItem small{display:block;margin-top:5px}
-.lvBankItem svg{flex-shrink:0;color:#634c6e}
+.lvBankItem svg{flex-shrink:0;color:var(--sub)}
 .lvBankItem[aria-pressed=true]{background:var(--surface);color:var(--good)}
 .lvBankItem[aria-pressed=true] svg{color:var(--good)}
 .lvBankItem img{width:65px;height:60px;object-fit:contain;border-radius:4px}
@@ -332,7 +327,7 @@
 .lvPanel button,.lvPanel summary{font-family:Nun,Arial,sans-serif;font-weight:800}
 .lvTop{max-width:1050px;background:#2c195f;border:0;border-bottom:2px solid #ac94ed;margin-bottom:12px;padding:8px 0;min-height:62px}
 .lvTopStart{gap:10px}
-.lvTopStart h2{color:#fff7d1;font:1rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+.lvTopStart h2{color:#fff7d1;font:1rem Russo;letter-spacing:0}
 .lvTopStart>.lvIcon{border:2px solid #ffffff47;background:#271258a8;color:white;border-radius:50%}
 .lvTopActions .lvGo,.lvLibraryHead .lvGo,.lvFooter .lvGo,.lvDialog .lvGo{
  background:#ffdc39;color:#23143f!important;border:3px solid #201137;border-radius:14px;box-shadow:0 4px #e48019,0 6px #221436,inset 0 3px #fff09a;font:1rem/1.15 Russo,Arial,sans-serif!important;padding:10px 15px;min-height:44px;
@@ -343,30 +338,30 @@
 .lvSaveState{color:#9ffbdd;font-weight:800}
 .lvSaveState.bad{color:#ffb5b5}
 .lvOverview{max-width:1050px;border:0;border-radius:14px;background:#29155bf2;border:2px solid #a48ee5;padding:16px 18px;gap:12px;box-shadow:0 4px #21113b;margin:0 auto 15px}
-.lvTitleLabel{font:800 .78rem Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#e5ddff}
-.lvPanel .lvTitleField input#lv-field-title{color:#241334;background:#fff9f0;border:3px solid #240f42;border-radius:12px;font:1.28rem/1.2 Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:9px 13px;letter-spacing:0}
+.lvTitleLabel{font:800 .78rem Nun;color:#e5ddff}
+.lvPanel .lvTitleField input#lv-field-title{color:#241334;background:#fff9f0;border:3px solid #240f42;border-radius:12px;font:1.28rem/1.2 Russo;padding:9px 13px;letter-spacing:0}
 .lvPanel .lvTitleField input#lv-field-title:focus{border-color:#ffcb3b;box-shadow:none}
 .lvPanel input:not([hidden]):not([type=checkbox]),.lvPanel select,.lvPanel textarea{color:#251646;background:#fff9f0;border:3px solid #240f42;border-radius:13px;font:700 16px/1.35 Nun,Arial,sans-serif;padding:11px 13px;box-shadow:none}
 .lvPanel input:focus,.lvPanel select:focus,.lvPanel textarea:focus{border-color:#ffcb3b;box-shadow:none}
 .lvPanel input::placeholder,.lvPanel textarea::placeholder{color:#8e7c99}
 .lvLevelMeta{font-size:13px;color:#e7dcff;font-weight:800;gap:7px}
-.lvLevelMeta select{font-family:Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;font-weight:700!important}
+.lvLevelMeta select{font-family:Nun!important;font-weight:700!important}
 .lvPanel .lvLevelMeta select{color:#fff9df;background:#412679;border:1px solid #ad92de;border-radius:7px}
 .lvOverviewActions .lvSoft,.lvOverviewActions .lvIcon{color:#fff7d1}
 .lvLibrary{max-width:660px;padding:10px 0 48px;gap:10px}
 .lvLibraryHero{display:grid;justify-items:center;gap:7px;text-align:center;padding:12px 0 16px}
 .lvLibraryHero>svg{width:88px;height:88px;filter:drop-shadow(0 5px #221330)}
-.lvLibraryHero h1{font:400 clamp(2.4rem,5vw,3.8rem)/1.04 Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--lvSun);-webkit-text-stroke:.13em var(--lvInk);paint-order:stroke fill;text-shadow:0 .075em #fb7835,0 .14em var(--lvInk);letter-spacing:-.03em;transform:rotate(-2deg);margin:0 0 6px}
-.lvLibraryHero p{font:800 1rem Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff6dd}
+.lvLibraryHero h1{font:400 clamp(2.4rem,5vw,3.8rem)/1.04 Russo;color:var(--lvSun);-webkit-text-stroke:.13em var(--lvInk);paint-order:stroke fill;text-shadow:0 .075em #fb7835,0 .14em var(--lvInk);letter-spacing:-.03em;transform:rotate(-2deg);margin:0 0 6px}
+.lvLibraryHero p{font:800 1rem Nun;color:#fff6dd}
 .lvLibraryHead{justify-content:center;gap:14px;margin:0 0 18px}
 .lvLibraryHead .lvGo,.lvLibraryHead .lvImport{flex:1}
-.lvImport{background:#75eddf;color:#221330;border:3px solid #221330;border-radius:14px;box-shadow:0 4px #3394ae,0 6px #221330;font:1rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;padding:10px}
+.lvImport{background:#75eddf;color:#221330;border:3px solid #221330;border-radius:14px;box-shadow:0 4px #3394ae,0 6px #221330;font:1rem Russo!important;padding:10px}
 .lvImport:hover{background:#a7fff5!important;color:#221330}
 .lvLibrary>.lvSectionTitle{margin:8px 0 0}
-.lvSectionTitle>b{font:1rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff8ec}
+.lvSectionTitle>b{font:1rem Russo;color:#fff8ec}
 .lvLibrary>.lvSectionTitle small{color:#e5ddff;font-weight:800}
 .lvTile{border:3px solid #211335;border-radius:13px;background:#392278;box-shadow:0 3px #211335;padding:12px 13px}
-.lvTile h3{font:1.05rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+.lvTile h3{font:1.05rem Russo;letter-spacing:0}
 .lvMeta{font-size:12px;font-weight:800;color:#e6d8ff}
 .lvTileActions .lvSoft{color:#fff6dd}
 .lvTileActions .lvPlay{color:#ffde5c}
@@ -376,17 +371,17 @@
 .lvEmpty p{font-weight:800;color:#e4d7ff}
 .lvTemplates{display:flex;gap:8px;border:0}
 .lvTemplates>button{display:grid;place-items:center;flex:1;gap:3px;text-align:center;border:3px solid #221330;border-radius:12px;background:#35216b;box-shadow:0 4px #221330;padding:11px 4px}
-.lvTemplates>button b{font:1rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#ffdc39}
+.lvTemplates>button b{font:1rem Russo;color:#ffdc39}
 .lvTemplates>button small{font-size:13px;color:#fff}
 .lvTemplates>button:hover{background:#fff8df;color:#221330}
 .lvTemplates>button:hover b,.lvTemplates>button:hover small{color:#221330}
-.lvTransfer{margin:10px 0 0;font:700 13px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;color:#f5eaff;text-align:center;max-width:100%}
+.lvTransfer{margin:10px 0 0;font:700 13px Nun!important;color:#f5eaff;text-align:center;max-width:100%}
 .lvTemplateTitle{margin:16px 0 0!important}
 /* Match the rehearsal's real printed tickets rather than administrative cards. */
 .lvGrid{max-width:1050px;grid-template-columns: minmax(220px,285px) minmax(0,1fr);gap:17px}
 .lvList{background:#503296;border:3px solid var(--lvInk);border-radius:16px;padding:14px 12px;box-shadow:inset 0 4px #7552bd,0 5px #331966,0 7px var(--lvInk);gap:9px}
 .lvList .lvSectionTitle{margin-bottom:6px;padding:0 3px}
-.lvList .lvSectionTitle>b{font:1.12rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.lvList .lvSectionTitle>b{font:1.12rem Russo}
 .lvSteps{gap:5px;max-height:64dvh;padding-right:2px}
 .lvStepWrap{gap:3px;min-height:56px}
 .lvInsert{color:#ffe27b;opacity:.85;width:24px;min-width:24px}
@@ -396,22 +391,22 @@
 .lvStep>button>span:nth-child(3){flex:1;min-width:0;overflow:hidden}
 .lvStep>button>span:nth-child(2){flex:0;overflow:visible}
 .lvStep .prop{width:28px;flex-shrink:0}
-.lvRoundNo{width:22px;padding-right:3px;border-right:2px dashed #bb896c;color:#9e394c;text-align:center;font: .95rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.lvRoundNo{width:22px;padding-right:3px;border-right:2px dashed #bb896c;color:#9e394c;text-align:center;font: .95rem Russo}
 .lvStep.selectedRound .lvRoundNo{color:#9e394c}
-.lvStep b{font: .84rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.15;color:var(--lvInk)}
-.lvStep small{color:#674d62;font:700 11px/1.2 Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.lvStep b{font: .84rem Russo;line-height:1.15;color:var(--lvInk)}
+.lvStep small{color:#674d62;font:700 11px/1.2 Nun}
 .lvHandle{color:#98738d;width:13px}
 .lvOk{color:#327d60}.lvNotReady{color:#a46b2e}
-.lvList>.lvSoft{justify-content:center;font:800 14px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border:2px solid #aa90f0;border-radius:13px;background:#2d185f;color:#fff7dd;margin-top:3px;min-height:44px;padding:9px 3px}
-.lvList>.lvAddButton{border:3px solid var(--lvInk);background:#75eddf;color:var(--lvInk)!important;font: .91rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-shadow:0 3px var(--lvInk)}
+.lvList>.lvSoft{justify-content:center;font:800 14px Nun;border:2px solid #aa90f0;border-radius:13px;background:#2d185f;color:#fff7dd;margin-top:3px;min-height:44px;padding:9px 3px}
+.lvList>.lvAddButton{border:3px solid var(--lvInk);background:#75eddf;color:var(--lvInk)!important;font: .91rem Russo;box-shadow:0 3px var(--lvInk)}
 .lvMobileNav{max-width:1050px;display:flex!important;justify-content:flex-end;gap:8px;border:0;margin:0 auto 12px}
-.lvMobileNav>.lvSoft{color:#fff8df;background:#2d185f;border:2px solid #b5a2ff;border-radius:14px;padding:9px 13px;min-height:44px;font:800 14px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.lvMobileNav>.lvSoft{color:#fff8df;background:#2d185f;border:2px solid #b5a2ff;border-radius:14px;padding:9px 13px;min-height:44px;font:800 14px Nun}
 .lvMobileNav>button:first-child{display:none}
 .lvRound{background:#30206a;border:3px solid var(--lvInk);border-radius:16px;padding:21px 24px;box-shadow:0 5px var(--lvInk);gap:14px;min-height:0}
 .lvRoundTop{align-items:center;gap:8px}
 .lvRoundTop>div:first-child{flex:1}
-.lvEyebrow{font:800 13px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#e2d5ff}
-.lvTypeSelect{font:1.5rem/1.16 Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;letter-spacing:0!important;gap:9px;color:#ffda3e;flex-wrap:wrap}
+.lvEyebrow{font:800 13px Nun;color:#e2d5ff}
+.lvTypeSelect{font:1.5rem/1.16 Russo!important;letter-spacing:0!important;gap:9px;color:#ffda3e;flex-wrap:wrap}
 .lvTypeSelect .prop{width:50px;height:45px;flex-shrink:0}
 .lvTypeSelect>span{flex:1}
 .lvTypeSelect svg:last-child{color:#ecdfff}
@@ -419,33 +414,33 @@
 .lvMenu{background:#503296;border:3px solid #221330;box-shadow:0 4px #221330;border-radius:11px;color:#fff6dd}
 .lvMenu button{font-weight:800}
 .lvKindBar{align-items:center;gap:12px}
-.lvKindBar>.lvSoft{font:800 13px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#90f4df;border:2px solid #8770bf;border-radius:12px;padding:9px 10px}
-.lvRule{font:700 14px/1.32 Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;color:#e5dcff!important}
-.lvField{color:#fff8df;font:800 15px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-.lvField textarea{font:700 17px/1.35 Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;min-height:96px}
+.lvKindBar>.lvSoft{font:800 13px Nun;color:#90f4df;border:2px solid #8770bf;border-radius:12px;padding:9px 10px}
+.lvRule{font:700 14px/1.32 Nun!important;color:#e5dcff!important}
+.lvField{color:#fff8df;font:800 15px Nun}
+.lvField textarea{font:700 17px/1.35 Nun!important;min-height:96px}
 .lvFieldFoot{color:#ddd4f7}
 .lvFieldFoot small:last-child{color:#d9cdf5}
 .lvInlineError{color:#ffb7bd;font-weight:800}
 .lvRound>.lvBar .lvSoft{color:#85ffd9}
-.lvQuizFields>b{font:1.02rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff8df}
-.lvQuizFields>small{font:700 13px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#e1d5ff}
+.lvQuizFields>b{font:1.02rem Russo;color:#fff8df}
+.lvQuizFields>small{font:700 13px Nun;color:#e1d5ff}
 .lvOption{gap:0;background:#fff8df;border:3px solid var(--lvInk);border-radius:13px;padding:4px 8px;box-shadow:0 3px var(--lvInk);margin-bottom:5px}
-.lvOption button{border:2px solid var(--lvInk);border-radius:9px;color:white;width:37px;height:37px;min-height:37px;margin:auto 5px auto 0;background:#673abb;font:1rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-shadow:0 2px var(--lvInk)}
+.lvOption button{border:2px solid var(--lvInk);border-radius:9px;color:white;width:37px;height:37px;min-height:37px;margin:auto 5px auto 0;background:#673abb;font:1rem Russo;box-shadow:0 2px var(--lvInk)}
 .lvOption.lvAnswer-1 button{background:#bf2867}.lvOption.lvAnswer-2 button{background:#166889}.lvOption.lvAnswer-3 button{background:#245f55}
 .lvOption.lvCorrect{outline:2px solid #79f4d0;background:#b9ffdf}
 .lvOption button[aria-pressed=true]{background:#76eec6;color:#221330;border-color:#221330}
-.lvPanel .lvOption input:not([hidden]){background:transparent;border:0;font:800 16px/1.3 Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#241334;border-radius:0;padding:8px 44px 8px 5px}
+.lvPanel .lvOption input:not([hidden]){background:transparent;border:0;font:800 16px/1.3 Nun;color:#241334;border-radius:0;padding:8px 44px 8px 5px}
 .lvPanel .lvOption input:focus{box-shadow:inset 0 -2px #a77b32}
-.lvOption .lvFieldFoot:not(:has(.lvInlineError)) small{color:#8a6f87;font:700 11px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.lvOption .lvFieldFoot:not(:has(.lvInlineError)) small{color:#8a6f87;font:700 11px Nun}
 .lvOption:has(.lvInlineError){outline:2px solid #ff8e9c}
 .lvOption .lvInlineError{color:#a51e43}
 .lvRoundBottom{border-top:2px solid #7254c4;padding-top:10px;justify-content:space-between}
-.lvRoundBottom .lvSoft{font:800 14px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff9e3}
+.lvRoundBottom .lvSoft{font:800 14px Nun;color:#fff9e3}
 .lvRoundBottom .lvSoft:nth-child(2){color:#8cffd8}
 .lvFinalHint,.lvPreviewInfo{border-color:#9c85d9}
 .lvFooter{max-width:1050px;background:#2c195f;border:2px solid #997de1;border-radius:14px;padding:10px 14px 12px;margin:15px auto 0}
 .lvFooterStatus{gap:8px}.lvFooterStatus small{font-weight:800;color:#ddd5fa}
-.lvFooter .lvSoft{background:#75eddf;color:#221330;border:3px solid #221330;border-radius:13px;box-shadow:0 4px #221330;font: .85rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:8px 13px}
+.lvFooter .lvSoft{background:#75eddf;color:#221330;border:3px solid #221330;border-radius:13px;box-shadow:0 4px #221330;font: .85rem Russo;padding:8px 13px}
 .lvChecklist{max-width:1050px;background:#35216b;border:2px solid #8a6ad8;border-radius:14px;padding:10px 15px}
 .lvError,.lvDone{max-width:1050px;border:2px solid #221330;border-radius:12px;background:#fff6dd;color:#9c2c51;box-shadow:0 4px #221330;font-weight:800}
 .lvDone{background:#a3f7de;color:#1c624b}
@@ -455,11 +450,11 @@
  display:grid;position:fixed;inset:12px;z-index:5;overflow:auto;align-content:start;max-width:570px;margin:auto;height:calc(var(--lvViewport,100dvh) - 24px);
  background:#503296;border:4px solid var(--lvInk);border-radius:23px;padding:17px;box-shadow:0 0 0 100vmax #170c35dc,0 6px #331966;
 }
-.lvPreviewCol .lvSectionTitle>b{font:1.2rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#ffda3e}
+.lvPreviewCol .lvSectionTitle>b{font:1.2rem Russo;color:#ffda3e}
 .lvPreviewCol .lvPreviewClose{color:#fff8dd;border:2px solid #a690e3;border-radius:13px}
 .lvPreviewCol>.lvSoft{background:#2d185f;color:#fff6dd;border:2px solid #b5a2ff;border-radius:13px}
 .lvTabs{background:#29154e;border-radius:12px;padding:4px;border:2px solid #221330;gap:5px}
-.lvTabs button{color:#e9ddff;border:0;border-radius:8px;font:800 14px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:8px}
+.lvTabs button{color:#e9ddff;border:0;border-radius:8px;font:800 14px Nun;padding:8px}
 .lvTabs button[aria-pressed=true]{background:#ffda3e;color:#221330;border:0}
 .lvPreview{border:3px solid #221330;border-radius:13px;background:radial-gradient(ellipse at center,#6040b0,#2c1c62)}
 .lvPreview .round h1{font-size:clamp(20px,3vw,27px)!important}
@@ -469,22 +464,22 @@
 .lvPreview .round .answer textarea{color:#221330;background:#fff9f0}
 /* Native game pop-up, using the existing illustrated props as type selectors. */
 .lvDialog{background:#503296;border:4px solid var(--lvInk);border-radius:23px;box-shadow:inset 0 5px #7552bd,0 6px #331966,0 10px var(--lvInk);padding:17px}
-.lvDialog h3{color:#ffda3e;font:1.3rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+.lvDialog h3{color:#ffda3e;font:1.3rem Russo;letter-spacing:0}
 .lvDialog .lvSectionTitle .lvIcon{background:#ff5966;border:3px solid var(--lvInk);box-shadow:0 3px var(--lvInk);color:#fff}
 .lvTypeGrid{gap:7px;border:0}
 .lvKindCard{background:var(--lvCream);color:#221330;border:2px solid var(--lvInk);border-radius:10px;box-shadow:0 2px var(--lvInk);gap:8px;padding:6px}
 .lvKindCard .prop{width:43px;flex-shrink:0}
 .lvKindCard>span{flex:1}
-.lvKindCard b{font:.98rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#221330}
-.lvKindCard small{color:#634c6e;font:700 12px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.lvKindCard b{font:.98rem Russo;color:#221330}
+.lvKindCard small{color:#634c6e;font:700 12px Nun}
 .lvKindCard svg:last-child{color:#634c6e}
 .lvKindCard:not(:disabled):hover{background:#ffda3e}
 .lvBank,.lvGallery{border:0;gap:7px}
-.lvBank .lvBankItem,.lvBulkRow{background:var(--lvCream);color:var(--lvInk);border:2px solid var(--lvInk);border-radius:10px;box-shadow:0 2px var(--lvInk)}
+.lvBankItem,.lvBulkRow{background:var(--lvCream);color:var(--lvInk);border:2px solid var(--lvInk);border-radius:10px;box-shadow:0 2px var(--lvInk)}
 .lvBankItem small{color:#634c6e}
 .lvBankItem[aria-pressed=true]{background:#a5f8dc;color:var(--lvInk)}
 .lvBankItem[aria-pressed=true] svg{color:#226149}
-.lvBankItem:not(:disabled):not([aria-pressed=true]):hover{background:#ffed9b}
+.lvBankItem:not(:disabled):hover{background:#ffed9b}
 .lvSearch{background:#fff9f0;color:#221330;border:3px solid var(--lvInk);border-radius:12px}
 .lvBankActions,.lvChosenPhoto{background:#503296;border-color:#8970d3}
 .lvGallery button{background:#35216b;border:2px solid var(--lvInk);border-radius:9px}
@@ -568,24 +563,13 @@
  .lvLibraryHero{padding:5px 0 18px}
 }
 .lvQuestionHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.lvQuestionHead>.lvSoft{color:#90f4df;border:2px solid #8770bf;border-radius:12px;padding:5px 9px;min-height:44px;font:800 13px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;gap:5px}
+.lvQuestionHead>.lvSoft{color:#90f4df;border:2px solid #8770bf;border-radius:12px;padding:5px 9px;min-height:44px;font:800 13px Nun;gap:5px}
 .lvQuestionHead>.lvSoft svg{width:15px}
 @media(max-width:700px){.lvQuestionHead>.lvSoft{font-size:12px;min-height:44px;padding:5px 7px}}
 .lvPhotoChoices{display:flex;gap:8px;flex-wrap:wrap}
-.lvPhotoChoices>.lvSoft{flex:1;min-width:135px;border:2px solid #a48ee5;background:#2d185f;color:#fff8df;border-radius:13px;font:800 14px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:44px}
-.lvPhotoChoices>.lvOwnPhoto{background:#75eddf;color:#221330;border:3px solid #221330;box-shadow:0 3px #221330;font: .9rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.lvPhotoChoices>.lvSoft{flex:1;min-width:135px;border:2px solid #a48ee5;background:#2d185f;color:#fff8df;border-radius:13px;font:800 14px Nun;min-height:44px}
+.lvPhotoChoices>.lvOwnPhoto{background:#75eddf;color:#221330;border:3px solid #221330;box-shadow:0 3px #221330;font: .9rem Russo}
 .lvPhotoChoices>.lvOwnPhoto:not(:disabled):hover{background:#a5fff0;color:#221330}
 .lvMemeField .lvRemovePhoto{justify-self:end;color:#e8c5f8;min-height:44px}
-.lvMemeField>small{font:700 12px/1.35 Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#e1d6ff}
-.lvPhotoPlaceholder{display:grid;place-items:center;min-height:110px;width:100%;padding:16px;background:#31205c;color:#fff4d8;font:800 15px Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:center}
-
-.lvVoice{display:grid;gap:9px;border-top:2px dashed #8873bf80;padding-top:12px}
-.lvVoiceTop,.lvVoiceTop b,.lvVoice label{display:flex;align-items:center;gap:7px}
-.lvVoiceTop{justify-content:space-between;flex-wrap:wrap}
-.lvVoiceTop b{color:#ffda46}
-.lvVoice label{cursor:pointer;font-size:14px}
-.lvVoice input{width:17px;height:17px;accent-color:#66eaba;margin:0}
-.lvVoice .lvSoft{padding:7px 12px;min-height:39px;font-size:14px}
-.lvVoice .lvSoft svg{width:16px;height:16px}
-.lvVoice small[role=status]{color:#80ffda}
-.lvVoice small[role=alert]{color:#ffd290}
+.lvMemeField>small{font:700 12px/1.35 Nun;color:#e1d6ff}
+.lvPhotoPlaceholder{display:grid;place-items:center;min-height:110px;width:100%;padding:16px;background:#31205c;color:#fff4d8;font:800 15px Nun;text-align:center}

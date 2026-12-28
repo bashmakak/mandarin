@@ -1,7 +1,6 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
 import {RefreshCw,Pause,Play,LogOut,SkipForward,List,X} from 'lucide-react'
-import {PartyTools} from './party.jsx'
 import {practice} from '../lib/practice.js'
 import {Host,Modes,VoiceTest,Highlights} from './show.jsx'
 import {Cameo} from './ded.jsx'
@@ -10,7 +9,7 @@ import {Face} from './cast.jsx'
 
 export default function Practice({initialMode='mix',level,singleRound=false,returnToEditor=false,name,icon,exit,music,Round,Ranking,Timer,Confetti,types}){
  const model=useRef(null)
- if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level,undefined,true)
+ if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level)
  const [v,set]=useState(()=>model.current.state())
  const [started,start]=useState(false),[panel,open]=useState(''),[error,warn]=useState('')
  const running=started&&!panel&&!v.paused&&v.stage!=='final'
@@ -29,7 +28,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  },[running])
  useEffect(()=>{window.scrollTo(0,0);warn('')},[v.turn,started])
  function reset(mode=v.mode){
-  model.current=practice(name,icon,mode,level,undefined,true)
+  model.current=practice(name,icon,mode,level)
   cmd('speed',v.speed)
  }
  function play(i){
@@ -59,7 +58,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  <div className="tryActions"><button className={initialMode==='address'?'roundselect':'primary'} onClick={()=>play(0)}><Play/>Начать тест</button>
  <button className="roundselect" onClick={()=>open('rounds')}><List/>Выбрать раунд</button></div>
  {initialMode!=='address'&&<button className="showlink" onClick={()=>play(v.length)}>Новогоднее обращение</button>}
- <VoiceTest voice={music.voice}/>{!level&&<a className="dedTestLink" href="?ded=1">Посмотреть сценки Деда</a>}
+ <VoiceTest voice={music.voice}/>
  </main>:final?<main className="final"><Confetti/><Cameo s={v} voice={music.voice} spot="champion"/><h1>Тест завершён!</h1><Host s={v} voice={music.voice}/><Highlights s={v}/><Ranking s={v}/>{v.canReplay&&<button className="roundselect" onClick={()=>cmd('replay')}>Повторить обращение</button>}<button className="roundselect" onClick={()=>{music.voice.stop();reset();start(false)}}>{level?'К началу теста':'Сменить режим'}</button>
  <button className="primary" onClick={()=>{reset();play(0)}}>Сыграть ещё раз</button>
  <button className="roundselect" onClick={()=>open('rounds')}>Выбрать раунд</button><button className="showlink" onClick={exit}>{exitLabel}</button></main>:
@@ -72,8 +71,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  <button onClick={()=>cmd('refresh','prompt')}><RefreshCw size={17}/>{v.kind==='odd'?'Другая пара':v.opts?'Другой вопрос':'Другое задание'}</button>
  </div>}
  {!v.arena&&v.stage==='show'&&v.players.some(p=>p.gain>0)&&<Confetti key={'confetti'+v.turn}/>}
-  <Round voice={music.voice} hold={panel&&panel!=='music'} key={v.turn} s={v} busy={false} send={value=>cmd('send',value)}/>
- <PartyTools key={'tools'+v.turn} s={v} act={(a,o)=>cmd(a,o?.value??o?.fx)}/>
+ <Round voice={music.voice} hold={panel&&panel!=='music'} key={v.turn} s={v} busy={false} send={value=>cmd('send',value)}/>
  {error&&<div className="toast" role="alert">{error}</div>}
  </>}
  {(panel||v.paused)&&<div className="shade" onClick={e=>{if(e.target===e.currentTarget)open('')}}><aside role="dialog" aria-modal="true">

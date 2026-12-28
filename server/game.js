@@ -1,5 +1,4 @@
-import {setup,albumAction} from '../lib/party.js'
-import {create,act,tick,view,presence} from '../lib/game.js'
+import {create,act,tick,view} from '../lib/game.js'
 import {assets,pathOf,readPhoto,visiblePhoto,isLevelPhotoData,checkLevelPhoto,maxLevelRequest} from '../lib/film-storage.js'
 import {validateLevel} from '../lib/levels.js'
 const ttl=8*3600000
@@ -49,7 +48,7 @@ export async function game(req,db,publicKey){
   const levelAction=(action==='create'||action==='level')&&!!o.level
   if(!levelAction&&(raw.length>240000||raw.length>23000&&!(action==='send'&&typeof o.value?.image==='string')))return reply({error:'Слишком большой запрос'},400)
   if(action==='create'){
-   const first=create('',key);if(o.party===true)setup(first,o)
+   const first=create('',key)
    if(o.level){
     try{validateLevel(o.level)}catch(e){return reply({error:e.message},400)}
     try{prepared=await prepareLevel(o.level,db,levelPending);act(first,{key,turn:first.turn,action:'level',level:prepared},Date.now())}
@@ -70,23 +69,8 @@ export async function game(req,db,publicKey){
    const {topic}=row
    let s=row.data
    let rev=row.revision,t=Date.now()
-   if(['album','consent','approve','albumPhoto'].includes(action)){
-    let result
-    const previous=s.albums?.find(a=>a.id===o.album)?.request?.until
-    try{result=albumAction(s,o,t)}catch(e){return reply({error:e.message},403)}
-    if(action==='albumPhoto'){
-     if(!result.cards.some(c=>c.photo===o.photo&&c.photo&&c.own!==undefined&&(c.own||c.shared))||
-       !assets(s).includes(o.photo))return reply({error:'Фото недоступно'},403)
-     const body=await db.get(pathOf(o.photo))
-     return body?new Response(body,{headers:{...cors,'Content-Type':'image/jpeg'}}):reply({error:'Фото удалено'},404)
-    }
-    if(action!=='album'||result.pending&&!(previous>t)){
-     if(!await db.update(code,rev,{data:s,revision:rev+1}))continue
-    }
-    return reply(result)
-   }
-   const member=s.screen===key||s.remote===key||s.players.some(p=>p.key===key)
-   if(!member&&action!=='join'&&action!=='pair')return reply({gone:true,error:'Войди в комнату заново'},403)
+   const member=s.screen===key||s.players.some(p=>p.key===key)
+   if(!member&&action!=='join')return reply({gone:true,error:'Войди в комнату заново'},403)
    if(action==='photo'){
     if(!visiblePhoto(view(s,key,t),o.id))return reply({error:'Фото недоступно'},403)
     const photo=await db.get(pathOf(o.id))
@@ -94,7 +78,7 @@ export async function game(req,db,publicKey){
     return new Response(photo,{headers:{...cors,'Content-Type':'image/jpeg'}})
    }
    const before=assets(s)
-   let dirty=member&&presence(s,key,t),error;dirty=tick(s,t)||dirty
+   let dirty=tick(s,t),error
    if(action==='send'&&s.film&&s.stage==='upload'&&o.turn===s.turn&&o.value!==null&&!pending){
     const p=s.players.find(x=>x.key===key)
     if(!p||s.paused||s.ans[p.id]!==undefined||s.film.by&&s.film.by!==p.id)return reply({error:'Сейчас не твой ход'},400)
@@ -103,11 +87,10 @@ export async function game(req,db,publicKey){
     pending=crypto.randomUUID()
     await db.put(pathOf(pending),bytes)
    }
-   if(action==='level'&&s.stage==='lobby'&&o.turn===s.turn&&(s.screen===key||!s.director&&s.players[0]?.key===key)&&!prepared){
+   if(action==='level'&&s.stage==='lobby'&&o.turn===s.turn&&(s.screen===key||s.players[0]?.key===key)&&!prepared){
     try{validateLevel(o.level)}catch(e){return reply({error:e.message},400)}
     prepared=await prepareLevel(o.level,db,levelPending)
    }
-   if(action==='level'&&!prepared)return reply({error:'Уровни выбирают на общем экране'},400)
    if(action!=='read'){
     const draft=structuredClone(s)
     try{act(draft,action==='level'&&prepared?{...o,level:prepared}:o,t,received,pending);dirty=true}

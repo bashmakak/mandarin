@@ -1,16 +1,14 @@
-import {dedLine,readDed} from './ded-reader.js'
 import {createDirector,recording} from '../lib/grandpa.js'
-import {lookup} from './ded3.js'
 import {clip} from './audio.js'
 import {newPrompt,promptAudio} from './prompt-audio.js'
 import {useEffect,useRef,useState} from 'react'
 import {lines,santaLines} from '../lib/lines.js'
 import {createFrost,playLine} from './frost.js'
-export const narrators=[{id:'grandpa',title:'Дед № 3',style:'Вопросы и победители'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
+export const narrators=[{id:'grandpa',title:'Дедушка',style:'Короткие реплики'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
 const effects=new Set(['roll','boing','rim'])
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 export function useVoice(music){
- const director=useRef(null),spoken=useRef(new Set())
+ const director=useRef(null)
  if(!director.current)director.current=createDirector()
  const mouth=useRef(null),frost=useRef(null)
  const ctx=useRef(null),seq=useRef(0),last=useRef(null),talking=useRef(false),paused=useRef(false)
@@ -46,11 +44,6 @@ export function useVoice(music){
   if(!enabled)return
   const short=actor==='grandpa'
   if(short){
-   const line=dedLine(round,sample,extra)
-   if(line){
-    const token=seq.current
-    return readDed(line,round,sample,{seen:spoken.current,unlock,context:()=>ctx.current,error:fail,preview:previewing,lookup,prepare:prepareAddress,live:()=>token===seq.current,duck,last,play:playLine,mouth})
-   }
    const take=sample?11:director.current(round)
    if(take==null)return
    keys=sample?[11,0]:[take];extra=null
@@ -131,13 +124,13 @@ export function useVoice(music){
  }
  function select(id){
   if(id===actor||!narrators.some(n=>n.id===id))return
-  stop();frost.current?.dispose();frost.current=null;pick(id);save('narratorV2',id)
+  stop();pick(id);save('narratorV2',id)
  }
  function prepareAddress(text){
   if(!enabled)return
   if(!ctx.current)unlock()
   if(!ctx.current)return
-  if(!frost.current)frost.current=createFrost(ctx.current,actor==='grandpa')
+  if(!frost.current)frost.current=createFrost(ctx.current)
   if(!text)return frost.current.warm()
   return frost.current.prepare(text)
  }
@@ -161,7 +154,7 @@ export function useVoice(music){
     onStart?.()
    })
   }
-  return actor==='grandpa'?false:systemVoice(text,speed,token,onStart)
+  return systemVoice(text,speed,token,onStart)
  }
  function readAddress(text,speed=1,onError,seconds=10){
   stop()
@@ -203,21 +196,6 @@ export function useVoice(music){
    try{engine.speak(u)}catch{finish(false)}
   })
  }
- function roll(){
-  const c=ctx.current
-  if(!c||c.state!=='running')return
-  const buf=c.createBuffer(1,Math.ceil(c.sampleRate*.085),c.sampleRate)
-  const data=buf.getChannelData(0)
-  for(let n=0;n<data.length;n++)data[n]=(Math.random()-.5)*Math.exp(-5*n/data.length)
-  const bus=c.createGain();bus.gain.value=.26;bus.connect(c.destination)
-  duck(true)
-  for(let i=0;i<20;i++){
-   const source=c.createBufferSource()
-   source.buffer=buf;source.connect(bus);source.start(c.currentTime+i*.067)
-  }
-  const end=setTimeout(()=>{if(!last.current)duck(false)},1650)
-  return ()=>{bus.disconnect();clearTimeout(end);if(!last.current)duck(false)}
- }
  function chime(level){
   const c=ctx.current
   if(!c||!level)return ()=>{}
@@ -231,7 +209,7 @@ export function useVoice(music){
   }
   return ()=>bells.forEach(b=>b.stop())
  }
- return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,readAddress,chime,roll,enabled,error,names,talking,pause,actor,select,preview,
+ return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
   lines:actor==='santa'?santaLines:lines,
   title:narrators.find(n=>n.id===actor).title,
   tryLine(text){if(preview)stop();else speak([],text,true)},

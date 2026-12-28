@@ -1,7 +1,7 @@
 .shell .round.arena,.shell .round.podiumBreak{width:min(94vw,1580px);gap:clamp(10px,1.8vh,22px);animation:none;--ink:#221333;--yellow:#ffda3e;--paper:#fff8df}
 .arena{position:relative;isolation:isolate;--rim:clamp(3px,.3vw,6px)}
 .arena .confetti{z-index:6;position:absolute;inset:-160px -5vw -70px}
-.arenaTitle{width:100%;display:flex;align-items:center;gap:14px;justify-content:flex-start;font:clamp(1rem,1.55vw,1.6rem) Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.arenaTitle{width:100%;display:flex;align-items:center;gap:14px;justify-content:flex-start;font:clamp(1rem,1.55vw,1.6rem) Russo}
 .arenaTitle b,.balloon b,.podiumBreak>b{background:var(--yellow);border:3px solid var(--ink);box-shadow:0 3px var(--ink);padding:.26em 1em;color:var(--ink);rotate:-3deg;text-transform:uppercase;transform:skew(-6deg);border-radius:4px}
 .arenaTitle span{margin-left:auto;color:var(--paper)}
 .shell .arena h1{font-size:clamp(1.45rem,min(3vw,5.25vh),3.7rem);max-width:95%;text-wrap:balance;color:var(--paper);text-shadow:0 .09em var(--ink),0 0 .25em #201140}
@@ -11,7 +11,7 @@
 .arena .act{flex:1;min-width:0;position:relative;max-width:60%;--sheet:#fff6de;--tag:#ff4763;--tilt:-2deg;--way:-130%}
 .arena .act:nth-child(2){--sheet:#affff0;--tag:#58ece4;--tilt:2deg;--way:130%}
 .arena .act:nth-child(3){--sheet:#ffc6df;--tag:#ffba29;--way:135%;--tilt:-1deg}
-.arena .balloon,.arena .cueCloud{background:var(--sheet,var(--paper));position:relative;display:grid;align-content:center;justify-items:center;width:100%;border:var(--rim) solid var(--ink);box-shadow:0 .16em var(--ink);color:var(--ink);rotate:var(--tilt,-2deg);border-radius:1em .68em 1em .7em;min-height:clamp(134px,23vh,320px);padding:.95em .6em .7em;overflow-wrap:anywhere;white-space:normal;font:clamp(1.3rem,min(3.35vw,5.8vh),4rem)/1.14 Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-wrap:balance}
+.arena .balloon,.arena .cueCloud{background:var(--sheet,var(--paper));position:relative;display:grid;align-content:center;justify-items:center;width:100%;border:var(--rim) solid var(--ink);box-shadow:0 .16em var(--ink);color:var(--ink);rotate:var(--tilt,-2deg);border-radius:1em .68em 1em .7em;min-height:clamp(134px,23vh,320px);padding:.95em .6em .7em;overflow-wrap:anywhere;white-space:normal;font:clamp(1.3rem,min(3.35vw,5.8vh),4rem)/1.14 Russo;text-wrap:balance}
 .arena .balloon.long,.arena.triple .balloon{font-size:clamp(1.12rem,min(2.4vw,4.4vh),3rem)}
 .arena.triple .balloon.long{font-size:clamp(1rem,min(2vw,3.8vh),2.3rem)}
 .arena.triple .acts{gap:3.3%;padding-inline:3%}
@@ -22,13 +22,13 @@
 .balloon small{display:block;color:#6b4073;font-size:.75rem}
 .arena .balloon:enabled:hover,.arena .balloon:enabled:focus-visible,.arena .balloon.picked{outline:5px solid var(--yellow);outline-offset:4px}
 .balloon[data-talk]{box-shadow:0 .16em var(--ink),0 0 0 .14em #fff385,0 0 1.3em #ffe63c}
-.arena .byline{position:absolute;top:calc(100% + 3.2vh);left:50%;translate:-50% 0;max-width:100%;display:flex;align-items:center;background:var(--paper);color:var(--ink);padding:.26em .55em .26em .1em;gap:.45em;white-space:nowrap;box-shadow:0 4px var(--ink);border:3px solid var(--ink);border-radius:.7em;font:clamp(1rem,min(1.84vw,3vh),2rem) Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;rotate:2deg;animation:popFrost calc(.42s / var(--tempo)) .12s both}
+.arena .byline{position:absolute;top:calc(100% + 3.2vh);left:50%;translate:-50% 0;max-width:100%;display:flex;align-items:center;background:var(--paper);color:var(--ink);padding:.26em .55em .26em .1em;gap:.45em;white-space:nowrap;box-shadow:0 4px var(--ink);border:3px solid var(--ink);border-radius:.7em;font:clamp(1rem,min(1.84vw,3vh),2rem) Russo;rotate:2deg;animation:popFrost calc(.42s / var(--tempo)) .12s both}
 .byline .face{width:2.6em;margin:-.72em 0 -.32em -.24em}
 .byline span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .byline b{border-left:2px solid #21133555;padding-left:.4em;color:#d8204d}
 .arena .byline.gold{background:var(--yellow);rotate:-3deg}
 .byline .tiara{position:absolute;left:-.43em;top:-1.72em;rotate:-24deg;width:2em;height:2em}
-.arena .applause,.arena .likeLine{display:flex;align-items:center;justify-content:center;gap:.62em;font:clamp(1rem,1.6vw,1.55rem) Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:2em;text-wrap:balance}
+.arena .applause,.arena .likeLine{display:flex;align-items:center;justify-content:center;gap:.62em;font:clamp(1rem,1.6vw,1.55rem) Russo;min-height:2em;text-wrap:balance}
 .applause b{color:var(--yellow);white-space:nowrap}
 .arena .answer{max-width:580px;gap:8px;align-items:center}
 .arena .answer textarea{height:82px}
@@ -41,7 +41,7 @@
 .duel.vote .act{animation:smash calc(.5s / var(--tempo)) cubic-bezier(.15,.83,.31,1.19) both}
 .duel.vote .act:nth-child(2){animation-delay:.19s}
 .duel.vote .act:nth-child(3){animation-delay:.32s}
-.arena .versus{font:clamp(1.3rem,3.1vw,3.7rem) Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:white;position:absolute;rotate:-12deg;left:50%;translate:-50%;width:2.8em;aspect-ratio:1;display:grid;place-items:center;-webkit-text-stroke:.055em var(--ink);text-shadow:.07em .08em var(--ink);filter:drop-shadow(0 4px var(--ink))}
+.arena .versus{font:clamp(1.3rem,3.1vw,3.7rem) Russo;color:white;position:absolute;rotate:-12deg;left:50%;translate:-50%;width:2.8em;aspect-ratio:1;display:grid;place-items:center;-webkit-text-stroke:.055em var(--ink);text-shadow:.07em .08em var(--ink);filter:drop-shadow(0 4px var(--ink))}
 .versus:before,.versus:after{content:'';position:absolute;inset:0;z-index:-2;background:var(--ink);clip-path:polygon(49% 0,60% 19%,82% 4%,84% 29%,100% 35%,86% 54%,98% 73%,76% 75%,67% 98%,50% 84%,31% 100%,25% 80%,0 79%,12% 54%,0 37%,22% 30%,21% 9%,40% 19%)}
 .versus:after{inset:6%;background:var(--yellow);z-index:-1}
 .duel.vote .versus{animation:popFrost .32s .45s both}
@@ -88,8 +88,8 @@
 @keyframes stageIn{from{translate:0 107%;rotate:-18deg}to{translate:0;rotate:0deg}}
 @keyframes toonRock{from{transform:translateY(3%) rotate(-5deg)}to{transform:translateY(-2%) rotate(4deg)}}
 .shell .podiumBreak{width:min(90%,940px);gap:1.55vh}
-.podiumBreak>b{font:clamp(.94rem,1.3vw,1.35rem) Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-.race{display:flex;flex-direction:column;align-items:stretch;width:min(87vw,860px);margin:0 auto;--height:clamp(43px,calc((100dvh - 260px) / var(--players)),95px);font:clamp(1rem,calc(var(--height) * .38),2rem) Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.podiumBreak>b{font:clamp(.94rem,1.3vw,1.35rem) Russo}
+.race{display:flex;flex-direction:column;align-items:stretch;width:min(87vw,860px);margin:0 auto;--height:clamp(43px,calc((100dvh - 260px) / var(--players)),95px);font:clamp(1rem,calc(var(--height) * .38),2rem) Russo}
 .race>div{background:#332268;border:3px solid #211335;box-shadow:inset 0 2px #ffffff38,inset 0 -4px #21133660;position:relative;display:flex;align-items:center;text-align:left;gap:.45em;padding:0 .72em 0 .45em;height:var(--height);border-radius:.7em}
 .race>div.self{background:#225273;border-color:#76ede4}
 .race>div.leader{background:#ffda3e;color:#211335}
@@ -99,7 +99,7 @@
 .race em{font-size:.68em;font-style:normal;color:#ff95ac}
 .race .up{color:#8cffd2}
 .race .leader em{color:#372254}
-.race small{display:block;color:inherit;font:.58em Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.race small{display:block;color:inherit;font:.58em Russo}
 .race strong{font-variant-numeric:tabular-nums}
 .final .race{--height:clamp(54px,7.6vh,86px)}
 @keyframes takeCenter{to{translate:var(--dx) var(--dy,0%)}}

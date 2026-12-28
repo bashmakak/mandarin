@@ -1,7 +1,7 @@
 /* Painted signs, a turntable, and a strip of numbered rehearsal tickets. */
 .shell{--ink:#221330;--paper:#fff6dd;--sun:#ffda3e}
 .practice-home>h1,.shade aside:has(.roundlist) h2,.soundPanel h2{
- font:400 clamp(1.95rem,4vw,2.8rem)/1.08 Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.03em;color:var(--sun);
+ font:400 clamp(1.95rem,4vw,2.8rem)/1.08 Russo;letter-spacing:-.03em;color:var(--sun);
  -webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;text-shadow:0 .075em #fb7835,0 .14em var(--ink);transform:rotate(-2deg)
 }
 .practice-home>p{font-size:1rem}
@@ -11,7 +11,7 @@
 .practice-home .test-team>div:nth-child(even) .face{rotate:7deg}
 .practice-home .test-team>div:nth-child(odd) .face{rotate:-6deg}
 .tryActions{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-bottom:8px}
-.tryActions .primary,.tryActions .roundselect{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;font:1.04rem Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border:3px solid var(--ink);border-radius:18px;padding:10px 6px}
+.tryActions .primary,.tryActions .roundselect{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;font:1.04rem Russo;border:3px solid var(--ink);border-radius:18px;padding:10px 6px}
 .tryActions .roundselect{background:#75eddf;color:var(--ink);box-shadow:0 4px #3394ae,0 7px var(--ink)}
 .tryActions button:active{transform:translateY(4px);box-shadow:0 3px var(--ink)}
 .practice-home .speed{border:3px solid var(--ink);border-radius:15px;background:#1f123c}
@@ -21,7 +21,7 @@
  min-width:0;background:#593ba4;border:3px solid var(--ink);box-shadow:inset 0 3px #8962d8,0 4px #311b61,0 7px var(--ink);border-radius:17px}
 .propShelf button:nth-child(n+4){grid-column:span 3}
 .propShelf button[aria-pressed=true]{color:var(--ink);background:var(--sun);box-shadow:inset 0 3px #ffef98,0 4px #ec832d,0 7px var(--ink)}
-.propShelf button b{font:clamp(.85rem,1.3vw,1.02rem)/1.1 Russo,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.propShelf button b{font:clamp(.85rem,1.3vw,1.02rem)/1.1 Russo}
 .propShelf .prop{width:clamp(34px,3.8vw,50px);flex:none;transition:transform .18s}
 .propShelf .pickedMode{position:absolute;right:-6px;top:-9px;color:var(--ink);background:#69f2c0;border:2px solid var(--ink);width:23px;height:23px;border-radius:50%;padding:2px;rotate:7deg}
 .propShelf button:hover:not(:disabled) .prop,.propShelf button:focus-visible .prop{transform:scale(1.16) rotate(-8deg)}
@@ -62,9 +62,9 @@
 .soundPanel .actors button[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
 .soundPanel .actors button[aria-pressed=true] b,.soundPanel .actors button>svg{color:var(--ink)}
 .soundPanel .audition{border:3px solid var(--ink);box-shadow:0 3px var(--ink);width:100%;padding:9px}
-.soundPanel .reader{font: .97rem Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:800;justify-content:flex-start;cursor:pointer}
+.soundPanel .reader{font: .97rem Nun;font-weight:800;justify-content:flex-start;cursor:pointer}
 .soundPanel details summary{color:#fff3da;font-weight:800}
-.soundPanel .sampleText textarea{width:100%;max-width:none;min-height:78px;margin:9px 0;padding:10px;border:2px solid var(--ink);color:var(--ink);background:var(--paper);font:1rem Nun,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.soundPanel .sampleText textarea{width:100%;max-width:none;min-height:78px;margin:9px 0;padding:10px;border:2px solid var(--ink);color:var(--ink);background:var(--paper);font:1rem Nun}
 .soundPanel .sampleText button{background:#81f1dc}
 .pool button[data-reading=true]{outline:4px solid #6affd7;outline-offset:1px}
 .pool button[data-reading=true]>b:first-child{background:#6affd7;color:#241337}
