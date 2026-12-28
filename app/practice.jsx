@@ -59,7 +59,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  <div className="tryActions"><button className={initialMode==='address'?'roundselect':'primary'} onClick={()=>play(0)}><Play/>Начать тест</button>
  <button className="roundselect" onClick={()=>open('rounds')}><List/>Выбрать раунд</button></div>
  {initialMode!=='address'&&<button className="showlink" onClick={()=>play(v.length)}>Новогоднее обращение</button>}
- <VoiceTest voice={music.voice}/>
+ <VoiceTest voice={music.voice}/>{!level&&<a className="dedTestLink" href="?ded=1">Посмотреть сценки Деда</a>}
  </main>:final?<main className="final"><Confetti/><Cameo s={v} voice={music.voice} spot="champion"/><h1>Тест завершён!</h1><Host s={v} voice={music.voice}/><Highlights s={v}/><Ranking s={v}/>{v.canReplay&&<button className="roundselect" onClick={()=>cmd('replay')}>Повторить обращение</button>}<button className="roundselect" onClick={()=>{music.voice.stop();reset();start(false)}}>{level?'К началу теста':'Сменить режим'}</button>
  <button className="primary" onClick={()=>{reset();play(0)}}>Сыграть ещё раз</button>
  <button className="roundselect" onClick={()=>open('rounds')}>Выбрать раунд</button><button className="showlink" onClick={exit}>{exitLabel}</button></main>:

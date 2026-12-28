@@ -72,19 +72,6 @@
 .tv .theatre .cueCard h1{font-size:clamp(23px,2.03vw,46px)}
 .theatre .slip small{position:relative}
 @media(min-width:901px){.tv.edition:has(.theatre) .slips{padding-block:8px;gap:13px}.tv.edition .theatre{gap:8px}.tv .theatre .slip{padding-block:10px}}
-@media(prefers-reduced-motion:no-preference){
- .performer.clock .clockNeedle{animation:tickHand 5s steps(5) both}
- .performer.rewind .clockNeedle{animation:tickHand 1s reverse both}
- .cameo.nap .dedTilt{animation:nodding 3s ease-in-out infinite}
- .cameo.tumble>svg{animation:fallBack 2.5s 2.9s both}
- .performer .glasses{animation:putOn .7s both;transform-origin:165px 102px}
- .performer.glasses .dedTilt{animation:lean 3s alternate infinite}
-}
-@keyframes lean{to{transform:translate(5px,7px) rotate(6deg)}}
-@keyframes tickHand{to{transform:rotate(300deg)}}
-@keyframes nodding{50%{transform:translateY(23px) rotate(17deg)}}
-@keyframes fallBack{20%{transform:rotate(-12deg)}46%,70%{transform:translateY(145%) rotate(63deg)}}
-@keyframes putOn{0%{transform:translateY(148px) rotate(-16deg)}}
 @media(min-width:901px){
  .tv.edition .final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);max-width:1480px;width:90vw;column-gap:5vw;row-gap:14px;justify-items:center;align-content:center}
  .tv.edition .final .race{grid-area:1/2/8/3;width:100%;--height:clamp(40px,calc((100dvh - 162px) / var(--players)),90px);font-size:clamp(18px,1.75vw,32px)}
