@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
 import {RefreshCw,Pause,Play,LogOut,SkipForward,List,X} from 'lucide-react'
+import {PartyTools} from './party.jsx'
 import {practice} from '../lib/practice.js'
 import {Host,Modes,VoiceTest,Highlights} from './show.jsx'
 import {Cameo} from './ded.jsx'
@@ -9,7 +10,7 @@ import {Face} from './cast.jsx'
 
 export default function Practice({initialMode='mix',level,singleRound=false,returnToEditor=false,name,icon,exit,music,Round,Ranking,Timer,Confetti,types}){
  const model=useRef(null)
- if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level)
+ if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level,undefined,true)
  const [v,set]=useState(()=>model.current.state())
  const [started,start]=useState(false),[panel,open]=useState(''),[error,warn]=useState('')
  const running=started&&!panel&&!v.paused&&v.stage!=='final'
@@ -28,7 +29,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  },[running])
  useEffect(()=>{window.scrollTo(0,0);warn('')},[v.turn,started])
  function reset(mode=v.mode){
-  model.current=practice(name,icon,mode,level)
+  model.current=practice(name,icon,mode,level,undefined,true)
   cmd('speed',v.speed)
  }
  function play(i){
@@ -71,7 +72,8 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  <button onClick={()=>cmd('refresh','prompt')}><RefreshCw size={17}/>{v.kind==='odd'?'Другая пара':v.opts?'Другой вопрос':'Другое задание'}</button>
  </div>}
  {!v.arena&&v.stage==='show'&&v.players.some(p=>p.gain>0)&&<Confetti key={'confetti'+v.turn}/>}
- <Round voice={music.voice} hold={panel&&panel!=='music'} key={v.turn} s={v} busy={false} send={value=>cmd('send',value)}/>
+  <Round voice={music.voice} hold={panel&&panel!=='music'} key={v.turn} s={v} busy={false} send={value=>cmd('send',value)}/>
+ <PartyTools key={'tools'+v.turn} s={v} act={(a,o)=>cmd(a,o?.value??o?.fx)}/>
  {error&&<div className="toast" role="alert">{error}</div>}
  </>}
  {(panel||v.paused)&&<div className="shade" onClick={e=>{if(e.target===e.currentTarget)open('')}}><aside role="dialog" aria-modal="true">

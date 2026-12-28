@@ -1,8 +1,10 @@
 import {create,view,tick,act,startRound} from '../lib/game.js'
 import {existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
-for(const mode of ['mix','fun','art'])for(const size of [3,5,12])for(const length of [7,14,21]){
+import {setup} from '../lib/party.js'
+for(const modern of [false,true])for(const mode of ['mix','fun','art'])for(const size of [3,5,12])for(const length of [7,14,21]){
  let t=123000,room=create('XMESS','tv'),keys=Array.from({length:size},(_,i)=>'p'+i)
+ if(modern)setup(room)
  function go(key,action,data={}){act(room,{action,key,turn:room.turn,...data},t)}
  keys.forEach((k,i)=>go(k,'join',{name:'Игрок'+i,icon:i}))
  assert.throws(()=>go(keys[1],'mode',{mode}))
@@ -48,12 +50,13 @@ for(const mode of ['mix','fun','art'])for(const size of [3,5,12])for(const lengt
  }
  assert.equal(stages.filter(x=>x==='show').length,length)
  assert(room.players.some(p=>p.points))
- assert(view(room,'tv',t).players.every(p=>p.award))
+ if(modern)assert(view(room,'tv',t).albumId)
+ else assert(view(room,'tv',t).players.every(p=>p.award))
  go('tv','again');assert.equal(room.stage,'lobby');go('tv','start')
  while(room.stage!=='final'){t=room.due+1;tick(room,t)}
  assert(!room.players.some(p=>p.points))
 }
-console.log('27 games + 27 timeouts OK')
+console.log('54 games + 54 timeouts OK')
 for(let tie of [false,true])for(let finale of [false,true]){
  let r=create('ABCD','tv')
  const send=(i,value,t)=>act(r,{key:'p'+i,action:'send',turn:r.turn,value},t)

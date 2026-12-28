@@ -3,7 +3,7 @@ export function dedLine(s,sample,extra){
  if(!(s.screen||s.practice)||!s.turn||s.paused||s.film||s.speed>2)return
  if(s.stage==='task'&&s.kind!=='odd'&&typeof s.question==='string'&&s.question.trim())return {text:s.question.trim(),question:true}
  if(s.stage!=='show'&&!(s.stage==='reveal'&&s.arena&&s.arena.format!=='comic'))return
- if(s.opts||['quiz','puzzle','odd','portrait','draw','chain','artist'].includes(s.kind))return
+ if(s.opts||['quiz','puzzle','odd','portrait','draw','chain'].includes(s.kind))return
  const pool=s.pool||[],high=Math.max(0,...pool.map(a=>a.votes||0))
  if(!high||s.arena?.count===0)return
  const seen=new Set()

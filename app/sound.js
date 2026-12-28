@@ -161,7 +161,7 @@ export function useVoice(music){
     onStart?.()
    })
   }
-  return systemVoice(text,speed,token,onStart)
+  return actor==='grandpa'?false:systemVoice(text,speed,token,onStart)
  }
  function readAddress(text,speed=1,onError,seconds=10){
   stop()
@@ -203,6 +203,21 @@ export function useVoice(music){
    try{engine.speak(u)}catch{finish(false)}
   })
  }
+ function roll(){
+  const c=ctx.current
+  if(!c||c.state!=='running')return
+  const buf=c.createBuffer(1,Math.ceil(c.sampleRate*.085),c.sampleRate)
+  const data=buf.getChannelData(0)
+  for(let n=0;n<data.length;n++)data[n]=(Math.random()-.5)*Math.exp(-5*n/data.length)
+  const bus=c.createGain();bus.gain.value=.26;bus.connect(c.destination)
+  duck(true)
+  for(let i=0;i<20;i++){
+   const source=c.createBufferSource()
+   source.buffer=buf;source.connect(bus);source.start(c.currentTime+i*.067)
+  }
+  const end=setTimeout(()=>{if(!last.current)duck(false)},1650)
+  return ()=>{bus.disconnect();clearTimeout(end);if(!last.current)duck(false)}
+ }
  function chime(level){
   const c=ctx.current
   if(!c||!level)return ()=>{}
@@ -216,7 +231,7 @@ export function useVoice(music){
   }
   return ()=>bells.forEach(b=>b.stop())
  }
- return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
+ return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,readAddress,chime,roll,enabled,error,names,talking,pause,actor,select,preview,
   lines:actor==='santa'?santaLines:lines,
   title:narrators.find(n=>n.id===actor).title,
   tryLine(text){if(preview)stop();else speak([],text,true)},

@@ -23,6 +23,12 @@ function Boot({x,side}){
  </g>
 }
 function Prop({pose}){
+ if(pose==='clock'||pose==='rewind')return <g transform="translate(256 114)">
+  <circle r="54" fill={gold}/><circle r="44" fill={snow}/>
+  <path d="M0-40V-34M0 40V34M-40 0H-34M40 0H34" strokeWidth="4"/>
+  <path d="M0 0L-19 -9"/><path className="clockNeedle" d="M0 0V-29" stroke="#e62d4f"/>
+ </g>
+ if(pose==='broadcast')return <g transform="translate(274 148)" fill="#fff7c7"><path d="M-23-50H23Q24-7 0-7Q-24-7-23-50ZM0-7V22M-13 23H13"/><path d="M-15-34H15Q13-13 0-13Q-13-13-15-34" fill={gold} stroke="none"/></g>
  if(pose==='paint')return <g transform="translate(259 100) rotate(23)">
   <path d="M-11 0L-6 136Q0 156 7 136L12 0Z" fill={gold}/>
   <path d="M-12 0Q-39-22 8-66Q5-46 17-31Q30-9 12 0Z" fill="#65ffcd"/>
@@ -83,6 +89,7 @@ export function Performer({pose,voice,paused=false,walk=false,reading=false,spea
    <rect x="141" y="259" width="53" height="38" rx="6" fill={gold}/><rect x="155" y="271" width="26" height="14" rx="3" fill={ink} stroke="none"/>
    <path d="M71 299Q161 319 260 299Q280 307 267 330Q164 357 67 328Q50 310 71 299Z" fill={snow}/>
    <g className="dedTilt"><svg x="50" y="-4" width="230" height="235" overflow="visible"><Face puppet n={0}/></svg></g>
+   {pose==='glasses'&&<g fill="#89ecff" fillOpacity=".35" strokeWidth="7" className="glasses"><circle cx="132" cy="104" r="29"/><circle cx="198" cy="104" r="29"/><path d="M161 102H169M102 101L85 88M227 101L245 87"/></g>}
    {pose==='inspect'&&<path d="M115 96l23 6M173 102l26-10" fill="none" strokeWidth="8"/>}
    {pose==='broadcast'&&<g className="notes">
     <g className="pageUnfold">
@@ -109,17 +116,29 @@ function propFor(s){
  return ['hello','think','shock'][s.idx%3]||'hello'
 }
 export function Cameo({s,voice,spot='dedRail',hold=false}){
- const [urgent,set]=useState(false)
+ const [urgent,set]=useState(false),[late,wait]=useState(false),[rewind,back]=useState(false)
+ useEffect(()=>{
+  if(!s.party||s.paused||!s.due)return
+  const delay=Math.max(0,s.due-s.server-(s.duration-15)*1000)
+  const id=setTimeout(()=>wait(true),delay)
+  if(s.boostAt&&s.server-s.boostAt<2300)back(true)
+  const h=setTimeout(()=>back(false),2300)
+  return()=>{clearTimeout(id);clearTimeout(h)}
+ },[s.turn,s.boostAt,s.paused])
  const timed=s.due&&!s.paused&&!hold&&s.duration>=18&&s.stage!=='show'
  useEffect(()=>{
   if(!timed||s.practice)return
-  const t=setTimeout(()=>set(true),Math.max(0,s.due-s.server-6500))
+  set(false);const t=setTimeout(()=>set(true),Math.max(0,s.due-s.server-5000))
   return ()=>clearTimeout(t)
  },[s.turn,s.server,s.due,timed,s.practice])
- const last=timed&&(s.practice?s.due-s.server<6500:urgent)
- const pose=last?'shock':propFor(s)
+ const last=timed&&(s.practice?s.due-s.server<5000:urgent)
+ const winner=s.stage==='show'&&s.pool?.[0]
+ const long=winner&&winner.votes&&typeof winner.data==='string'&&winner.data.length>55
+ const drop=winner&&winner.possible>1&&winner.votes===winner.possible
+ const sleep=late&&s.stage==='task'&&!last&&!rewind&&s.idx%2===0
+ const pose=rewind?'rewind':last?'clock':long?'glasses':propFor(s)
  const right=spot==='dedRail'&&((s.idx%2===0)===['vote','guess','identify','write','caption'].includes(s.stage))
- return <span aria-hidden="true" className={'cameo '+spot+' '+(right?'rightSide':'leftSide')}>
+ return <span aria-hidden="true" className={'cameo '+(drop?'tumble ':sleep?'nap ':'')+spot+' '+(right?'rightSide':'leftSide')}>
   <svg viewBox="0 -6 333 250" overflow="visible"><Performer pose={pose} paused={s.paused||hold} voice={voice}/></svg>
  </span>
 }

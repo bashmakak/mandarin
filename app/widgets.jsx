@@ -28,7 +28,7 @@ export function useMusic(active,warm){
  },[])
  useEffect(()=>{
   const p=player.current
-  const allowed=active&&!new URLSearchParams(location.search).has('r')
+  const allowed=active&&!['r','pult','album'].some(k=>new URLSearchParams(location.search).has(k))
   p.active(allowed)
   if(!allowed){voice.stop();return}
   // Touch release covers iOS. The same handlers allow recovery after a call or interruption.
