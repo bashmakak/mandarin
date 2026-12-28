@@ -153,3 +153,18 @@
  .race small{font-size:.72em}
 }
 @media(prefers-reduced-motion:reduce){.arena *{animation:none!important;transition:none!important}}
+
+/* Comic ballot and overtakes */
+.comic .likeLine{width:100%;gap:clamp(6px,2vw,16px)}
+.comic .likeLine button{justify-content:center;white-space:nowrap;min-height:46px;gap:.34em}
+.comic .likeLine button:first-child svg{color:#612652;fill:#ff9d8c}
+.comic .likeLine svg{height:1.32em;width:1.32em;flex:none}
+@media(max-width:520px){.comic .likeLine button{font-size:clamp(14px,4vw,19px);padding:.65em .35em;flex:1 1 0;min-width:0}}
+.race{isolation:isolate}
+.race>div{flex-shrink:0;transition:background-color .24s,border-color .24s,box-shadow .24s}
+.race>div.passing{background:#0b655e;border-color:#83ffe2;box-shadow:0 5px 0 #211335,0 8px 18px #1e0b4588}
+.race>div.passing:before{content:"";position:absolute;right:5%;top:99%;width:90%;height:44%;background:linear-gradient(#73ffdb7a,transparent);clip-path:polygon(0 0,100% 0,95% 80%,90% 25%,80% 100%,75% 50%,8% 90%);pointer-events:none}
+.race>div em{padding:.12em .35em;border-radius:.45em;white-space:nowrap;background:#240f47;color:#ffb0bd;font-size:.8em}
+.race>div em.up{background:#90ffda;color:#15343d}
+.race>div.leader{background:#ffda3e;border-color:#231336;color:#211335}
+@media(prefers-reduced-motion:reduce){.race>div{transition:none}}

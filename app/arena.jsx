@@ -67,7 +67,7 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
  const intro=task?(comic?'Озвучь персонажа':stand?'Придумай реплику для Деда':'Придумай смешной ответ'):read?'Реплика со сцены':null
  const tag=count?(comic?'Дубль ':'Выход ')+(index+1)+' / '+count:''
  const result=solo?'Вне конкурса':!high?'Без голосов':tie?'Ничья!':comic?'Лучший дубль':count>1?'Победа в этой дуэли':'Есть победитель!'
- const help=s.screen?(comic?'Смешно? Жми ♥ на телефоне':'Выбирай на телефоне'):!s.eligible?'Твой выход! Голосуют остальные':s.sent?(s.mine===-1?'Пропущено':'Голос принят'):comic?'':'Нажми на лучшую реплику'
+ const help=s.screen?(comic?'Смешно или нет? Голосуй на телефоне':'Выбирай на телефоне'):!s.eligible?'Твой выход! Голосуют остальные':s.sent?(s.mine===-1?'Выбрано «Несмешно»':'Голос принят'):comic?'':'Нажми на лучшую реплику'
  const hint=intro||(vote?help:open?(comic&&!done?'Автор дубля':result):'')
  const big=stand&&(read||task),award=open&&count>0&&high>0&&(!comic||done)
  return <section className={['round','arena',format,s.stage,freeze?'frozen':'',big?'big':'',pool.length===3?'triple':''].join(' ')} style={{'--tempo':s.speed||1}}>
@@ -97,11 +97,21 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
  {task&&mine&&!s.sent&&<form className="answer" onSubmit={e=>{e.preventDefault();if(text.trim())send(text)}}>
  <textarea autoFocus={!s.practice} maxLength={96} aria-label="Твоя реплика" placeholder={intro+'…'} value={text} onChange={e=>set(e.target.value)}/>
  <button className="primary" disabled={!text.trim()||busy}>Отправить</button></form>}
- {vote&&comic&&s.eligible&&!s.sent&&<div className="likeLine"><button disabled={busy} onClick={()=>send(-1)}>Пропустить</button><button disabled={busy} onClick={()=>send(pool[0].num)}><Heart fill="#ff365e"/> Смешно</button></div>}
+ {vote&&comic&&s.eligible&&!s.sent&&<div className="likeLine"><button disabled={busy} onClick={()=>send(-1)}><svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M7 3h11l3 2-2 9h-6l1 4q0 3-3 3l-5-8V3Zm-5 0h4v10H2Z"/></svg> Несмешно</button><button disabled={busy} onClick={()=>send(pool[0].num)}><Heart fill="#ff365e"/> Смешно</button></div>}
  {(hint||task)&&<div className="applause">{task&&s.sent?<><Check/>Отправлено</>:hint}{task&&<b>{s.players.filter(p=>p.ready).length} / {s.players.length}</b>}{done&&mine&&<b>{sign(mine.gain)} за раунд</b>}</div>}
  </section>
 }
 
+function raceFrame(elapsed,passing,index,total){
+ const t=Math.max(0,Math.min(1,(elapsed-640)/2270))
+ const progress=t*t*(3-2*t)
+ const lift=Math.sin(Math.PI*progress)
+ const dir=Math.sign(passing)
+ const x=-dir*lift*(2.2+1.6*index/total)
+ const y=(1-progress)*passing*100
+ const zoom=1+dir*lift*.038
+ return {transform:'translate3d('+x+'%,'+y+'%,0) scale('+zoom+')',active:dir>0&&lift>.05,z:total*2+passing}
+}
 export function Ranking({s,hold}){
  const prior=s.players.slice().sort((a,b)=>b.previous-a.previous)
  const now=s.players.slice().sort((a,b)=>b.points-a.points)
@@ -118,16 +128,17 @@ export function Ranking({s,hold}){
   frame=requestAnimationFrame(tick)
   return ()=>cancelAnimationFrame(frame)
  },[s.paused,hold,s.speed])
- const ease=Math.min(1,Math.max(0,(time-850)/1550))
+ const ease=Math.min(1,Math.max(0,(time-400)/2600))
  const motion=(1-Math.cos(ease*Math.PI))/2
- const jump=Math.sin(ease*Math.PI)
+ 
  return <div className={'race '+(now.length>7?'crowd':'')} style={{'--players':now.length}}>
  {now.map((p,i)=>{
   const from=prior.indexOf(p),oldRank=prior.findIndex(q=>q.previous===p.previous)+1,rank=now.findIndex(q=>q.points===p.points)+1
   const up=prior[0].previous===prior.at(-1).previous?0:oldRank-rank,passing=from-i,points=Math.round(p.previous+(p.points-p.previous)*motion)
-  return <div key={p.id} className={(p.id===s.id?'self ':'')+(rank===1&&motion===1?'leader':'')} style={{transform:'translate('+((passing>0?-4:passing<0?4:0)*jump)+'%,'+((1-motion)*passing*100)+'%) scale('+(1+Math.sign(passing)*.045*jump)+')',zIndex:now.length+passing}}>
+  const frame=raceFrame(time,passing,i,now.length)
+  return <div key={p.id} className={(p.id===s.id?'self ':'')+(frame.active?'passing ':'')+(rank===1&&motion===1?'leader':'')} style={{transform:frame.transform,zIndex:frame.z}}>
    <b>{motion<.5?oldRank:rank}</b><Face n={p.icon}/><span>{p.name}{p.award&&<small>{p.award}</small>}</span>
-   {motion>.8&&up!==0&&<em className={up>0?'up':''}>{up>0?'▲':'▼'}{Math.abs(up)}</em>}<strong>{points}</strong>
+   {motion>.35&&up!==0&&<em className={up>0?'up':''}>{up>0?'▲':'▼'}{Math.abs(up)}</em>}<strong>{points}</strong>
   </div>
  })}
  </div>
