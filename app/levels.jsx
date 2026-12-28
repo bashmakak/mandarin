@@ -10,6 +10,8 @@ import {Scene,LevelCards} from './cast.jsx'
 import {Prop} from './props.jsx'
 import {isLevelPhotoData,checkLevelPhoto,maxLevelPhotoChars,maxLevelRequest} from '../lib/film-storage.js'
 import {shrinkPhoto} from './photo-file.js'
+import {VoiceStudio} from './voice-studio.jsx'
+import {exportAudio,unpackAudio,importAudio} from './question-voice.js'
 
 const examples={joke:'Напиши ситуацию или вопрос, на который хочется ответить смешно.',dub:'Опиши ситуацию. Какую реплику должен произнести герой?',advice:'Какой плохой совет должны дать игроки?',draw:'Например, дед пытается собрать ёлку.',artist:'Что должен нарисовать один игрок?',meme:'Как подписать этот кадр?',quiz:'Напиши вопрос с одним верным ответом.',puzzle:'Напиши вопрос с подвохом.',chain:'Задай тему для забавной цепочки.'}
 const titleOf=l=>l.title.trim()||'Без названия'
@@ -17,8 +19,10 @@ const dateOf=t=>new Date(t||Date.now()).toLocaleString('ru-RU',{day:'numeric',mo
 const finale=(level,i)=>i>0&&i===level.rounds.length-1&&!['chain','artist'].includes(level.rounds[i]?.kind)
 const draftRecord=(level,target=null)=>({key:null,raw:null,target:target?.key||null,base:target?.raw||null,index:0,level:{title:level.title,rounds:level.rounds.map(editableRound)}})
 const fileName=(level,draft)=>((titleOf(level).replace(/[^а-яёa-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'Уровень')+(draft?'-черновик':'')+'.mandarin.json')
-function makeFile(level,draft){
+async function makeFile(level,draft){
  const payload=draft?packDraft(level):packLevel(level)
+ const audio=await exportAudio(payload.level.rounds)
+ if(audio.length){payload.version=3;payload.ded3=audio}
  return new File([JSON.stringify(payload,null,2)],fileName(level,draft),{type:'application/json'})
 }
 function downloadFile(file){
@@ -64,7 +68,8 @@ function Preview({round,Round,idx,length,final,isOpen,onClose,onTest,testDisable
 
  </section>
 }
-export default function Levels({room,close,launch,test,busy,Round,resume,consumeResume}){
+export default function Levels({voice,room,close,launch,test,busy,Round,resume,consumeResume}){
+ const [autoVoice,setAutoVoice]=useState(false)
  const [library,setLibrary]=useState({saved:[],drafts:[]}),[record,setRecord]=useState(null),[notice,notify]=useState(''),[error,fail]=useState(''),[persisted,setPersisted]=useState(true)
  const [panel,setPanel]=useState(null),[kind,setKind]=useState('joke'),[query,setQuery]=useState(''),[photo,setPhoto]=useState(''),[bulk,setBulk]=useState(''),[bulkPreview,setBulkPreview]=useState(null),[incoming,setIncoming]=useState(null),[bankSelected,setBankSelected]=useState([]),[photoLoading,setPhotoLoading]=useState(false)
  const [position,setPosition]=useState(null),[undo,setUndo]=useState(null),[players,setPlayers]=useState(5),[previewOpen,setPreviewOpen]=useState(false),[roundsOpen,setRoundsOpen]=useState(false),[showCheck,setShowCheck]=useState(false),[confirm,ask]=useState(null)
@@ -159,7 +164,7 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
  }
  async function exportFile(l,asDraft=false,share=false){
   try{
-   const file=makeFile(l,asDraft)
+   const file=await makeFile(l,asDraft)
    if(share&&navigator.canShare?.({files:[file]})){
     try{await navigator.share({files:[file],title:titleOf(l)});return}catch(e){if(e.name==='AbortError')return}
    }
@@ -170,13 +175,14 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
   if(!file)return
   fail('');notify('')
   try{
-   if(file.size>maxLevelRequest+100000)throw Error('Файл слишком большой.')
-   const parsed=parseLevelFile(await file.text());setIncoming(parsed);setPanel('import')
+   if(file.size>maxLevelRequest+34000000)throw Error('Файл слишком большой.')
+   const text=await file.text(),parsed=parseLevelFile(text);parsed.audio=unpackAudio(parsed.level.rounds,JSON.parse(text).ded3);setIncoming(parsed);setPanel('import')
   }catch(e){fail(e.message)}
  }
- function acceptImport(){
+ async function acceptImport(){
   if(!incoming)return
   const parsed=incoming;setIncoming(null);setPanel(null)
+  await importAudio(parsed.audio||[])
   if(parsed.draft){startEditing(parsed.level);notify('Черновик импортирован.');return}
   try{const item=commitDraft(localStorage,draftRecord(parsed.level));reload();notify('Уровень «'+item.level.title+'» импортирован.')}
   catch(e){startEditing(parsed.level);fail('Не удалось сохранить импорт. Скачай резервную копию.')}
@@ -284,6 +290,7 @@ export default function Levels({room,close,launch,test,busy,Round,resume,consume
     const el=question.current,start=el?.selectionStart??active.text.length,end=el?.selectionEnd??start
     const text=active.text.slice(0,start)+'@'+active.text.slice(end);if(text.length>150)return;update({text});requestAnimationFrame(()=>{el?.focus();el?.setSelectionRange(start+1,start+1)})
    }}>+ Имя игрока</button><small>@ в тексте = ник одного игрока.</small></div>}
+   {voice&&<VoiceStudio key={index+":"+active.kind} level={level} round={active} voice={voice} auto={autoVoice} setAuto={setAutoVoice}/>}
    {isQuiz(active.kind)&&<div className="lvQuizFields"><b>Варианты ответа</b><small>Выбери правильный ответ. В игре варианты перемешаются.</small>
    {active.opts.map((v,i)=><div className={'lvOption lvAnswer-'+i+(active.correct===i?' lvCorrect':'')} key={i}><button id={i===0?'lv-field-correct':undefined} aria-label={'Верный ответ '+(i+1)} aria-pressed={active.correct===i} onClick={()=>update({correct:i})}>{active.correct===i?<Check/>:'АБВГ'[i]}</button><label><input id={'lv-field-opts'+i} value={v} maxLength={44} placeholder={'Вариант '+'АБВГ'[i]} aria-label={'Вариант '+(i+1)} onChange={e=>update({opts:active.opts.map((a,j)=>j===i?e.target.value:a)})}/><span className="lvFieldFoot"><IssueText issues={activeIssues} field={'opts'+i}/><small>{v.length}/44</small></span></label></div>)}
    <IssueText issues={activeIssues} field="opts"/><IssueText issues={activeIssues} field="correct"/>

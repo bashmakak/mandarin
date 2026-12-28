@@ -43,10 +43,14 @@ export function Host({s,voice,hold=false}){
  useEffect(()=>()=>voice.stop(),[])
  useEffect(()=>{voice.pause(!!(hold||s.paused))},[hold,s.paused])
  useEffect(()=>{
+  if(s.speechPending&&(!voice.enabled||s.speed>2)){
+   last.current=s.turn;voice.questionDone?.(s.turn);return
+  }
   if(!voice.enabled||s.paused||hold||last.current===s.turn)return
   last.current=s.turn
-  voice.speak([cue(s)],publicLines(s),false,s)
- },[s.turn,voice.enabled,hold,s.paused])
+  const result=voice.speak([cue(s)],publicLines(s),false,s)
+  if(s.speechPending)Promise.resolve(result).catch(()=>{}).finally(()=>voice.questionDone?.(s.turn))
+ },[s.turn,voice.enabled,hold,s.paused,s.speed,s.speechPending])
  return null
 }
 export function VoiceTest({voice}){

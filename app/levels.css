@@ -573,3 +573,10 @@
 .lvMemeField .lvRemovePhoto{justify-self:end;color:#e8c5f8;min-height:44px}
 .lvMemeField>small{font:700 12px/1.35 Nun;color:#e1d6ff}
 .lvPhotoPlaceholder{display:grid;place-items:center;min-height:110px;width:100%;padding:16px;background:#31205c;color:#fff4d8;font:800 15px Nun;text-align:center}
+
+/* Only the recovered question-voice controls. */
+.lvVoice{display:grid;gap:8px;padding:12px;border:1px solid var(--lvLine,#8070aa);border-radius:14px}
+.lvVoice .lvQuestionHead b{display:flex;align-items:center;gap:7px}
+.lvVoice .lvBar{flex-wrap:wrap}
+.lvVoice label{display:flex;align-items:center;gap:8px;font-size:.88rem}
+.lvVoice small{font-size:.82rem}

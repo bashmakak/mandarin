@@ -42,8 +42,8 @@ function Lineup({s,kick}){
 function Timer({s,off}){
  const [time,set]=useState(Date.now())
  useEffect(()=>{let id=setInterval(()=>set(Date.now()),200);return ()=>clearInterval(id)},[])
- let ms=s.paused?s.left:s.practice?s.due-s.server:s.due-time-off.current,seconds=Math.ceil(Math.max(0,Math.min(s.duration*1000,ms))/1000)
- return <><div className={'timer '+(seconds<=7?'urgent':'')}>{s.paused?'II':seconds}</div><div className="strip"><i style={{width:Math.min(100,100*seconds/s.duration)+'%'}}/></div></>
+ let ms=s.speechPending?s.duration*1000:s.paused?s.left:s.practice?s.due-s.server:s.due-time-off.current,seconds=Math.ceil(Math.max(0,Math.min(s.duration*1000,ms))/1000)
+ return <><div className={'timer '+(seconds<=7&&!s.speechPending?'urgent':'')} title={s.speechPending?'Дед читает вопрос':undefined} aria-label={s.speechPending?'Таймер начнётся после озвучки':undefined}>{s.paused?'II':seconds}</div><div className="strip"><i style={{width:Math.min(100,100*seconds/s.duration)+'%'}}/></div></>
 }
 import {Arena,Ranking} from './arena.jsx'
 function Round(props){
@@ -129,6 +129,22 @@ export default function Game(){
   if(ref.current?.turn!==v.turn){window.scrollTo(0,0);warn('');pop(m=>m==='music'?m:'')}
   setRoom(v)
  }
+ // The audio callback is independent of ordinary UI actions and checks the
+ // exact room, turn and screen key before each retry.
+ async function releaseQuestion(turn){
+  const auth=keys.current
+  for(let i=0;i<3;i++){
+   const current=ref.current
+   if(!auth||auth!==keys.current||!current?.screen||current.turn!==turn||!current.speechPending)return
+   try{
+    const v=await api({...auth,action:'speechReady',turn})
+    if(auth!==keys.current)return
+    if(!v.error){update(v,auth);return}
+   }catch{}
+   await new Promise(resolve=>setTimeout(resolve,300))
+  }
+ }
+ music.voice.questionDone=releaseQuestion
  async function perform(action,data={}){
   if(busy)return
   if(s?.screen&&!s.paused)music.voice.unlock()
@@ -227,7 +243,7 @@ export default function Game(){
   const pick=<button className="pickLevel" onClick={openLibrary} disabled={busy}><Layers size={20}/>Мои уровни</button>
   if(s.levelTitle)return <div className="chosenLevel"><small>Свой уровень · {roundCount(s.length)}</small><h2>{s.levelTitle}</h2><div>{pick}<button className="showlink" disabled={busy} onClick={()=>perform('mode',{mode:s.mode})}>Стандартные режимы</button></div></div>
   return <><Modes mode={s.mode} disabled={!s.host||busy} change={mode=>perform('mode',{mode})}/><div className="times">{(s.mode==='film'?filmTimes:s.mode==='odd'?oddTimes:times).map(([n,t,d])=><button key={n} className={n===s.length?'chosen':''} disabled={!s.host||busy} onClick={()=>perform('length',{length:n})}><b>{t}</b><small>{n} {n===21?'раунд':'раундов'}</small><small>{s.mode==='art'?({7:'10–15 мин',14:'20–28 мин',21:'30–40 мин'})[n]:d}</small></button>)}</div>{pick}</>}
- const begin=<button className="primary" disabled={busy||s?.players.length<3} onClick={()=>perform('start')}>{s?.players.length<3?'Ждём игроков · '+(s?.players.length||0)+'/3':'Начать игру'}</button>
+ const begin=<button className="primary" disabled={busy||s?.players.length<3} onClick={()=>perform('start',{speechSync:true})}>{s?.players.length<3?'Ждём игроков · '+(s?.players.length||0)+'/3':'Начать игру'}</button>
  if(mode==='ded')return <Rehearsal voice={music.voice} exit={home}/>
  if(mode==='test')return <div className="shell phone practice"><Scene/><Practice initialMode={practiceMode} level={trial} singleRound={trialSingle} returnToEditor={!!trialResume} name={name} icon={icon} exit={trial?leaveTrial:home} music={music} Round={Round} Ranking={Ranking} Timer={Timer} Confetti={Confetti} types={types}/></div>
  return <div className={'shell '+(s?(tv?'tv':'phone'):'landing')+(playing?' playing':'')}>
@@ -273,7 +289,7 @@ export default function Game(){
  {s?.stage==='final'&&<main className="final"><Cameo s={s} voice={tv?music.voice:null} spot="champion"/><div className="podium">{s.players.filter(p=>p.points===Math.max(...s.players.map(x=>x.points))).map(p=><Face n={p.icon} key={p.id}/>)}</div>
  <h1>{s.players.filter(p=>p.points===Math.max(...s.players.map(x=>x.points))).length>1?'Делим золото!':'Победитель — '+s.players.slice().sort((a,b)=>b.points-a.points)[0].name+'!'}</h1><Highlights s={s} auth={keys.current}/>{tv&&<Host s={s} voice={music.voice}/>}<Ranking s={s}/>{s.host?<>{s.canReplay&&<button className="roundselect" onClick={()=>perform('replay')}>Повторить обращение</button>}<button className="primary" onClick={()=>perform('again')}>Ещё партия</button></>:<p>Сделай скрин на память!</p>}</main>}
  {playing&&s.paused&&<div className="shade"><aside><h2>Пауза на мандарины</h2><Cameo s={s} spot="breakTime"/>{s.host?<button className="primary" onClick={()=>perform('pause')}>Продолжить</button>:<p>Скоро продолжим</p>}</aside></div>}
- {levelOpen&&(!s||s.stage==='lobby'&&s.host)&&<Levels busy={busy} room={s?.code} close={()=>{openLevels(false);if(!s)history.replaceState(null,'',gamePath)}} launch={level=>perform(s?'level':'create',{level})} Round={Round} resume={trialResume} consumeResume={()=>setTrialResume(null)} test={!s?(level,draft,single)=>{setTrial(level);setTrialResume(draft);setTrialSingle(!!single);openLevels(false);page('test')}:null}/>}
+ {levelOpen&&(!s||s.stage==='lobby'&&s.host)&&<Levels voice={music.voice} busy={busy} room={s?.code} close={()=>{openLevels(false);if(!s)history.replaceState(null,'',gamePath)}} launch={level=>perform(s?'level':'create',{level})} Round={Round} resume={trialResume} consumeResume={()=>setTrialResume(null)} test={!s?(level,draft,single)=>{setTrial(level);setTrialResume(draft);setTrialSingle(!!single);openLevels(false);page('test')}:null}/>}
  {modal&&<div className="shade" onClick={e=>{if(e.target===e.currentTarget)pop('')}}><aside role="dialog"><button className="circle close" aria-label="Закрыть" onClick={()=>pop('')}><X/></button>
  {modal==='rules'&&<><h2>Как играть</h2><p>Открой игру на ТВ или ноутбуке и создай комнату. Все, включая тебя, сканируют QR телефоном. Можно зайти по коду.</p><p>Соберите от 3 до 12 человек. Первый игрок или ТВ запускает игру и может сделать паузу. Таймер переключает этапы сам.</p><p>Отвечай на вопросы, пиши шутки и рисуй. Иногда один рисует втайне, а остальные придумывают подписи. Голосуйте за чужие работы. В дуэли и стендапе выбирайте лучшую реплику. В комиксе ставьте сердечки за каждый удачный дубль. Авторов узнаете после голосования. Общий счёт появится через 3–4 раунда и в финале.</p><p>За первые три верных ответа +500, +450 и +400. Дальше +300. Считаем по приходу на сервер. За голос +100, в раунде ×2 вдвое больше. Художнику за рисунок к подписям +200.</p><p>В «Не тот вопрос» один игрок получает другой вопрос. По ответам угадай, кто это, и получи 200 очков. За каждый неверный голос остальных этот игрок получает 100. В конце партии вместе закончите новогоднюю речь Деда Мороза. Этот бонус не меняет счёт.</p><p>В «Фотоплёнке» выбирай фото без таймера. Игра продолжится, когда все, кто выбирает снимок, отправят его или пропустят ход. За фото для мема, истории или пикселей +100. За каждый голос в баттле, за подпись или выдумку +100. Если угадал правду, получишь 300. В «Чьей галерее?» за верную догадку +200, а за каждую ошибку или пропуск автору фото +100.</p><p>В финале обычной игры ставь от 0 до 100% очков. В финальном квизе нужен верный ответ, в творческом раунде хотя бы один голос. Если никто не успел составить конкуренцию, ставку за работу вернём.</p><button className="primary" onClick={()=>pop('')}>Понятно!</button></>}
  {modal==='music'&&music.dialog()}

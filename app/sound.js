@@ -4,11 +4,12 @@ import {newPrompt,promptAudio} from './prompt-audio.js'
 import {useEffect,useRef,useState} from 'react'
 import {lines,santaLines} from '../lib/lines.js'
 import {createFrost,playLine} from './frost.js'
+import {clean,questionPhrase,questionCue,lookupQuestion,saveQuestion,wavFromBuffer} from './question-voice.js'
 export const narrators=[{id:'grandpa',title:'Дедушка',style:'Короткие реплики'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
 const effects=new Set(['roll','boing','rim'])
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 export function useVoice(music){
- const director=useRef(null)
+ const director=useRef(null),spoken=useRef(new Set()),preparing=useRef(new Map())
  if(!director.current)director.current=createDirector()
  const mouth=useRef(null),frost=useRef(null)
  const ctx=useRef(null),seq=useRef(0),last=useRef(null),talking=useRef(false),paused=useRef(false)
@@ -42,6 +43,8 @@ export function useVoice(music){
  async function speak(keys,extra,sample=false,round={}){
   stop()
   if(!enabled)return
+  const question=questionPhrase(round)
+  if(question)return readQuestion(question,round,false)
   const short=actor==='grandpa'
   if(short){
    const take=sample?11:director.current(round)
@@ -117,6 +120,70 @@ export function useVoice(music){
   }catch{if(token===seq.current)fail('Не загрузился голос. Нажми «Прослушать» ещё раз.')}
   finally{if(token===seq.current){mark(null);previewing(false);duck(false)}}
  }
+ async function questionBuffer(text){
+  const c=ctx.current
+  if(!c)return null
+  const cached=await lookupQuestion(text)
+  if(cached){try{return await c.decodeAudioData(await cached.arrayBuffer())}catch{}}
+  const cue=questionCue(text)
+  if(cue){try{const bytes=await promptAudio(cue,text);if(bytes)return await c.decodeAudioData(bytes)}catch{}}
+  return prepareAddress(text)
+ }
+ function prepareQuestion(raw){
+  const text=clean(raw)
+  if(!text)return Promise.resolve(false)
+  unlock()
+  if(preparing.current.has(text))return preparing.current.get(text)
+  let timer
+  const job=(async()=>{
+   try{
+    if(await lookupQuestion(text))return true
+    const buffer=await Promise.race([questionBuffer(text),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),65000)})])
+    if(!buffer)return false
+    await saveQuestion(text,wavFromBuffer(buffer))
+    return true
+   }catch{return false}
+   finally{clearTimeout(timer);preparing.current.delete(text)}
+  })()
+  preparing.current.set(text,job)
+  return job
+ }
+ async function readQuestion(text,round,sample){
+  const key=round.code+':'+round.turn
+  if(!sample&&spoken.current.has(key))return
+  unlock()
+  const c=ctx.current,token=seq.current
+  if(!c||paused.current)return
+  const speed=Math.min(2,round.speed||1)
+  const end=sample||!round.due?Infinity:c.currentTime+Math.max(0,round.due-round.server)/1000/speed
+  const markSpoken=()=>{
+   if(sample)return
+   if(spoken.current.size>=128)spoken.current.delete(spoken.current.values().next().value)
+   spoken.current.add(key)
+  }
+  let timer
+  previewing(sample);duck(true);fail('')
+  if(sample)status('Готовлю голос…')
+  try{
+   const buffer=await Promise.race([questionBuffer(text),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),Math.max(0,Math.min(sample?8000:5500,(end-c.currentTime-1)*1000)))})])
+   if(token!==seq.current)return
+   if(end-c.currentTime<.5)return
+   if(buffer&&c.state==='running'){
+    markSpoken()
+    if(sample)status('Читаю вопрос…')
+    await new Promise(resolve=>{last.current=playLine(c,buffer,Math.min(buffer.duration,end-c.currentTime),speed,actor,mouth,resolve)})
+   }else{
+    const ok=await systemVoice(text,speed,token,markSpoken)
+    if(!ok&&token===seq.current)fail('Не удалось озвучить вопрос. Проверь русский голос и разрешение звука.')
+   }
+  }catch{if(token===seq.current)fail('Не удалось озвучить вопрос.')}
+  finally{clearTimeout(timer);if(token===seq.current){last.current=null;mouth.current=null;previewing(false);duck(false)}}
+ }
+ function previewQuestion(text){
+  stop()
+  const phrase=clean(text)
+  if(enabled&&phrase)readQuestion(phrase,{},true)
+ }
  function pause(on){
   paused.current=on
   if(on){ctx.current?.suspend().catch(()=>{});if(talking.current)window.speechSynthesis?.pause()}
@@ -173,9 +240,10 @@ export function useVoice(music){
   const engine=window.speechSynthesis
   if(!engine||!window.SpeechSynthesisUtterance)return false
   const ru=engine.getVoices().filter(v=>v.localService&&/^ru/i.test(v.lang))
-  if(!ru.length)return false
+  if(!ru.length&&engine.getVoices().length)return false
   const u=new SpeechSynthesisUtterance(text)
-  u.voice=ru.find(v=>/yuri|юрий|pavel|павел|dmitry|мужской/i.test(v.name))||ru[0]
+  const selected=ru.find(v=>/yuri|юрий|pavel|павел|dmitry|мужской/i.test(v.name))||ru[0]
+  if(selected)u.voice=selected
   u.lang='ru-RU';u.rate=Math.min(speed,2);u.pitch=actor==='santa'?.73:.9
   return new Promise(resolve=>{
    let beat=0
@@ -209,7 +277,7 @@ export function useVoice(music){
   }
   return ()=>bells.forEach(b=>b.stop())
  }
- return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
+ return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,prepareQuestion,previewQuestion,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
   lines:actor==='santa'?santaLines:lines,
   title:narrators.find(n=>n.id===actor).title,
   tryLine(text){if(preview)stop();else speak([],text,true)},

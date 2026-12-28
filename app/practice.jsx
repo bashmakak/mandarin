@@ -9,9 +9,13 @@ import {Face} from './cast.jsx'
 
 export default function Practice({initialMode='mix',level,singleRound=false,returnToEditor=false,name,icon,exit,music,Round,Ranking,Timer,Confetti,types}){
  const model=useRef(null)
- if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level)
+ if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level,undefined,true)
  const [v,set]=useState(()=>model.current.state())
  const [started,start]=useState(false),[panel,open]=useState(''),[error,warn]=useState('')
+ music.voice.questionDone=turn=>{
+  const current=model.current.state()
+  if(current.turn===turn&&current.speechPending)cmd('speechReady',turn)
+ }
  const running=started&&!panel&&!v.paused&&v.stage!=='final'
  function cmd(action,data){
   try{warn('');set(model.current.command(action,data))}
@@ -28,7 +32,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  },[running])
  useEffect(()=>{window.scrollTo(0,0);warn('')},[v.turn,started])
  function reset(mode=v.mode){
-  model.current=practice(name,icon,mode,level)
+  model.current=practice(name,icon,mode,level,undefined,true)
   cmd('speed',v.speed)
  }
  function play(i){

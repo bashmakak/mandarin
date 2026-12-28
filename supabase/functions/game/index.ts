@@ -776,6 +776,11 @@ function phase(s, stage, t, seconds = 0) {
   s.due = seconds ? t + seconds * 1e3 : 0;
   s.paused = false;
   s.duration = seconds;
+  delete s.speechPending;
+  if (s.speechSync && stage === "task" && seconds && !s.film && !["odd", "artist"].includes(current(s)?.kind)) {
+    s.speechPending = true;
+    s.due = t + 25e3;
+  }
 }
 function task(s, t) {
   phase(s, "task", t, { odd: 39, artist: 50, draw: 60, joke: 44, dub: 39, advice: 42, quiz: 22, puzzle: 25, meme: 38, portrait: 50, chain: 24 }[current(s).kind]);
@@ -983,7 +988,18 @@ function advance(s, t) {
   if (s.arena) return beginArena(s, t);
   phase(s, "vote", t, s.pool.length > 8 ? 37 : 28);
 }
+function releaseSpeech(s, t) {
+  if (!s.speechPending) return false;
+  delete s.speechPending;
+  s.due = t + s.duration * 1e3;
+  if (s.paused) s.left = s.duration * 1e3;
+  return true;
+}
 function tick(s, t) {
+  if (s.speechPending) {
+    if (!s.paused && t >= s.due) return releaseSpeech(s, t);
+    return false;
+  }
   if (!s.paused && s.due && t >= s.due - (s.stage === "air" ? remainingSpeech(s) : 0)) {
     advance(s, t);
     return true;
@@ -993,7 +1009,7 @@ function tick(s, t) {
 function canAct(s, id) {
   const r = current(s);
   if (s.stage === "compose") return true;
-  if (!r || s.stage === "standings") return false;
+  if (!r || s.stage === "standings" || s.speechPending) return false;
   if (s.arena && s.stage === "vote") return group(s).length === s.players.length || !activeEntries(s).some((e) => e.id === id);
   if (s.film) return canFilm(s, id);
   if (["bet", "sketch", "describe", "redraw", "vote"].includes(s.stage)) return true;
@@ -1055,6 +1071,7 @@ function act(s, o, t, received = t, asset = null) {
   }
   if (action === "start" && host && lobby) {
     check(s.players.length >= 3, "Для старта нужны хотя бы трое");
+    s.speechSync = o.speechSync === true;
     s.deck = deck(s);
     s.idx = -1;
     s.players.forEach((p) => p.points = 0);
@@ -1075,6 +1092,11 @@ function act(s, o, t, received = t, asset = null) {
     s.votes = {};
     s.pic = null;
     phase(s, "lobby", t);
+    return;
+  }
+  if (action === "speechReady") {
+    check(s.screen === key, "Только экран ведущего запускает таймер");
+    releaseSpeech(s, t);
     return;
   }
   if (action === "pause" && host && s.due) {
@@ -1136,6 +1158,7 @@ function view(s, key, t) {
     idx: s.idx,
     server: t,
     due: s.due,
+    speechPending: !!s.speechPending,
     paused: s.paused,
     left: s.paused ? s.left : null,
     duration: s.duration,
