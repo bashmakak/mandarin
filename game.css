@@ -1111,6 +1111,40 @@
 .race>div.leader{background:#ffda3e;border-color:#231336;color:#211335}
 @media(prefers-reduced-motion:reduce){.race>div{transition:none}}
 
+/* One anonymous stand-up ballot, with the same numbering on every screen. */
+.shell .round.standup{--ink:#221333;--paper:#fff8df;--yellow:#ffda3e;width:100%;max-width:1900px;gap:clamp(12px,2vh,20px);animation:none}
+.standup .arenaTitle{font-size:clamp(15px,1.5vw,28px)}
+.standup .arenaTitle span{text-align:right}
+.shell .standup h1{font-size:clamp(24px,min(3vw,4.6vh),54px);line-height:1.12;max-width:92%}
+.standLines{display:grid;width:100%;grid-template-columns:repeat(calc(2 * var(--cols)),minmax(0,1fr));gap:clamp(12px,1.15vw,24px);padding:12px 1.4vw 16px;border-inline:clamp(6px,.85vw,18px) double #fa4670;border-radius:28px;background:#220d3e6b}
+.standLine{grid-column:var(--start) / span 2;background:#fff8df;color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px var(--ink);border-radius:.8em;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4em;position:relative;min-width:0;min-height:clamp(92px,16vh,200px);padding:.65em .7em .65em 2.32em;font:clamp(18px,min(2.1vw,3.8vh),40px)/1.15 Russo;overflow-wrap:anywhere;white-space:normal}
+.standLine>span{max-width:100%;text-wrap:balance}
+.standLine>b{position:absolute;left:.45em;top:.52em;display:grid;place-items:center;background:#7443c9;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:.45em;width:1.68em;height:1.68em;font-size:.86em;color:white}
+.standLine:nth-child(3n+2)>b{background:#bc265f}
+.standLine:nth-child(3n)>b{background:#166889}
+.standLine small{display:flex;align-items:center;gap:.3em;color:#582459;font:bold clamp(14px,.78em,28px)/1.05 Nun}
+.standLine small svg{flex:none}
+.standLine.best{background:#81ffdf}
+.standLine.picked{background:#ffdb49}
+.standLine:is(:enabled:hover,:focus-visible,[data-talk]){outline:4px solid #ffe657;outline-offset:1px}
+.packed .standLine{padding-block:.48em;font-size:clamp(15px,min(1.34vw,2.55vh),29px);min-height:clamp(82px,13vh,180px)}
+.packed .standLines{gap:12px}
+@media(min-width:901px){
+ .practice .round.standup{gap:12px}
+ .practice .standLine{font-size:clamp(17px,min(1.7vw,3vh),34px);min-height:13vh}
+ .shell .standup.packed h1{font-size:clamp(22px,min(2.45vw,4.2vh),48px)}
+}
+@media(max-width:900px){
+ .shell .round.standup{width:100%;gap:13px}
+ .shell .standup h1{font-size:clamp(19px,5.1vw,26px);max-width:100%}
+ .standup .arenaTitle{font-size:clamp(12px,3.5vw,19px);gap:7px}
+ .standup .arenaTitle b{padding:.28em .5em;white-space:nowrap}
+ .standup .standLines{grid-template-columns:1fr;padding:2px 0 14px;gap:11px;background:none;border:none}
+ .standup .standLine{grid-column:auto;font-size:clamp(16px,4.3vw,22px);padding:.66em .65em .66em 2.62em;min-height:60px;align-items:flex-start;text-align:left}
+ .standLine>b{top:.65em;left:.52em;font-size:1em}
+ .standLine>span{text-wrap:pretty}
+}
+
 .winterActor{pointer-events:none}
 .cameo svg {overflow:visible}
 .cameo.stopMotion>svg{animation-play-state:paused}

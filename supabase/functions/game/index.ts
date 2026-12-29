@@ -984,7 +984,7 @@ function advance(s, t) {
   makePool(s);
   if (r.kind === "portrait" && s.pool.length) return phase(s, "guess", t, 25);
   if (s.pool.length < 2) return scores(s, t);
-  if (s.arena && s.players.length >= 7) delete s.arena;
+  if (s.arena && (s.arena.format === "stand" || s.players.length >= 7)) delete s.arena;
   if (s.arena) return beginArena(s, t);
   phase(s, "vote", t, s.pool.length > 8 ? 37 : 28);
 }
