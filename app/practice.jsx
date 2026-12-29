@@ -1,6 +1,9 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
 import {RefreshCw,Pause,Play,LogOut,SkipForward,List,X} from 'lucide-react'
+import {MixButton} from './twists.jsx'
+import {allKinds} from '../lib/mix.js'
+import {roundCount} from '../lib/levels.js'
 import {practice} from '../lib/practice.js'
 import {Host,Modes,VoiceTest,Highlights} from './show.jsx'
 import {RoundDeal} from './deal.jsx'
@@ -9,8 +12,9 @@ import {Prop} from './props.jsx'
 import {Face} from './cast.jsx'
 
 export default function Practice({initialMode='mix',level,singleRound=false,returnToEditor=false,name,icon,exit,music,Round,Ranking,Timer,Confetti,types}){
+ const choices=useRef({mix:{length:14,kinds:allKinds}})
  const model=useRef(null)
- if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level,undefined,true)
+ if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level,undefined,true,level?null:choices.current[initialMode])
  const [v,set]=useState(()=>model.current.state())
  const [started,start]=useState(false),[panel,open]=useState(''),[error,warn]=useState('')
  music.voice.questionDone=turn=>{
@@ -37,7 +41,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  },[running])
  useEffect(()=>{window.scrollTo(0,0);warn('')},[v.turn,started])
  function reset(mode=v.mode){
-  model.current=practice(name,icon,mode,level,undefined,true)
+  model.current=practice(name,icon,mode,level,undefined,true,level?null:choices.current[mode])
   cmd('speed',v.speed)
  }
  function play(i){
@@ -58,8 +62,9 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  </header>
  {!started?<main className="practice-home">
  <h1>{level?.title||'Игра с ботами'}</h1>
- <p>Ты и четыре бота · {v.length} {v.length===1?"раунд":[2,3,4].includes(v.length)?"раунда":"раундов"}</p>
+ <p>Ты и четыре бота · {roundCount(v.length)}</p>
  {level?<small>{singleRound?'Проверка одного раунда без финальных ставок':'Пробная партия'} · ответы ботов условные</small>:<Modes mode={v.mode} change={mode=>reset(mode)}/>}
+ {!level&&<MixButton s={v} apply={data=>{choices.current[v.mode]=data;reset()}}/>}
  {v.mode==='film'&&<small>В тесте фото остаются на устройстве. Боты используют примеры из игры. В одиночных заданиях можно передать ход боту.</small>}
  <div className="test-team">{v.players.map((p,i)=><div key={p.id}><Face n={p.icon}/><span>{i?p.name:'Ты'}</span></div>)}</div>
  <div className="testsettings"><span>Скорость таймера</span>{speeds}</div>
@@ -75,7 +80,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  <div className="testbar">
  <button onClick={()=>open('rounds')}><List/>Раунды</button>{speeds}
  <button onClick={()=>cmd('skip')} title="Перейти к следующему этапу">Дальше<SkipForward/></button></div>
- {!level&&v.stage==='task'&&!v.finale&&!['artist','portrait'].includes(v.kind)&&<div className="reroll">
+ {!level&&!v.twist&&v.stage==='task'&&!v.finale&&!['artist','portrait'].includes(v.kind)&&<div className="reroll">
  {v.photo&&<button onClick={()=>cmd('refresh','photo')}><RefreshCw size={17}/>Другое фото</button>}
  <button onClick={()=>cmd('refresh','prompt')}><RefreshCw size={17}/>{v.kind==='odd'?'Другая пара':v.opts?'Другой вопрос':'Другое задание'}</button>
  </div>}

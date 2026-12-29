@@ -1,6 +1,6 @@
 import {createFrost,playLine} from './frost.js'
 
-const kinds=new Set(['joke','advice','dub','meme'])
+const kinds=new Set(['joke','advice','dub','meme','echo','hidden','switcheroo'])
 function eligible(s){
  return (s.screen||s.practice)&&!!s.turn&&!s.paused&&!(s.speed>2)&&!s.film&&!s.opts&&kinds.has(s.kind)
 }

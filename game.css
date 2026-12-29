@@ -1219,3 +1219,91 @@
 .roundDeal.readingQuestion>div{width:min(78vw,58svh,620px)}
 @keyframes drawQuestion{0%{opacity:0;transform:translateY(4%)}12%,83%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-3%)}}
 @media(prefers-reduced-motion:reduce){.roundDeal{display:none}}
+
+.mixPicker,.mixHead,.mixLinks,.mixCount,.mixFoot,.twTop,.twTop b,.twSent{display:flex;align-items:center;gap:10px}
+.mixPicker{justify-content:center;max-width:100%;padding:10px 16px;border:2px solid #b69af7;border-radius:22px;background:#321964;color:#fff9e6;font-size:1rem}
+.mixPicker b,.mixPicker svg,.mixLinks button{color:#ffdc48}
+.mixPicker b{white-space:nowrap}
+.mixSheet{background:#46268b;border:4px solid #221232;box-shadow:0 6px #211330,inset 0 4px #784ecb;color:#fff9e6;border-radius:26px;margin:auto;width:min(760px,96vw);padding:0;max-height:94dvh;max-width:96vw}
+.mixSheet::backdrop{background:#130b2ac9;backdrop-filter:blur(4px)}
+.mixShell{display:flex;flex-direction:column;max-height:91dvh;padding:18px;gap:14px}
+.mixHead,.mixFoot{justify-content:space-between}
+.mixHead h2{font-size:clamp(1.15rem,4vw,1.65rem)}
+.mixHead .circle{width:38px;height:38px}
+.mixScroll{overflow:auto;overscroll-behavior:contain;padding:2px 3px 6px}
+.mixCount{background:#291654;border-radius:16px;padding:8px 12px}
+.mixCount b,.mixLinks b{margin-right:auto}.mixCount small{font:700 .88rem Nun;display:block;color:#cebcff}
+.mixCount button,.mixCount input{height:42px;width:42px;border-radius:12px;background:#ffdd49;color:#231330;display:grid;place-items:center}
+.mixCount input{width:62px;padding:0;appearance:textfield;background:#fffae7;text-align:center;font:1.26rem Russo;border:0}
+.mixCount input::-webkit-inner-spin-button{appearance:none}
+.mixLinks{flex-wrap:wrap;margin:12px 0 8px;gap:12px}
+.mixLinks button{font:800 .95rem Nun;padding:6px 0}
+.mixGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mixGrid button{border:2px solid #7455b1;color:#e5dafa;background:#392077;border-radius:13px;font-size:.95rem;text-align:left;display:grid;grid-template-columns:23px 1fr;align-items:center;padding:10px;gap:5px 8px}
+.mixGrid button[aria-pressed=true]{color:#241334;background:#fff7df;border-color:#281439;box-shadow:0 2px #281439}
+.mixGrid i{width:23px;height:23px;display:grid;place-items:center;border:2px solid;border-radius:7px}
+.mixGrid [aria-pressed=true] i{background:#71f6cb}
+.mixGrid small{grid-column:2;font:720 .85rem/1.26 Nun,Arial}
+.mixGrid span svg{vertical-align:middle;color:#fd628d}
+.mixFoot small{font:750 .94rem Nun;max-width:46%}
+.mixFoot .primary{font-size:1rem;padding:13px 20px}
+.twist{--stamp:#ffda46;gap:1.6vh}
+.twist.switcheroo{--stamp:#75ffe1}.twist.bluff{--stamp:#ff99b8}
+.twTop{justify-content:space-between;max-width:1000px;width:100%;font:1.12rem Russo}
+.twTop b{padding:.32em .6em;border:3px solid #23112f;border-radius:8px;background:var(--stamp);box-shadow:0 4px #23112f;color:#221637;transform:rotate(-2deg)}
+.twist h1{max-width:30em;font-size:clamp(1.5rem,3vw,3rem);text-wrap:balance}
+.twWas,.twInfo{font:750 clamp(1rem,1.45vw,1.65rem)/1.23 Nun;max-width:52em;color:#e8dbff}
+.twWas a{color:var(--stamp)}
+.twQuote{padding:10px 24px 16px;border:4px solid #241330;border-radius:19px;background:#fff6db;color:#241330;box-shadow:0 6px #241330;font:clamp(1.25rem,2.4vw,2.5rem) Russo;max-width:90%;overflow-wrap:anywhere;transform:rotate(-1deg)}
+.twQuote small{display:block;color:#7a399a;font:800 1rem Nun;margin-bottom:4px}
+.twCards{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;width:100%;max-width:1500px}
+.twCards button,.twCards button:disabled{opacity:1;display:flex;flex-direction:column;gap:.45em;justify-content:center;align-items:stretch;text-align:left;font:clamp(1.06rem,1.62vw,1.85rem)/1.18 Russo;overflow-wrap:anywhere;color:#241330;background:#fff8e4;border:4px solid #241330;border-radius:18px;box-shadow:0 5px #241330;padding:.66em;min-width:0}
+.twCards button i{display:inline-grid;place-items:center;min-width:1.65em;height:1.65em;font:normal .85em Russo;background:#5430a0;color:white;border-radius:8px;margin-right:.5em}
+.twCards button strong{border-top:2px dashed #46287045;padding-top:.36em;color:#672b94}
+.twCards button small{color:#50286f;font:850 .84em Nun}
+.twCards button.twPicked{outline:3px solid #ffdc4c}
+.twCards button.twWin{background:#7affcd}
+.twCards button[data-mine=true]{background:#ded3ec}
+.twSent{color:#75ffdb;font:1.12rem Russo;overflow-wrap:anywhere}
+.twist .answer{width:min(96%,630px)}.twist .answer textarea{font-size:1.16rem}
+@media(min-width:901px){
+ .twist.crowded .twCards button{font-size:clamp(18px,1.3vw,26px)}
+ .twist:not(:has(.twCards)){min-height:44vh;justify-content:center}
+}
+@media(max-width:900px){
+ .twCards{grid-template-columns:1fr;gap:10px}
+ .twCards button,.twCards button:disabled{font-size:1rem;border-width:3px;box-shadow:0 3px #241330}
+ .twTop{font-size:.92rem}.twTop b{gap:4px}
+ .twist h1{font-size:1.38rem}.twist{gap:15px}
+}
+@media(max-width:600px){
+ .mixShell{padding:11px;gap:9px}.mixGrid{grid-template-columns:1fr}
+ .mixLinks{gap:8px}.mixLinks button,.mixLinks b{font-size:.82rem}
+ .mixFoot{flex-direction:column;gap:5px;text-align:center}
+ .mixFoot small{max-width:100%;font-size:.85rem}
+ .mixFoot .primary{width:100%;padding:10px 12px}
+ .mixPicker{font-size:.93rem;padding:10px;gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .twQuote,.twist.hidden:has(.twCards) h1{animation:unfold .37s ease-out}
+ .twWin{animation:stampWin .42s ease-out}
+ @keyframes unfold{from{transform:perspective(550px) rotateX(68deg);opacity:.2}}
+ @keyframes stampWin{50%{transform:scale(1.045) rotate(-1deg)}}
+}
+.mixGrid small{color:inherit}
+.mixGrid [aria-pressed=true] small{color:#57396a}
+.twCards button .twOriginal{border-top:1px dashed #28153e70;padding-top:.45em;font-weight:720;color:#3b255c}
+.twCards button small svg{vertical-align:middle;margin-right:.32em}
+.twCards button[data-mine=true]{background:#e2d4f7}
+.twCards button.twPicked{outline-offset:1px}
+.twist.switcheroo.crowded .twCards button small{font-size:.77em}
+@media(min-width:901px){.tv .twist.switcheroo .twCards button{padding:.52em}}
+@media(max-width:600px){.mixLinks button{min-height:36px}.mixGrid small{font-size:.88rem}}
+@media(min-width:901px){
+ .shell.tv:has(.twCards){padding:88px 2vw 16px}
+ .tv .round.twist:has(.twCards){gap:1.15vh;max-width:none}
+ .tv .twCards{max-width:none;gap:12px}
+ .tv .twist:has(.twCards) h1{font-size:clamp(25px,2.4vw,47px)}
+ .tv .twist.crowded .twCards button{padding:.49em;gap:.32em}
+ .tv .twist.crowded .twCards button strong,.tv .twist.crowded .twOriginal{padding-top:.23em}
+}

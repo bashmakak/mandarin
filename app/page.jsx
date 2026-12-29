@@ -1,4 +1,6 @@
 'use client'
+import {TwistRound,MixButton} from './twists.jsx'
+import {specials} from '../lib/mix.js'
 import {request,listen} from './transport.js'
 const gamePath=new URL('./',location.href).pathname
 import {useState,useEffect,useRef} from 'react'
@@ -20,7 +22,7 @@ import Practice from './practice.jsx'
 import {Face,names,Scene,LevelCards,SantaBot} from './cast'
 import {QR,Sketch,Pic,useMusic} from './widgets'
 import {X,Pause,Play,Maximize,Minimize,CircleHelp,Tv as TV,Smartphone,LogOut,SkipForward,Check,Copy,Settings2,Crown} from 'lucide-react'
-const types={odd:'Не тот вопрос',address:'Новогоднее обращение',...filmNames,meme:'Мемодел',portrait:'Фоторобот',chain:'Испорченный художник',joke:'Дуэль',quiz:'Квиз',puzzle:'С подвохом',artist:'Подпиши шедевр',draw:'Кривые ручки',dub:'Комикс',advice:'Стендап'}
+const types={...specials,odd:'Не тот вопрос',address:'Новогоднее обращение',...filmNames,meme:'Мемодел',portrait:'Фоторобот',chain:'Испорченный художник',joke:'Дуэль',quiz:'Квиз',puzzle:'С подвохом',artist:'Подпиши шедевр',draw:'Кривые ручки',dub:'Комикс',advice:'Стендап'}
 const oddTimes=[[5,'Блиц','5–8 мин'],[10,'Замес','10–16 мин'],[15,'Марафон','16–23 мин']]
 const filmTimes=[[5,'Блиц','6–10 мин'],[10,'Замес','12–20 мин'],[15,'Марафон','18–30 мин']]
 const times=[[7,'Блиц','7–10 мин'],[14,'Замес','15–20 мин'],[21,'Марафон','25–30 мин']]
@@ -52,6 +54,7 @@ import {Arena,Ranking,Standup} from './arena.jsx'
 function Round(props){
  const {s,hold}=props
  if(s.stage==='standings')return <section className="round podiumBreak"><b>После {s.idx+1} раундов</b><h1>Кто впереди?</h1><Ranking s={s} hold={hold}/></section>
+ if(s.twist)return <TwistRound {...props}/>
  if(s.arena)return <Arena {...props} Confetti={Confetti}/>
  if(s.kind==='advice'&&(s.stage==='vote'||s.stage==='show'))return <Standup {...props}/>
  if(props.s.kind==='odd')return <OddRound {...props}/>
@@ -238,7 +241,24 @@ export default function Game(){
   if(!s?.screen)return
   const node=document.querySelector('.tv .round,.tv .lobby,.tv .final')
   if(!node)return
-  function fit(){node.style.zoom='';let h=node.getBoundingClientRect().height;if(innerWidth>900&&h>innerHeight-121)node.style.zoom=String(Math.max(.54,(innerHeight-121)/h))}
+  function fit(){
+   node.style.zoom=''
+   if(node.classList.contains('twist')&&node.querySelector('.twCards')){
+    node.style.width=''
+    if(innerWidth<=900)return
+    // Keep the entire row width as the font shrinks, including long originals.
+    const available=innerHeight-116
+    for(let i=0;i<13;i++){
+     const scale=1-i*.045
+     node.style.width=(.935*innerWidth/scale)+'px'
+     node.style.zoom=String(scale)
+     if(node.getBoundingClientRect().height<=available)break
+    }
+    return
+   }
+   const h=node.getBoundingClientRect().height
+   if(innerWidth>900&&h>innerHeight-121)node.style.zoom=String(Math.max(.54,(innerHeight-121)/h))
+  }
   fit();window.addEventListener('resize',fit);let ob=new MutationObserver(fit);if(!node.classList.contains('podiumBreak'))ob.observe(node,{childList:true,subtree:true})
   return ()=>{ob.disconnect();window.removeEventListener('resize',fit)}
  },[s?.revision,s?.screen])
@@ -248,8 +268,8 @@ export default function Game(){
  function settings(){
   const pick=<button className="pickLevel" onClick={openLibrary} disabled={busy}><Layers size={20}/>Мои уровни</button>
   if(s.levelTitle)return <div className="chosenLevel"><small>Свой уровень · {roundCount(s.length)}</small><h2>{s.levelTitle}</h2><div>{pick}<button className="showlink" disabled={busy} onClick={()=>perform('mode',{mode:s.mode})}>Стандартные режимы</button></div></div>
-  return <><Modes mode={s.mode} disabled={!s.host||busy} change={mode=>perform('mode',{mode})}/><div className="times">{(s.mode==='film'?filmTimes:s.mode==='odd'?oddTimes:times).map(([n,t,d])=><button key={n} className={n===s.length?'chosen':''} disabled={!s.host||busy} onClick={()=>perform('length',{length:n})}><b>{t}</b><small>{n} {n===21?'раунд':'раундов'}</small><small>{s.mode==='art'?({7:'10–15 мин',14:'20–28 мин',21:'30–40 мин'})[n]:d}</small></button>)}</div>{pick}</>}
- const begin=<button className="primary" disabled={busy||s?.players.length<3} onClick={()=>perform('start',{speechSync:true})}>{s?.players.length<3?'Ждём игроков · '+(s?.players.length||0)+'/3':'Начать игру'}</button>
+  return <><Modes mode={s.mode} disabled={!s.host||busy} change={mode=>perform('mode',{mode})}/><div className="times">{(s.mode==='film'?filmTimes:s.mode==='odd'?oddTimes:times).map(([n,t,d])=><button key={n} className={n===s.length?'chosen':''} disabled={!s.host||busy} onClick={()=>perform('length',{length:n})}><b>{t}</b><small>{n} {n===21?'раунд':'раундов'}</small><small>{s.mode==='art'?({7:'10–15 мин',14:'20–28 мин',21:'30–40 мин'})[n]:d}</small></button>)}</div><MixButton key={s.mode} s={s} busy={busy} apply={data=>perform('configure',{mode:s.mode,...data})}/>{pick}</>}
+ const begin=<button className="primary" disabled={busy||s?.players.length<3} onClick={()=>perform('start',{speechSync:true,mixStart:true})}>{s?.players.length<3?'Ждём игроков · '+(s?.players.length||0)+'/3':'Начать игру'}</button>
  if(mode==='ded')return <Rehearsal voice={music.voice} exit={home}/>
  if(mode==='test')return <div className="shell phone practice"><Scene/><Practice initialMode={practiceMode} level={trial} singleRound={trialSingle} returnToEditor={!!trialResume} name={name} icon={icon} exit={trial?leaveTrial:home} music={music} Round={Round} Ranking={Ranking} Timer={Timer} Confetti={Confetti} types={types}/></div>
  return <div className={'shell '+(s?(tv?'tv':'phone'):'landing')+(playing?' playing':'')}>
