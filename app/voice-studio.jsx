@@ -15,7 +15,7 @@ export function VoiceStudio({level,round,voice,auto,setAuto}){
  async function prepare(all=false){
   if(working||!phrase)return
   const token=++life.current
-  cancel.current=false;work(true);setState('Готовлю голос Деда №3…')
+  cancel.current=false;work(true);setState('Готовлю исходный голос Деда №3…')
   const requested=all?[...new Set(level.rounds.map(editorPhrase).filter(Boolean))]:[phrase]
   let count=0
   for(const text of requested){
@@ -40,13 +40,13 @@ export function VoiceStudio({level,round,voice,auto,setAuto}){
    <div className="lvBar">
     <button className="lvSoft" disabled={!voice.enabled||!stored} onClick={()=>voice.preview?voice.stop():voice.previewQuestion(phrase)}>{voice.preview?<Square/>:<Play/>}{voice.preview?'Стоп':'Прослушать вопрос'}</button>
     <button className="lvSoft" disabled={working||stored} onClick={()=>prepare()}>Озвучить вопрос</button>
-    {working?<button className="lvSoft" onClick={()=>{cancel.current=true;setAuto(false)}}>Остановить очередь</button>:<button className="lvSoft" onClick={()=>prepare(true)}>Озвучить всё</button>}
+    {working?<button className="lvSoft" onClick={()=>{cancel.current=true;setAuto(false);voice.cancelQuestion()}}>Остановить очередь</button>:<button className="lvSoft" onClick={()=>prepare(true)}>Озвучить всё</button>}
    </div>
    <label><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> Автоматически после ввода</label>
-   {state&&<small role="status">{state}</small>}
+   {(working&&voice.questionProgress||state)&&<small role="status">{working&&voice.questionProgress||state}</small>}
    {voice.error&&<small role="alert">{voice.error}</small>}
    {!voice.enabled&&<small>Диктор выключен в настройках звука.</small>}
-   <small>{stored?'Запись переносится вместе с файлом уровня.':'Дед №3 работает локально, бесплатно. Старые записи другим голосом нужно обновить.'}</small>
+   <small>{stored?'Запись переносится вместе с файлом уровня.':'Исходный Дед №3 (Qwen) работает локально, бесплатно. При первом запуске загрузится около 1,1 ГБ; лучше в Chrome на компьютере.'}</small>
   </>}
  </div>
 }

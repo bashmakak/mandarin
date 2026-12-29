@@ -23,13 +23,14 @@ test('Legacy and recovered v3 recordings use bounded PCM, with checks against ch
  assert.equal(unpackAudio(rounds,[{index:0,wav}]).length,1)
  assert.deepEqual(parseLevelFile(JSON.stringify({version:3,format:'mandarin-level',level:{title:'Тест',rounds},ded3:[{index:0,wav}]})).level.rounds,rounds)
 })
-test('Only the compact Ded329 voice, tagged against the same text, is reused',async()=>{
+test('Only the original Qwen voice, tagged against the same text, is reused',async()=>{
  const {questionVoice,importAudio,lookupQuestion}=await import('../app/question-voice.js')
  const text='Что было сказано за секунду до кадра?',rounds=[{kind:'meme',text}]
  const pcm=new Float32Array(24000).fill(.1),blob=wavFromBuffer({duration:1,numberOfChannels:1,sampleRate:24000,getChannelData:()=>pcm}),wav=Buffer.from(await blob.arrayBuffer()).toString('base64')
  const record={index:0,text,wav}
  assert.equal(unpackAudio(rounds,[record])[0][2],null)
  assert.equal(unpackAudio(rounds,[{...record,voice:'ivan-ivanovich-v1'}])[0][2],null)
+ assert.equal(unpackAudio(rounds,[{...record,voice:'ded329-v1'}])[0][2],null)
  await importAudio(unpackAudio(rounds,[record]));assert.equal(await lookupQuestion(text),null)
  assert.equal(unpackAudio(rounds,[{...record,voice:questionVoice}])[0][2],questionVoice)
  assert.equal(unpackAudio(rounds,[{...record,text:'Иной текст',voice:questionVoice}]).length,0)

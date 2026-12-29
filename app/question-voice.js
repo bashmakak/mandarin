@@ -1,7 +1,7 @@
 // Fixed questions may be prepared in the editor; player answers and secret
 // tasks never enter this store. Keep the old mixed-voice cache intact; only
-// recordings made by the compact Ded329 model are used for custom levels.
-export const questionVoice='ded329-v1'
+// recordings made by the original Qwen3-TTS model are used for custom levels.
+export const questionVoice='qwen3-ded3-q7-v1'
 import {cues} from '../lib/cues.js'
 export const clean=text=>String(text||'').replace(/\s+/g,' ').trim()
 export function editorPhrase(r){
@@ -19,7 +19,7 @@ let database
 function db(){
  if(!database)database=new Promise((resolve,reject)=>{
   try{
-   const r=indexedDB.open('mandarin-ded329-questions-v1',1)
+   const r=indexedDB.open('mandarin-qwen3-ded3-questions-v1',1)
    r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('wav'))r.result.createObjectStore('wav')}
    r.onsuccess=()=>resolve(r.result)
    r.onerror=()=>reject(r.error)

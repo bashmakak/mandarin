@@ -5,17 +5,18 @@ import {useEffect,useRef,useState} from 'react'
 import {lines,santaLines} from '../lib/lines.js'
 import {createFrost,playLine} from './frost.js'
 import {createWinnerVoice,winnerLine} from './winner-voice.js'
-import {clean,questionPhrase,questionCue,lookupQuestion,saveQuestion,wavFromBuffer} from './question-voice.js'
+import {createQuestionSynth} from './qwen-question.js'
+import {clean,questionPhrase,questionCue,lookupQuestion,saveQuestion} from './question-voice.js'
 export const narrators=[{id:'grandpa',title:'Дедушка',style:'Короткие реплики'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
 const effects=new Set(['roll','boing','rim'])
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 export function useVoice(music){
  const director=useRef(null),spoken=useRef(new Set()),preparing=useRef(new Map())
  if(!director.current)director.current=createDirector()
- const mouth=useRef(null),frost=useRef(null),winner=useRef(null)
+ const mouth=useRef(null),frost=useRef(null),winner=useRef(null),questionSynth=useRef(null)
  if(!winner.current)winner.current=createWinnerVoice()
  const ctx=useRef(null),seq=useRef(0),last=useRef(null),talking=useRef(false),paused=useRef(false)
- const [sampleState,status]=useState('')
+ const [sampleState,status]=useState(''),[questionProgress,setQuestionProgress]=useState('')
  const [reading,mark]=useState(null)
  const [enabled,set]=useState(true),[names,setNames]=useState(false),[error,fail]=useState('')
  const [actor,pick]=useState('grandpa'),[preview,previewing]=useState(false)
@@ -25,7 +26,7 @@ export function useVoice(music){
    setNames(localStorage.getItem('readRepliesOnce')==='1')
    const id=localStorage.getItem('narratorV2');if(narrators.some(v=>v.id===id))pick(id)
   }catch{}
-  return ()=>{stop();winner.current?.dispose();frost.current?.dispose();frost.current=null;ctx.current?.close();ctx.current=null}
+  return ()=>{stop();winner.current?.dispose();questionSynth.current?.dispose();questionSynth.current=null;frost.current?.dispose();frost.current=null;ctx.current?.close();ctx.current=null}
  },[])
  function duck(on){talking.current=on;music.current?.duck(on)}
  function unlock(){
@@ -143,17 +144,18 @@ export function useVoice(music){
   if(!text)return Promise.resolve(false)
   unlock()
   if(preparing.current.has(text))return preparing.current.get(text)
-  let timer
   const job=(async()=>{
    try{
     if(await lookupQuestion(text))return true
     fail('')
-    const buffer=await Promise.race([winner.current.prepare(ctx.current,text),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),65000)})])
-    if(!buffer)throw Error('Дед №3 не загрузился. Проверь интернет и повтори запись.')
-    if(!await saveQuestion(text,wavFromBuffer(buffer)))throw Error('Не удалось сохранить запись на устройстве.')
+    if(!questionSynth.current)questionSynth.current=createQuestionSynth({onProgress:setQuestionProgress})
+    const blob=await questionSynth.current.prepare(text)
+    const buffer=await ctx.current?.decodeAudioData(await blob.arrayBuffer())
+    if(!buffer||buffer.sampleRate!==ctx.current.sampleRate||buffer.duration<=0||buffer.duration>24)throw Error('Некорректная запись вопроса.')
+    if(!await saveQuestion(text,blob))throw Error('Не удалось сохранить запись на устройстве.')
     return true
    }catch(e){fail(e.message||'Не удалось записать вопрос.');return false}
-   finally{clearTimeout(timer);preparing.current.delete(text)}
+   finally{preparing.current.delete(text)}
   })()
   preparing.current.set(text,job)
   return job
@@ -293,7 +295,7 @@ export function useVoice(music){
   }
   return ()=>bells.forEach(b=>b.stop())
  }
- return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,prepareWinner,prepareQuestion,previewQuestion,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
+ return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,prepareWinner,prepareQuestion,questionProgress,cancelQuestion:()=>questionSynth.current?.cancel(),previewQuestion,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
   lines:actor==='santa'?santaLines:lines,
   title:narrators.find(n=>n.id===actor).title,
   tryLine(text){if(preview)stop();else speak([],text,true)},
