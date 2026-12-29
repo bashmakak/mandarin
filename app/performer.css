@@ -64,3 +64,11 @@
 }
 @keyframes answerTurn{from{transform:perspective(650px) rotateX(-54deg)}to{transform:perspective(650px) rotateX(0)}}
 @media(prefers-reduced-motion:reduce){.dealClock circle,.dealClock path{animation:none}}
+
+.roundDeal{position:fixed;inset:0;pointer-events:none;z-index:18;display:grid;place-items:center start;padding:2vmin;animation:drawQuestion 1.24s both}
+.roundDeal>div{position:relative;width:min(34vw,36vh,340px);filter:drop-shadow(0 6px 0 #200e3e55)}
+.roundDeal b{position:absolute;bottom:0;left:45%;padding:.22em .55em;white-space:nowrap;background:#ffdb42;color:#211330;border:.16em solid;border-radius:.32em;transform:translateX(-50%) rotate(-5deg);font:clamp(14px,2.4vmin,30px) Russo,sans-serif}
+.roundDeal.readingQuestion{place-items:center;background:radial-gradient(ellipse at center,#5732ad,#281657 78%)}
+.roundDeal.readingQuestion>div{width:min(78vw,58svh,620px)}
+@keyframes drawQuestion{0%{opacity:0;transform:translateY(4%)}12%,83%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-3%)}}
+@media(prefers-reduced-motion:reduce){.roundDeal{display:none}}

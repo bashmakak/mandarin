@@ -101,6 +101,13 @@ function Tools(){
  <g className="tool coin"><circle cy="-66" r="41" fill={gold}/><path d="M0-96L8-74 32-74 13-60 20-37 0-52-20-37-13-60-32-74-8-74Z" fill="#fb714c" strokeWidth="4"/></g>
  </>
 }
+function QuestionCard(){
+ return <g className="answerBack" strokeWidth="6">
+  <rect x="-56" y="-141" width="112" height="140" rx="14" fill="#fff6dc"/>
+  <rect x="-47" y="-132" width="94" height="122" rx="9" stroke="none" fill="#ffdb42"/>
+  <text x="0" y="-43" textAnchor="middle" fill="#78ffdc" stroke="#24132e" paintOrder="stroke" style={{font:'bold 98px sans-serif'}}>?</text>
+ </g>
+}
 function AnswerCards(){
  return <g className="answerCards">
   {['#673abb','#bf2867','#166889','#186957'].map((color,i)=>
@@ -133,7 +140,7 @@ export const Puppet=memo(function Puppet({deal}){
     <path d="M167 219V303M105 228L141 235M108 245L143 252M183 231L226 225M183 248L218 244" stroke="#cd9468" strokeWidth="5"/>
     <circle cx="207" cy="277" r="12" fill={red}/>
    </g>
-   <g className="grip">{deal?<AnswerCards/>:<Tools/>}</g>
+   <g className="grip">{deal==='question'?<QuestionCard/>:deal?<AnswerCards/>:<Tools/>}</g>
    <Hand side="left"/><Hand side="right"/>
    <g className="jolt" stroke={gold} strokeWidth="9"><path d="M46 69L18 52M44 91L7 96M65 45L61 21M294 36L318 14M303 61L341 57"/></g>
   </g>

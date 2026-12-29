@@ -40,6 +40,17 @@ function cue(s){
 }
 export function Host({s,voice,hold=false}){
  const last=useRef('')
+ const [finished,finish]=useState(null)
+ const remaining=useRef(2500)
+ useEffect(()=>{
+  if(!finished||finished!==s.turn||s.stage!=='show'||hold||s.paused)return
+  const start=performance.now()
+  const timer=setTimeout(()=>voice.winnerDone?.(finished),remaining.current)
+  return ()=>{
+   clearTimeout(timer)
+   remaining.current=Math.max(0,remaining.current-(performance.now()-start))
+  }
+ },[finished,s.turn,s.stage,hold,s.paused])
  useEffect(()=>()=>voice.stop(),[])
  useEffect(()=>{voice.pause(!!(hold||s.paused))},[hold,s.paused])
  useEffect(()=>{
@@ -49,6 +60,9 @@ export function Host({s,voice,hold=false}){
   if(!voice.enabled||s.paused||hold||last.current===s.turn)return
   last.current=s.turn
   const result=voice.speak([cue(s)],publicLines(s),false,s)
+  if(s.stage==='show')Promise.resolve(result).then(status=>{
+   if(status==='winner-ended'){remaining.current=2500;finish(s.turn)}
+  }).catch(()=>{})
   if(s.speechPending)Promise.resolve(result).catch(()=>{}).finally(()=>voice.questionDone?.(s.turn))
  },[s.turn,voice.enabled,hold,s.paused,s.speed,s.speechPending])
  return null

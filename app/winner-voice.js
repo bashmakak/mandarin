@@ -106,6 +106,8 @@ export function createWinnerVoice(makeEngine=createFrost){
     h.last.current=playLine(c,buffer,remaining,speed,'grandpa',h.mouth,resolve)
     remember(key)
    })
+   // stop() fires onended too, but invalidates the playback token first.
+   if(h.live()&&!h.paused())return 'winner-ended'
   }catch{/* No browser TTS, no alternate voice, and no retry of player text. */}
   finally{
    clearTimeout(timer)

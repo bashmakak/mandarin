@@ -1,8 +1,8 @@
-import {useEffect,useRef} from 'react'
+import {useEffect,useRef,useState,useLayoutEffect} from 'react'
 import {Performer,Footlights} from './ded.jsx'
 
 // The deal never receives answer text or the correct index.
-export function DealArt({voice,paused=false,pace=1}){
+export function DealArt({voice,paused=false,pace=1,question=false}){
  return <svg className="dealArt" viewBox="-20 -12 545 457" aria-hidden="true">
   <Footlights/>
   <ellipse cx="361" cy="409" rx="131" ry="17" fill="#211239" opacity=".45"/>
@@ -10,7 +10,7 @@ export function DealArt({voice,paused=false,pace=1}){
    <path d="M259 251Q269 218 344 219Q423 212 439 253L422 300H264Z" fill="#ff6372"/>
    <ellipse cx="351" cy="257" rx="86" ry="24" fill="#591346"/>
   </g>
-  <Performer pose="deal" voice={voice} paused={paused} pace={pace}/>
+  <Performer question={question} pose="deal" voice={voice} paused={paused} pace={pace}/>
   <g stroke="#211330" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round">
    <path d="M286 291Q221 311 225 379Q225 419 288 416Q360 426 426 415Q506 419 477 345Q460 307 407 292Z" fill="#f43154"/>
    <path d="M226 365Q249 409 365 398Q462 388 432 306Q507 349 471 400Q449 425 294 415Q223 418 226 365" fill="#b91850" stroke="none"/>
@@ -58,5 +58,25 @@ export function DealClock({mouth,paused}){
    <circle ref={ring} cx="24" cy="24" r="22" fill="none" stroke="#ffdb4a" strokeWidth="3" strokeDasharray="99 40" strokeLinecap="round"/>
    {[10,20,28,16,9].map((h,i)=><path key={i} d={'M'+(12+i*6)+' '+(24-h/2)+'v'+h} stroke="#fff9e9" strokeWidth="3.6" strokeLinecap="round" style={{animationDelay:-i*.18+'s'}}/>)}
   </svg>
+ </div>
+}
+
+// Mounted across turns. A reconnect, a new ballot and a pause are not new rounds.
+export function RoundDeal({s,voice,hold=false}){
+ const previous=useRef(s.idx)
+ const [turn,setTurn]=useState(null)
+ useLayoutEffect(()=>{
+  if(previous.current!==s.idx){
+   previous.current=s.idx
+   if(s.idx>=0&&s.idx<s.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTurn(s.turn)
+  }
+ },[s.idx,s.turn,s.length])
+ if(turn!==s.turn||turn==null)return null
+ const paused=!!(hold||s.paused)
+ return <div className={'roundDeal'+(s.speechPending?' readingQuestion':'')} aria-hidden="true"
+  style={{animationPlayState:paused?'paused':'running'}}
+  onAnimationEnd={e=>{if(e.target===e.currentTarget)setTurn(null)}}>
+  <div><DealArt question voice={voice} paused={paused} pace={1.65}/>
+   <b>Раунд {s.idx+1}</b></div>
  </div>
 }

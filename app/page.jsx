@@ -8,6 +8,7 @@ import {source} from '../lib/memes.js'
 import {isLevelPhotoData} from '../lib/film-storage.js'
 import {OddRound,Address} from './newyear.jsx'
 import {AnswerDeal,DealClock} from './deal.jsx'
+import {RoundDeal} from './deal.jsx'
 import {Cameo} from './ded.jsx'
 import Rehearsal from './rehearsal.jsx'
 import Film from './film.jsx'
@@ -135,20 +136,21 @@ export default function Game(){
  }
  // The audio callback is independent of ordinary UI actions and checks the
  // exact room, turn and screen key before each retry.
- async function releaseQuestion(turn){
+ async function releaseSpeech(turn,winner=false){
   const auth=keys.current
   for(let i=0;i<3;i++){
    const current=ref.current
-   if(!auth||auth!==keys.current||!current?.screen||current.turn!==turn||!current.speechPending)return
+   if(!auth||auth!==keys.current||!current?.screen||current.turn!==turn||(winner?(current.stage!=='show'||current.paused):!current.speechPending))return
    try{
-    const v=await api({...auth,action:'speechReady',turn})
+    const v=await api({...auth,action:winner?'skip':'speechReady',turn})
     if(auth!==keys.current)return
     if(!v.error){update(v,auth);return}
    }catch{}
    await new Promise(resolve=>setTimeout(resolve,300))
   }
  }
- music.voice.questionDone=releaseQuestion
+ music.voice.questionDone=releaseSpeech
+ music.voice.winnerDone=turn=>releaseSpeech(turn,true)
  async function perform(action,data={}){
   if(busy)return
   if(s?.screen&&!s.paused)music.voice.unlock()
@@ -289,6 +291,7 @@ export default function Game(){
  <p>{s.host?'Ты первый в комнате. Выбирай режим и длину и запускай!':'Ждём старта. Первый игрок — '+s.players[0].name}</p>
  <Lineup s={s}/>{s.host?<>{settings()}{begin}</>:<b>{s.levelTitle||modes[s.mode]} · {roundCount(s.length)} · {s.players.length} из 12 игроков</b>}
  <button className="showlink" onClick={()=>pop('link')}>Позвать друзей</button></main>)}
+ {playing&&<RoundDeal s={s} voice={tv?music.voice:null}/> }
  {playing&&<Round auth={keys.current} voice={tv?music.voice:null} s={s} busy={busy} send={value=>perform('send',{value})} key={s.turn}/>}
  {s?.stage==='final'&&<main className="final"><Cameo s={s} voice={tv?music.voice:null} spot="champion"/><div className="podium">{s.players.filter(p=>p.points===Math.max(...s.players.map(x=>x.points))).map(p=><Face n={p.icon} key={p.id}/>)}</div>
  <h1>{s.players.filter(p=>p.points===Math.max(...s.players.map(x=>x.points))).length>1?'Делим золото!':'Победитель — '+s.players.slice().sort((a,b)=>b.points-a.points)[0].name+'!'}</h1><Highlights s={s} auth={keys.current}/>{tv&&<Host s={s} voice={music.voice}/>}<Ranking s={s}/>{s.host?<>{s.canReplay&&<button className="roundselect" onClick={()=>perform('replay')}>Повторить обращение</button>}<button className="primary" onClick={()=>perform('again')}>Ещё партия</button></>:<p>Сделай скрин на память!</p>}</main>}

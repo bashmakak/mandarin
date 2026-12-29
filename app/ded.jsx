@@ -8,7 +8,7 @@ export function Performer(props){
  const node=useRef(null),latest=useRef(props)
  useLayoutEffect(()=>{latest.current=props})
  useLayoutEffect(()=>rig(node.current,latest),[])
- return <g className="winterActor" ref={node}><Puppet deal={props.pose==='deal'}/></g>
+ return <g className="winterActor" ref={node}><Puppet deal={props.question?'question':props.pose==='deal'}/></g>
 }
 
 export function Footlights(){

@@ -3,6 +3,7 @@ import {useEffect,useState,useRef} from 'react'
 import {RefreshCw,Pause,Play,LogOut,SkipForward,List,X} from 'lucide-react'
 import {practice} from '../lib/practice.js'
 import {Host,Modes,VoiceTest,Highlights} from './show.jsx'
+import {RoundDeal} from './deal.jsx'
 import {Cameo} from './ded.jsx'
 import {Prop} from './props.jsx'
 import {Face} from './cast.jsx'
@@ -15,6 +16,10 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  music.voice.questionDone=turn=>{
   const current=model.current.state()
   if(current.turn===turn&&current.speechPending)cmd('speechReady',turn)
+ }
+ music.voice.winnerDone=turn=>{
+  const current=model.current.state()
+  if(current.turn===turn&&current.stage==='show'&&!current.paused)cmd('skip')
  }
  const running=started&&!panel&&!v.paused&&v.stage!=='final'
  function cmd(action,data){
@@ -75,6 +80,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  <button onClick={()=>cmd('refresh','prompt')}><RefreshCw size={17}/>{v.kind==='odd'?'Другая пара':v.opts?'Другой вопрос':'Другое задание'}</button>
  </div>}
  {!v.arena&&v.stage==='show'&&v.players.some(p=>p.gain>0)&&<Confetti key={'confetti'+v.turn}/>}
+ <RoundDeal s={v} voice={music.voice} hold={!!panel}/>
  <Round voice={music.voice} hold={panel&&panel!=='music'} key={v.turn} s={v} busy={false} send={value=>cmd('send',value)}/>
  {error&&<div className="toast" role="alert">{error}</div>}
  </>}

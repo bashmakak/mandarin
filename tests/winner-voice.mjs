@@ -20,3 +20,19 @@ test('no text is selected when votes are tied, absent, solo or non-text',()=>{
   [{data:'data:image/jpeg;base64,abc',votes:3},{data:'y',votes:1}]
  ])assert.equal(winnerLine({...round,pool}),null)
 })
+
+import {createWinnerVoice} from '../app/winner-voice.js'
+test('only natural completion of a live winning line signals the next turn',async()=>{
+ const buffer={duration:1,sampleRate:22050,getChannelData:()=>new Float32Array(1)}
+ const engine=createWinnerVoice(()=>({warm(){},dispose(){},prepare:()=>buffer}))
+ const noop=()=>{}
+ for(const mode of ['play','stop','failed']){
+  let live=true
+  const c={currentTime:0,state:mode==='failed'?'suspended':'running',createBufferSource:()=>({
+   connect:noop,playbackRate:{},start(){queueMicrotask(()=>{live=mode!=='stop';this.onended()})}
+  })}
+  const result=await engine.read(winnerLine(round),{...round,turn:mode,due:16000,server:0},
+   {unlock:noop,live:()=>live,context:()=>c,paused:()=>false,mark:noop,duck:noop,last:{},mouth:{}})
+  assert.equal(result,mode==='play'?'winner-ended':undefined)
+ }
+})

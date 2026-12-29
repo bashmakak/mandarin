@@ -96,7 +96,7 @@ export function rig(root,params){
     rx=257+84*reach+11*shake+18*pull;ry=208+104*reach-122*pull-22*high+6*show
     ra=4-9*dip+6*pull+4*show;lx=72+28*dip;ly=246-25*pull;la=-18+12*dip
     for(const [i,card] of backs.entries()){
-     const spread=(i-1.5)*(31*fan+3*high)
+     const spread=backs.length===1?0:(i-1.5)*(31*fan+3*high)
      card.style.display=t<.69?'none':''
      transform(card,turn(spread)+move(0,89*(1-ramp(t,.69,1.04))))
     }
