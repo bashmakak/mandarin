@@ -4,6 +4,7 @@ import {newPrompt,promptAudio} from './prompt-audio.js'
 import {useEffect,useRef,useState} from 'react'
 import {lines,santaLines} from '../lib/lines.js'
 import {createFrost,playLine} from './frost.js'
+import {createWinnerVoice,winnerLine} from './winner-voice.js'
 import {clean,questionPhrase,questionCue,lookupQuestion,saveQuestion,wavFromBuffer} from './question-voice.js'
 export const narrators=[{id:'grandpa',title:'Дедушка',style:'Короткие реплики'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
 const effects=new Set(['roll','boing','rim'])
@@ -11,7 +12,8 @@ function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 export function useVoice(music){
  const director=useRef(null),spoken=useRef(new Set()),preparing=useRef(new Map())
  if(!director.current)director.current=createDirector()
- const mouth=useRef(null),frost=useRef(null)
+ const mouth=useRef(null),frost=useRef(null),winner=useRef(null)
+ if(!winner.current)winner.current=createWinnerVoice()
  const ctx=useRef(null),seq=useRef(0),last=useRef(null),talking=useRef(false),paused=useRef(false)
  const [sampleState,status]=useState('')
  const [reading,mark]=useState(null)
@@ -23,7 +25,7 @@ export function useVoice(music){
    setNames(localStorage.getItem('readRepliesOnce')==='1')
    const id=localStorage.getItem('narratorV2');if(narrators.some(v=>v.id===id))pick(id)
   }catch{}
-  return ()=>{stop();frost.current?.dispose();frost.current=null;ctx.current?.close();ctx.current=null}
+  return ()=>{stop();winner.current?.dispose();frost.current?.dispose();frost.current=null;ctx.current?.close();ctx.current=null}
  },[])
  function duck(on){talking.current=on;music.current?.duck(on)}
  function unlock(){
@@ -34,6 +36,7 @@ export function useVoice(music){
   }catch{fail('Озвучка недоступна в этом браузере')}
  }
  function stop(){
+  winner.current?.cancelPrime()
   mouth.current=null
   seq.current++;mark(null);status('')
   if(last.current){last.current.stop();last.current=null}
@@ -46,6 +49,11 @@ export function useVoice(music){
   const question=questionPhrase(round)
   if(question)return readQuestion(question,round,false)
   const short=actor==='grandpa'
+  if(short&&!sample){
+   if(['vote','reveal'].includes(round.stage)&&(round.screen||round.practice)){unlock();winner.current.prime(round,ctx.current)}
+   const line=winnerLine(round),token=seq.current
+   if(line)return winner.current.read(line,round,{unlock,context:()=>ctx.current,live:()=>token===seq.current,paused:()=>paused.current,last,mouth,duck,mark})
+  }
   if(short){
    const take=sample?11:director.current(round)
    if(take==null)return
@@ -120,11 +128,12 @@ export function useVoice(music){
   }catch{if(token===seq.current)fail('Не загрузился голос. Нажми «Прослушать» ещё раз.')}
   finally{if(token===seq.current){mark(null);previewing(false);duck(false)}}
  }
- async function questionBuffer(text){
+ async function questionBuffer(text,exactOnly=false){
   const c=ctx.current
   if(!c)return null
   const cached=await lookupQuestion(text)
   if(cached){try{return await c.decodeAudioData(await cached.arrayBuffer())}catch{}}
+  if(exactOnly)return null
   const cue=questionCue(text)
   if(cue){try{const bytes=await promptAudio(cue,text);if(bytes)return await c.decodeAudioData(bytes)}catch{}}
   return prepareAddress(text)
@@ -138,11 +147,12 @@ export function useVoice(music){
   const job=(async()=>{
    try{
     if(await lookupQuestion(text))return true
-    const buffer=await Promise.race([questionBuffer(text),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),65000)})])
-    if(!buffer)return false
-    await saveQuestion(text,wavFromBuffer(buffer))
+    fail('')
+    const buffer=await Promise.race([winner.current.prepare(ctx.current,text),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),65000)})])
+    if(!buffer)throw Error('Дед №3 не загрузился. Проверь интернет и повтори запись.')
+    if(!await saveQuestion(text,wavFromBuffer(buffer)))throw Error('Не удалось сохранить запись на устройстве.')
     return true
-   }catch{return false}
+   }catch(e){fail(e.message||'Не удалось записать вопрос.');return false}
    finally{clearTimeout(timer);preparing.current.delete(text)}
   })()
   preparing.current.set(text,job)
@@ -165,17 +175,18 @@ export function useVoice(music){
   previewing(sample);duck(true);fail('')
   if(sample)status('Готовлю голос…')
   try{
-   const buffer=await Promise.race([questionBuffer(text),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),Math.max(0,Math.min(sample?8000:5500,(end-c.currentTime-1)*1000)))})])
+   const exactOnly=sample||!!round.levelTitle
+   const buffer=await Promise.race([questionBuffer(text,exactOnly),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),Math.max(0,Math.min(sample?8000:5500,(end-c.currentTime-1)*1000)))})])
    if(token!==seq.current)return
    if(end-c.currentTime<.5)return
    if(buffer&&c.state==='running'){
     markSpoken()
     if(sample)status('Читаю вопрос…')
     await new Promise(resolve=>{last.current=playLine(c,buffer,Math.min(buffer.duration,end-c.currentTime),speed,actor,mouth,resolve)})
-   }else{
+   }else if(!exactOnly){
     const ok=await systemVoice(text,speed,token,markSpoken)
     if(!ok&&token===seq.current)fail('Не удалось озвучить вопрос. Проверь русский голос и разрешение звука.')
-   }
+   }else if(token===seq.current)fail('Нет готовой записи Деда №3. Вопрос остаётся на экране.')
   }catch{if(token===seq.current)fail('Не удалось озвучить вопрос.')}
   finally{clearTimeout(timer);if(token===seq.current){last.current=null;mouth.current=null;previewing(false);duck(false)}}
  }
@@ -192,6 +203,11 @@ export function useVoice(music){
  function select(id){
   if(id===actor||!narrators.some(n=>n.id===id))return
   stop();pick(id);save('narratorV2',id)
+ }
+ function prepareWinner(){
+  if(!enabled||actor!=='grandpa')return
+  if(!ctx.current)unlock()
+  winner.current.warm(ctx.current)
  }
  function prepareAddress(text){
   if(!enabled)return
@@ -277,7 +293,7 @@ export function useVoice(music){
   }
   return ()=>bells.forEach(b=>b.stop())
  }
- return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,prepareQuestion,previewQuestion,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
+ return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,prepareWinner,prepareQuestion,previewQuestion,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
   lines:actor==='santa'?santaLines:lines,
   title:narrators.find(n=>n.id===actor).title,
   tryLine(text){if(preview)stop();else speak([],text,true)},

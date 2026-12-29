@@ -15,19 +15,19 @@ export function VoiceStudio({level,round,voice,auto,setAuto}){
  async function prepare(all=false){
   if(working||!phrase)return
   const token=++life.current
-  cancel.current=false;work(true);setState('Готовлю озвучку…')
+  cancel.current=false;work(true);setState('Готовлю голос Деда №3…')
   const requested=all?[...new Set(level.rounds.map(editorPhrase).filter(Boolean))]:[phrase]
   let count=0
   for(const text of requested){
    if(cancel.current||token!==life.current)break
-   if(await voice.prepareQuestion(text))count++
+   if(await voice.prepareQuestion(text))count++;else{setAuto(false);break}
    if(token===life.current)setState('Готово '+count+' из '+requested.length)
   }
   if(token!==life.current)return
   const blob=await lookupQuestion(phrase)
   if(token!==life.current)return
   ready(!!blob);work(false)
-  setState(cancel.current?'Подготовка остановлена.':count===requested.length?'Запись готова.':'Не удалось сохранить часть записей. Можно прослушать вопрос.')
+  setState(cancel.current?'Подготовка остановлена.':count===requested.length?'Запись готова.':'Не удалось сохранить часть записей. Повтори запись.')
  }
  useEffect(()=>{
   if(!auto||!phrase||stored||working)return
@@ -35,10 +35,10 @@ export function VoiceStudio({level,round,voice,auto,setAuto}){
   return ()=>clearTimeout(timer)
  },[auto,phrase,stored])
  return <div className="lvVoice">
-  <div className="lvQuestionHead"><b><Mic size={17}/> Озвучка вопроса</b>{stored&&<small>Запись готова</small>}</div>
+  <div className="lvQuestionHead"><b><Mic size={17}/> Озвучка вопроса · Дед №3</b>{stored&&<small>Запись готова</small>}</div>
   {!phrase?<small>{round.kind==='artist'?'Секретное задание не озвучивается.':round.text.includes('@')?'Имя игрока подставится во время игры.':'Напиши вопрос выше.'}</small>:<>
    <div className="lvBar">
-    <button className="lvSoft" disabled={!voice.enabled} onClick={()=>voice.preview?voice.stop():voice.previewQuestion(phrase)}>{voice.preview?<Square/>:<Play/>}{voice.preview?'Стоп':'Прослушать вопрос'}</button>
+    <button className="lvSoft" disabled={!voice.enabled||!stored} onClick={()=>voice.preview?voice.stop():voice.previewQuestion(phrase)}>{voice.preview?<Square/>:<Play/>}{voice.preview?'Стоп':'Прослушать вопрос'}</button>
     <button className="lvSoft" disabled={working||stored} onClick={()=>prepare()}>Озвучить вопрос</button>
     {working?<button className="lvSoft" onClick={()=>{cancel.current=true;setAuto(false)}}>Остановить очередь</button>:<button className="lvSoft" onClick={()=>prepare(true)}>Озвучить всё</button>}
    </div>
@@ -46,7 +46,7 @@ export function VoiceStudio({level,round,voice,auto,setAuto}){
    {state&&<small role="status">{state}</small>}
    {voice.error&&<small role="alert">{voice.error}</small>}
    {!voice.enabled&&<small>Диктор выключен в настройках звука.</small>}
-   <small>{stored?'Запись переносится вместе с файлом уровня.':'Используется прежний голосовой движок; новые модели не загружаются.'}</small>
+   <small>{stored?'Запись переносится вместе с файлом уровня.':'Дед №3 работает локально, бесплатно. Старые записи другим голосом нужно обновить.'}</small>
   </>}
  </div>
 }

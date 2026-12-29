@@ -183,8 +183,9 @@ export default function Levels({voice,room,close,launch,test,busy,Round,resume,c
   if(!incoming)return
   const parsed=incoming;setIncoming(null);setPanel(null)
   await importAudio(parsed.audio||[])
-  if(parsed.draft){startEditing(parsed.level);notify('Черновик импортирован.');return}
-  try{const item=commitDraft(localStorage,draftRecord(parsed.level));reload();notify('Уровень «'+item.level.title+'» импортирован.')}
+  const oldVoice=parsed.audio?.some(([, ,voice])=>!voice)?' Старые записи другим голосом нужно переозвучить.':''
+  if(parsed.draft){startEditing(parsed.level);notify('Черновик импортирован.'+oldVoice);return}
+  try{const item=commitDraft(localStorage,draftRecord(parsed.level));reload();notify('Уровень «'+item.level.title+'» импортирован.'+oldVoice)}
   catch(e){startEditing(parsed.level);fail('Не удалось сохранить импорт. Скачай резервную копию.')}
  }
  function remove(item){
