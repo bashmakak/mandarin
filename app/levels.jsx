@@ -10,6 +10,7 @@ import {Scene,LevelCards} from './cast.jsx'
 import {Prop} from './props.jsx'
 import {isLevelPhotoData,checkLevelPhoto,maxLevelPhotoChars,maxLevelRequest} from '../lib/film-storage.js'
 import {shrinkPhoto} from './photo-file.js'
+import {disconnectIvan} from './ivan-voice.js'
 import {VoiceStudio} from './voice-studio.jsx'
 import {exportAudio,unpackAudio,importAudio} from './question-voice.js'
 
@@ -70,6 +71,7 @@ function Preview({round,Round,idx,length,final,isOpen,onClose,onTest,testDisable
 }
 export default function Levels({voice,room,close,launch,test,busy,Round,resume,consumeResume}){
  const [autoVoice,setAutoVoice]=useState(false)
+ useEffect(()=>()=>disconnectIvan(),[])
  const [library,setLibrary]=useState({saved:[],drafts:[]}),[record,setRecord]=useState(null),[notice,notify]=useState(''),[error,fail]=useState(''),[persisted,setPersisted]=useState(true)
  const [panel,setPanel]=useState(null),[kind,setKind]=useState('joke'),[query,setQuery]=useState(''),[photo,setPhoto]=useState(''),[bulk,setBulk]=useState(''),[bulkPreview,setBulkPreview]=useState(null),[incoming,setIncoming]=useState(null),[bankSelected,setBankSelected]=useState([]),[photoLoading,setPhotoLoading]=useState(false)
  const [position,setPosition]=useState(null),[undo,setUndo]=useState(null),[players,setPlayers]=useState(5),[previewOpen,setPreviewOpen]=useState(false),[roundsOpen,setRoundsOpen]=useState(false),[showCheck,setShowCheck]=useState(false),[confirm,ask]=useState(null)
@@ -183,8 +185,9 @@ export default function Levels({voice,room,close,launch,test,busy,Round,resume,c
   if(!incoming)return
   const parsed=incoming;setIncoming(null);setPanel(null)
   await importAudio(parsed.audio||[])
-  if(parsed.draft){startEditing(parsed.level);notify('Черновик импортирован.');return}
-  try{const item=commitDraft(localStorage,draftRecord(parsed.level));reload();notify('Уровень «'+item.level.title+'» импортирован.')}
+  const oldVoice=parsed.audio?.some(([, ,voice])=>!voice)?' Старые записи другим голосом нужно переозвучить.':''
+  if(parsed.draft){startEditing(parsed.level);notify('Черновик импортирован.'+oldVoice);return}
+  try{const item=commitDraft(localStorage,draftRecord(parsed.level));reload();notify('Уровень «'+item.level.title+'» импортирован.'+oldVoice)}
   catch(e){startEditing(parsed.level);fail('Не удалось сохранить импорт. Скачай резервную копию.')}
  }
  function remove(item){

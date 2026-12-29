@@ -1,11 +1,12 @@
 // Fixed questions may be prepared in the editor; player answers and secret
-// tasks never enter this store. The existing lightweight voice/recordings are
-// used; no additional model downloads or network synthesis are introduced.
+// tasks never enter this store. Legacy Denis/Ded3 caches are left untouched;
+// only audio explicitly tagged Ivan Ivanovich is used for custom levels.
+import {ivanVoice} from './ivan-voice.js'
 import {cues} from '../lib/cues.js'
 export const clean=text=>String(text||'').replace(/\s+/g,' ').trim()
 export function editorPhrase(r){
  const text=clean(r?.text)
- return r?.kind!=='artist'&&text.length<=150&&/[\p{L}\p{N}]/u.test(text)&&(!text.includes('@')||['quiz','puzzle'].includes(r.kind))?text:''
+ return r?.kind!=='artist'&&text.length<=150&&/[\p{L}\p{N}]/u.test(text)&&!text.includes('@')?text:''
 }
 export function questionPhrase(s){
  if(!(s.screen||s.practice)||s.stage!=='task'||s.film||['odd','artist'].includes(s.kind)||s.paused||!s.turn||s.speed>2)return ''
@@ -18,7 +19,7 @@ let database
 function db(){
  if(!database)database=new Promise((resolve,reject)=>{
   try{
-   const r=indexedDB.open('mandarin-ded3-v1',1)
+   const r=indexedDB.open('mandarin-ivan-ivanovich-v1',1)
    r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('wav'))r.result.createObjectStore('wav')}
    r.onsuccess=()=>resolve(r.result)
    r.onerror=()=>reject(r.error)
@@ -42,11 +43,10 @@ export async function lookupQuestion(text){
  return null
 }
 export async function saveQuestion(text,blob){
- remember(text,blob)
  try{
   const d=await db();if(!d)return false
   await new Promise((ok,no)=>{const t=d.transaction('wav','readwrite');t.objectStore('wav').put(blob,text);t.oncomplete=ok;t.onabort=()=>no(t.error);t.onerror=()=>no(t.error)})
-  return true
+  remember(text,blob);return true
  }catch{return false}
 }
 export function wavFromBuffer(buffer){
@@ -66,7 +66,7 @@ export async function exportAudio(rounds){
   const text=editorPhrase(r),blob=await lookupQuestion(text)
   if(!blob)continue
   const data=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=no;reader.readAsDataURL(blob)})
-  out.push({index,text,wav:data})
+  out.push({index,text,voice:ivanVoice,wav:data})
  }
  return out
 }
@@ -74,16 +74,16 @@ export function unpackAudio(rounds,audio){
  if(!Array.isArray(audio)||audio.length>rounds.length)return []
  const out=[],seen=new Set()
  for(const rec of audio){
-  const {index,text,wav}=rec||{},key=editorPhrase(rounds[index])
+  const {index,text,wav,voice}=rec||{},key=editorPhrase(rounds[index])
   if(!Number.isInteger(index)||!key||seen.has(index)||(text!==undefined&&text!==key)||typeof wav!=='string'||wav.length>1600000)continue
   try{
    const s=atob(wav)
    if(s.length<1000||s.length%2||s.slice(0,4)!=='RIFF'||s.slice(8,16)!=='WAVEfmt '||s.slice(36,40)!=='data')continue
    const bytes=Uint8Array.from(s,c=>c.charCodeAt(0)),v=new DataView(bytes.buffer)
    if(v.getUint32(4,true)!==s.length-8||v.getUint32(16,true)!==16||v.getUint32(20,true)!==65537||v.getUint32(24,true)!==24000||v.getUint32(28,true)!==48000||v.getUint32(32,true)!==1048578||v.getUint32(40,true)!==s.length-44)continue
-   seen.add(index);out.push([key,new Blob([bytes],{type:'audio/wav'})])
+   seen.add(index);out.push([key,new Blob([bytes],{type:'audio/wav'}),voice===ivanVoice&&text===key?ivanVoice:null])
   }catch{}
  }
  return out
 }
-export async function importAudio(entries){for(const [text,blob] of entries)if(!await lookupQuestion(text))await saveQuestion(text,blob)}
+export async function importAudio(entries){for(const [text,blob,voice] of entries)if(voice===ivanVoice&&!await lookupQuestion(text))await saveQuestion(text,blob)}
