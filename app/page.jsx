@@ -7,6 +7,7 @@ import {modes} from '../lib/game.js'
 import {source} from '../lib/memes.js'
 import {isLevelPhotoData} from '../lib/film-storage.js'
 import {OddRound,Address} from './newyear.jsx'
+import {AnswerDeal,DealClock} from './deal.jsx'
 import {Cameo} from './ded.jsx'
 import Rehearsal from './rehearsal.jsx'
 import Film from './film.jsx'
@@ -39,9 +40,10 @@ function Lineup({s,kick}){
  {s.screen&&<button className="kick" aria-label={'Убрать '+p.name} onClick={()=>kick(p)}><X size={17}/></button>}</div>)}
  {s.screen&&Array.from({length:Math.max(0,6-s.players.length)},(_,i)=><div key={i} className="empty">?</div>)}</div>
 }
-function Timer({s,off}){
+function Timer({s,off,voice,hold}){
  const [time,set]=useState(Date.now())
  useEffect(()=>{let id=setInterval(()=>set(Date.now()),200);return ()=>clearInterval(id)},[])
+ if(s.speechPending&&s.opts)return <DealClock mouth={voice?.mouth} paused={s.paused||hold}/>
  let ms=s.speechPending?s.duration*1000:s.paused?s.left:s.practice?s.due-s.server:s.due-time-off.current,seconds=Math.ceil(Math.max(0,Math.min(s.duration*1000,ms))/1000)
  return <><div className={'timer '+(seconds<=7&&!s.speechPending?'urgent':'')} title={s.speechPending?'Дед читает вопрос':undefined} aria-label={s.speechPending?'Таймер начнётся после озвучки':undefined}>{s.paused?'II':seconds}</div><div className="strip"><i style={{width:Math.min(100,100*seconds/s.duration)+'%'}}/></div></>
 }
@@ -61,6 +63,7 @@ function StandardRound({s,send,busy,voice,hold,auth}){
  const {stage:st,kind,screen:tv,drawing:draw}=s,show=st==='show',vote=st==='vote',caption=st==='caption',bet=st==='bet',portrait=kind==='portrait',chain=kind==='chain'
  const player=id=>s.players.find(p=>p.id===id),art=player(s.artist),mine=player(s.id)
  const count=s.players.filter(p=>p.ready).length,total=s.players.filter(p=>p.expected).length
+ const dealing=!!s.opts&&s.speechPending
  const can=!s.sent&&!tv&&!busy&&s.eligible
  const controls=bet?[0,25,50,100].map(n=>[n?n+'% · '+Math.floor((mine?.points||0)*n/100)+' очк.':'Без ставки',n]):st==='guess'?s.players.map(p=>[p.name,p.id]):null
  let title=art&&!s.pic&&!show&&!s.eligible?art.name+' рисует втайне от всех':caption?(s.eligible?'Придумай подпись к рисунку':'Как подписать этот шедевр?'):vote&&art?'Чья подпись смешнее?':s.question
@@ -97,7 +100,7 @@ function StandardRound({s,send,busy,voice,hold,auth}){
  {s.pic&&<div className={'bigpic '+(vote||show?'thumb':'')}><Pic data={s.pic}/></div>}
  {split&&<span className="part">Работы {part*6+1}–{Math.min(s.pool.length,part*6+6)} из {s.pool.length}</span>}
  {show&&art&&s.pic&&<p>Художник — {art.name} · +200</p>}
- {s.opts&&<div className="opts">{s.opts.map((v,i)=><button key={i} className={(show&&i===s.correct?'correct ':'')+(s.mine===i?'picked ':'')+(show&&s.mine===i&&i!==s.correct?'wrong':'')} disabled={!can||show} onClick={()=>send(i)}><b>{'АБВГ'[i]}</b>{v}{show&&i===s.correct&&<Check/>}</button>)}</div>}
+ {dealing?<AnswerDeal voice={voice} paused={s.paused||hold} pace={s.speed}/>:s.opts&&<div className={show?'opts':'opts dealt'}>{s.opts.map((v,i)=><button key={i} className={(show&&i===s.correct?'correct ':'')+(s.mine===i?'picked ':'')+(show&&s.mine===i&&i!==s.correct?'wrong':'')} disabled={!can||show} onClick={()=>send(i)}><b>{'АБВГ'[i]}</b>{v}{show&&i===s.correct&&<Check/>}</button>)}</div>}
  {poolVisible&&s.pool.length>0&&<div className={'pool '+(kind==='draw'||portrait?'pics ':'')+(s.photo?'memes ':'')+(s.pool.length<=4?'few':'')}>{(split?s.pool.slice(6*part,6*part+6):s.pool).map((a,i)=><button key={a.num} data-reading={voice?.reading===a.num||undefined} disabled={!vote||!can||a.mine} className={(vote&&a.mine?'ours ':'')+(vote&&(ballot?choice:s.mine)===a.num?'picked ':'')+(show&&a.votes&&a.votes===s.pool[0].votes?'winner':'')} onClick={()=>ballot?choose(a.num):send(a.num)}>
  <b>{a.num+1}</b>{s.photo?<Meme id={s.photo} caption={a.data} image={photoImage}/>:typeof a.data==='string'?<span>{a.data}</span>:<Pic data={a.data}/>}
  {a.mine&&vote&&<small>Твоя работа</small>}{show&&<small className="unmask" style={{animationDelay:i*.32+'s'}}>{player(a.author)?.name}{!portrait?' · ♥ '+a.votes:''}</small>}</button>)}</div>}
@@ -106,7 +109,7 @@ function StandardRound({s,send,busy,voice,hold,auth}){
  {!tv&&!show&&!vote&&!controls&&s.eligible&&!s.sent&&!s.opts&&(draw?<Sketch send={send} busy={busy} turn={s.turn}/>:<form className="answer" onSubmit={e=>{e.preventDefault();if(value.trim())send(value)}}><textarea autoFocus={!s.practice} maxLength={96} placeholder={caption?'Твоя подпись':kind==='dub'?'Что он скажет?':hint} value={value} onChange={e=>write(e.target.value)}/><small>{value.length} / 96</small><button className="primary" disabled={busy||!value.trim()}>Отправить</button></form>)}
  {!tv&&!show&&s.sent&&<div className="accepted"><Check/>{bet?'Ставка принята':vote?'Голос принят':draw?'Рисунок принят':'Ответ принят'}{!controls&&!vote&&typeof s.mine==='string'&&<p>{s.mine}</p>}</div>}
  {!tv&&!show&&!s.eligible&&art&&<p>{caption?'Ты художник. Сейчас твои друзья придумывают подписи.':'Дождись рисунка и придумай к нему подпись'}</p>}
- {!show&&<div className="readyline"><span>{vote?'Голосов':'Готово'} · {count} / {total}</span>{(tv||s.practice)&&!vote&&s.players.filter(p=>p.expected).map(p=><Face key={p.id} cls={p.ready?'':'pending'} n={p.icon}/>)}</div>}
+ {!show&&!dealing&&<div className="readyline"><span>{vote?'Голосов':'Готово'} · {count} / {total}</span>{(tv||s.practice)&&!vote&&s.players.filter(p=>p.expected).map(p=><Face key={p.id} cls={p.ready?'':'pending'} n={p.icon}/>)}</div>}
  {voice&&<Host s={s} voice={voice} hold={hold}/>}
  {show&&<>{mine&&<p className="mine">{mine.gain?(mine.gain>0?'+':'')+mine.gain+' за раунд · ':''}У тебя {mine.points} очков</p>}</>}
  </section>
@@ -252,7 +255,7 @@ export default function Game(){
  <div className="left">{s||mode!=='home'?<button className="circle" aria-label="Выйти" onClick={back}><LogOut size={21}/></button>:null}
  {s?<strong className="headercode">{s.code}</strong>:<span className="topline">НОВОГОДНЯЯ ИГРА</span>}</div>
  {playing&&!s.arena&&!['air','standings'].includes(s.stage)&&<Cameo s={s} voice={tv?music.voice:null} key={'host-'+ s.turn}/>}
- {playing&&!selecting&&<Timer s={s} off={off} key={s.turn}/>}
+ {playing&&!selecting&&<Timer s={s} voice={tv?music.voice:null} off={off} key={s.turn}/>}
  <div className="right">
  {playing&&!selecting&&s.host&&<button className="circle" aria-label={s.paused?'Продолжить':'Пауза'} onClick={()=>perform('pause')}>{s.paused?<Play/>:<Pause/>}</button>}
  {playing&&(tv||selecting&&s.host)&&!s.paused&&<button className="circle" aria-label={selecting?'Продолжить без остальных фото':'Пропустить этап'} onClick={()=>pop('skip')}><SkipForward/></button>}

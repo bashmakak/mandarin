@@ -101,7 +101,19 @@ function Tools(){
  <g className="tool coin"><circle cy="-66" r="41" fill={gold}/><path d="M0-96L8-74 32-74 13-60 20-37 0-52-20-37-13-60-32-74-8-74Z" fill="#fb714c" strokeWidth="4"/></g>
  </>
 }
-export const Puppet=memo(function Puppet(){
+function AnswerCards(){
+ return <g className="answerCards">
+  {['#673abb','#bf2867','#166889','#186957'].map((color,i)=>
+   <g key={color} className="answerBack">
+    <rect x="-32" y="-140" width="64" height="136" rx="11" fill="#fff6dc" strokeWidth="5.5"/>
+    <rect x="-25" y="-133" width="50" height="122" rx="6" stroke="none" fill={color}/>
+    <text x="0" y="-96" textAnchor="middle" fill="#fff9ee" stroke="none" style={{font:'35px Russo'}}>{'АБВГ'[i]}</text>
+    <path d="M0-85L5-73L16-69L5-65L0-53L-5-65L-16-69L-5-73Z" fill="#ffdf51" stroke="none"/>
+   </g>)}
+ </g>
+}
+
+export const Puppet=memo(function Puppet({deal}){
  return <g stroke={ink} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
   <Boot side="left"/><Boot side="right"/>
   <g className="coat">
@@ -121,7 +133,7 @@ export const Puppet=memo(function Puppet(){
     <path d="M167 219V303M105 228L141 235M108 245L143 252M183 231L226 225M183 248L218 244" stroke="#cd9468" strokeWidth="5"/>
     <circle cx="207" cy="277" r="12" fill={red}/>
    </g>
-   <g className="grip"><Tools/></g>
+   <g className="grip">{deal?<AnswerCards/>:<Tools/>}</g>
    <Hand side="left"/><Hand side="right"/>
    <g className="jolt" stroke={gold} strokeWidth="9"><path d="M46 69L18 52M44 91L7 96M65 45L61 21M294 36L318 14M303 61L341 57"/></g>
   </g>

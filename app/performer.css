@@ -44,3 +44,23 @@
  .rehearsal header .circle,.tryMoves .circle{width:43px;height:43px}
 }
 @media(prefers-reduced-motion:reduce){.shell .cameo>svg{animation:none!important}}
+
+/* Only the screen knows the audio duration. Show activity until the shared release. */
+.timer.dealClock{border:0;background:#211148;box-shadow:inset 0 0 0 3px #604694}
+.dealClock svg{width:100%;height:100%}
+.dealClock circle{transform-origin:24px 24px;animation:readingSpin 1.3s linear infinite}
+.dealClock circle.measured{animation:none;transform:rotate(-90deg)}
+.dealClock path{transform-origin:24px 24px;animation:readingWave .72s ease-in-out infinite alternate}
+.dealClock.stopped *{animation-play-state:paused}
+@keyframes readingSpin{to{transform:rotate(360deg)}}
+@keyframes readingWave{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+.answerDeal{width:100%;display:grid;justify-items:center;gap:10px;pointer-events:none}
+.dealArt{display:block;width:100%;overflow:visible}
+.answerDeal .dealArt{width:min(97%,49vh,540px);filter:drop-shadow(0 6px 0 #200e3e55)}
+.answerDeal span{font:clamp(15px,1.45vw,26px)/1.2 Russo;color:#ffdf57;text-wrap:balance}
+.phone .answerDeal .dealArt{width:min(98%,42svh,410px)}
+@media(prefers-reduced-motion:no-preference){
+ .opts.dealt button{animation:answerTurn .22s ease-out}
+}
+@keyframes answerTurn{from{transform:perspective(650px) rotateX(-54deg)}to{transform:perspective(650px) rotateX(0)}}
+@media(prefers-reduced-motion:reduce){.dealClock circle,.dealClock path{animation:none}}

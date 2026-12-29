@@ -47,7 +47,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  <header>
   <div className="left">{iconButton(returnToEditor?'Вернуться к редактору':'Выйти из теста',()=>playing?open('exit'):exit(),<LogOut/>)}<strong className="testlabel">ТЕСТ</strong></div>
   {playing&&!v.arena&&!['air','standings'].includes(v.stage)&&<Cameo s={v} voice={music.voice} hold={!!panel} key={'host-'+ v.turn}/>}
-  {playing&&v.stage!=='upload'&&<Timer s={v} key={v.turn}/>}
+  {playing&&v.stage!=='upload'&&<Timer s={v} voice={music.voice} hold={panel&&panel!=='music'} key={v.turn}/>}
   <div className="right">{playing&&v.stage!=='upload'&&iconButton(v.paused?'Продолжить':'Пауза',()=>cmd('pause'),v.paused?<Play/>:<Pause/>)}
    {music.settings(()=>open('music'))}</div>
  </header>

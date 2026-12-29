@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {ChevronLeft,ChevronRight,Pause,Play,RotateCcw,Volume2,X} from 'lucide-react'
 import {Performer,Footlights} from './ded.jsx'
+import {DealArt} from './deal.jsx'
 import {Scene} from './cast.jsx'
 const acts=[
  ['Приветствие','hello',2.4,'Так, а кто мне сказал, что тут дресс-код?'],
@@ -18,10 +19,12 @@ const acts=[
  ['Никто не угадал','stare',2.5,'Кстати, я тоже не угадал.'],
  ['Награждение','cheer',2.6,'Победителю достаётся право забрать салат вместе с миской.'],
  ['Обращение','letter',3.6,'Дорогие друзья! В этом году я желаю вам только одного.'],
- ['Тост','toast',4,'Чтобы первого января все фотографии остались у нас.']
+ ['Тост','toast',4,'Чтобы первого января все фотографии остались у нас.'],
+ ['Варианты ответов','deal',4,'Какой подарок я достану из мешка, если вы угадаете ответ?']
 ]
 export default function Rehearsal({voice,exit}){
- const [index,show]=useState(0),[auto,setAuto]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ const deal=new URLSearchParams(location.search).get('scene')==='deal'
+ const [index,show]=useState(deal?acts.length-1:0),[auto,setAuto]=useState(()=>!deal&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
  const [title,pose,seconds,line]=acts[index]
  const [take,restart]=useState(0),[error,warn]=useState('')
  function go(i,play=false){
@@ -45,9 +48,9 @@ export default function Rehearsal({voice,exit}){
   <Scene/>
   <header><span>МАНДАРИНОВЫЙ ЗАМЕС</span><button aria-label="К игре" className="circle" onClick={exit}><X/></button></header>
   <main>
-   <div className="snowRing"><svg viewBox="-52 -26 436 472" aria-label="Дед Мороз на сцене" role="img">
+   <div className="snowRing">{pose==='deal'?<DealArt key={take} voice={voice}/>:<svg viewBox="-52 -26 436 472" aria-label="Дед Мороз на сцене" role="img">
     <Footlights/><Performer key={take} pose={pose} voice={voice}/>
-   </svg></div>
+   </svg>}</div>
    <section><b>ДЕД МОРОЗ · {index+1} / {acts.length}</b><h1>{title}</h1>
    <div className="tryMoves"><button className="circle" aria-label="Назад" onClick={()=>go(index-1)}><ChevronLeft/></button>
    <button className="primary" onClick={()=>auto?setAuto(false):go(index,true)}>{auto?<Pause/>:<Play/>}{auto?'Вручную':'Автопоказ'}</button>

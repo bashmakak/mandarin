@@ -75,6 +75,8 @@ export function playLine(c,buffer,seconds,pace,actor,mouth,ended){
   for(let j=i;j<i+600;j+=4)sum+=Math.abs(pcm[j]||0)
   return Math.min(1,sum/11)
  }
+ // Share the playback clock with the quiz indicator. This also follows audio suspension.
+ mouth.current.progress=()=>Math.min(1,Math.max(0,(c.currentTime-start)*rate/buffer.duration))
  source.onended=ended
  source.start()
  return source

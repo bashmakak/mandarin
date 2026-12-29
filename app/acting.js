@@ -14,7 +14,7 @@ const props={mic:'mic',inspect:'magnifier',clock:'clockwork',rewind:'clockwork',
 export function rig(root,params){
  const one=q=>root.querySelector(q), all=q=>[...root.querySelectorAll(q)]
  const part=Object.fromEntries(['boot.left','boot.right','coat','skull','features','pompom','jaw','whiskers','brow.left','brow.right','specs','bubble','grip','mitten.left','mitten.right','pageProp','hand','jolt','flash'].map(k=>[k,one('.'+k)]))
- const eyes=all('.eye'),pupils=all('.pupil'),arms=[all('.arm.left'),all('.arm.right')],tools=all('.tool')
+ const backs=all('.answerBack'),eyes=all('.eye'),pupils=all('.pupil'),arms=[all('.arm.left'),all('.arm.right')],tools=all('.tool')
  const transform=(node,value)=>{if(node.getAttribute('transform')!==value)node.setAttribute('transform',value)}
  const set=(name,value)=>transform(part[name],value)
  const visible=(name,yes)=>{const value=yes?'':'none';if(part[name].style.display!==value)part[name].style.display=value}
@@ -86,6 +86,23 @@ export function rig(root,params){
     rx=228+6*w;ry=253-jaw*11;ra=-23;px=talking?0:5;py=talking?0:4
     if(talking){lx=47;ly=196+15*Math.sin(6*f);la=-49;tilt-=6}
     break
+   case 'deal':{
+    // Bury the mitten behind the rim, pull up the stack, then spread the cards.
+    const reach=ramp(t,.04,.43),pull=ramp(t,.67,1.19),dip=reach-pull
+    const fan=ramp(t,1.08,1.56),shake=Math.sin(29*t)*arc(t,.31,.83)
+    const high=arc(t,1.03,1.46),show=fan*Math.sin(3.9*f)
+    dx=17*dip;dy+=16*dip;tilt=12*dip-8*pull+2*w
+    px=6-5*pull*look;py=6-10*pull+5*look*pull;brow=5*dip-8*high;ask=6*pull
+    rx=257+84*reach+11*shake+18*pull;ry=208+104*reach-122*pull-22*high+6*show
+    ra=4-9*dip+6*pull+4*show;lx=72+28*dip;ly=246-25*pull;la=-18+12*dip
+    for(const [i,card] of backs.entries()){
+     const spread=(i-1.5)*(31*fan+3*high)
+     card.style.display=t<.69?'none':''
+     transform(card,turn(spread)+move(0,89*(1-ramp(t,.69,1.04))))
+    }
+    burst=t>1.16&&t<1.53
+    break
+   }
    case 'think':
     lx=113;ly=211;la=27;tilt=-8+3*w;py=-6;px=gaze>0?5:-4;ask=8;break
    case 'inspect':
@@ -166,7 +183,7 @@ export function rig(root,params){
   set('brow.right',move(0,blend('br',brow+ask*.4))+turn(ask+9,0,-24))
   set('jaw',move(166,163)+'scale('+width+' '+Math.min(1,mouth).toFixed(2)+')'+move(-166,-163))
   set('whiskers',move(0,-jaw*4.4)+turn(jaw*2,166,153))
-  visible('specs',glasses);visible('bubble',bubble>.1);visible('flash',flash)
+  visible('specs',glasses);visible('bubble',bubble>.1);if(part.flash)visible('flash',flash)
   if(bubble>.1)set('bubble',move(184,143)+scale(bubble)+move(-184,-143))
   visible('jolt',burst);visible('pageProp',paper)
   if(paper)set('pageProp',move(0,4*w+32*(1-ramp(t,0,.52)))+turn(2*w,166,280))

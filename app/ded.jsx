@@ -8,7 +8,7 @@ export function Performer(props){
  const node=useRef(null),latest=useRef(props)
  useLayoutEffect(()=>{latest.current=props})
  useLayoutEffect(()=>rig(node.current,latest),[])
- return <g className="winterActor" ref={node}><Puppet/></g>
+ return <g className="winterActor" ref={node}><Puppet deal={props.pose==='deal'}/></g>
 }
 
 export function Footlights(){
@@ -27,6 +27,7 @@ function watchWidth(update){
 export function Cameo({s,voice,spot='dedRail',hold=false}){
  const desktop=useSyncExternalStore(watchWidth,()=>wide.matches)
  const rail=spot==='dedRail',side=desktop&&rail&&sideStage(s)
+ if(rail&&s.speechPending&&s.opts)return null
  const right=rail&&(side?s.idx%2===1:((s.idx%2===0)===['vote','guess','identify','write','caption'].includes(s.stage)))
  return <span aria-hidden="true" className={'cameo '+spot+' '+(right?'rightSide':'leftSide')+(side?' onFloor':'')+(s.paused||hold?' stopMotion':'')}>
   <svg viewBox={side?'-28 -22 388 462':'-11 -7 355 268'}>

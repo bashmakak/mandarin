@@ -34,8 +34,13 @@ for(const [n,{id,pcm}] of results.entries()){
  const mouth={}
  const src=playLine(c,buffer,4,1,'santa',mouth,()=>{})
  assert(buffer.duration/src.playbackRate.value<=4.001)
+ assert.equal(mouth.current.progress(),0)
+ c.currentTime=buffer.duration/(2*src.playbackRate.value)
+ assert(Math.abs(mouth.current.progress()-.5)<.00001)
+ c.currentTime=0
  let peak=0
  for(;c.currentTime<5;c.currentTime+=.02)peak=Math.max(peak,mouth.current())
+ assert.equal(mouth.current.progress(),1)
  assert(peak>.4&&mouth.current()===0)
 }
 console.log(Object.keys(clips).length+' recordings, local Russian speech, timing and jaw movement OK')
