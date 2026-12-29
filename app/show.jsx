@@ -54,7 +54,7 @@ export function Host({s,voice,hold=false}){
  useEffect(()=>()=>voice.stop(),[])
  useEffect(()=>{voice.pause(!!(hold||s.paused))},[hold,s.paused])
  useEffect(()=>{
-  if(s.speechPending&&(!voice.enabled||s.speed>2)){
+  if(s.speechPending&&(!voice.enabled||!voice.questions||s.speed>2)){
    last.current=s.turn;voice.questionDone?.(s.turn);return
   }
   if(!voice.enabled||s.paused||hold||last.current===s.turn)return
@@ -64,7 +64,7 @@ export function Host({s,voice,hold=false}){
    if(status==='winner-ended'){remaining.current=2500;finish(s.turn)}
   }).catch(()=>{})
   if(s.speechPending)Promise.resolve(result).catch(()=>{}).finally(()=>voice.questionDone?.(s.turn))
- },[s.turn,voice.enabled,hold,s.paused,s.speed,s.speechPending])
+ },[s.turn,voice.enabled,voice.questions,hold,s.paused,s.speed,s.speechPending])
  return null
 }
 export function VoiceTest({voice}){

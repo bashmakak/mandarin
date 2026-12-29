@@ -10,6 +10,9 @@ import {clean,questionPhrase,questionCue,lookupQuestion,saveQuestion} from './qu
 export const narrators=[{id:'grandpa',title:'Дедушка',style:'Короткие реплики'},{id:'classic',title:'Классика',style:'Спокойный и ироничный'},{id:'santa',title:'Санта без тормозов',style:'Бас, азарт и свои шутки'}]
 const effects=new Set(['roll','boing','rim'])
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+function optedIn(key){
+ try{return localStorage.getItem(key)==='1'}catch{return false}
+}
 export function useVoice(music){
  const director=useRef(null),spoken=useRef(new Set()),preparing=useRef(new Map())
  if(!director.current)director.current=createDirector()
@@ -19,6 +22,8 @@ export function useVoice(music){
  const [sampleState,status]=useState(''),[questionProgress,setQuestionProgress]=useState('')
  const [reading,mark]=useState(null)
  const [enabled,set]=useState(true),[names,setNames]=useState(false),[error,fail]=useState('')
+ const [questions,setQuestions]=useState(()=>optedIn('readQuestions'))
+ const [winners,setWinners]=useState(()=>optedIn('readWinners'))
  const [actor,pick]=useState('grandpa'),[preview,previewing]=useState(false)
  useEffect(()=>{
   try{
@@ -48,9 +53,10 @@ export function useVoice(music){
   stop()
   if(!enabled)return
   const question=questionPhrase(round)
+  if(!sample&&!questions&&['task','bet'].includes(round.stage)&&(question||actor!=='grandpa'))return
   if(question)return readQuestion(question,round,false)
   const short=actor==='grandpa'
-  if(short&&!sample){
+  if(short&&!sample&&winners){
    if(['vote','reveal'].includes(round.stage)&&(round.screen||round.practice)){unlock();winner.current.prime(round,ctx.current)}
    const line=winnerLine(round),token=seq.current
    if(line)return winner.current.read(line,round,{unlock,context:()=>ctx.current,live:()=>token===seq.current,paused:()=>paused.current,last,mouth,duck,mark})
@@ -207,7 +213,7 @@ export function useVoice(music){
   stop();pick(id);save('narratorV2',id)
  }
  function prepareWinner(){
-  if(!enabled||actor!=='grandpa')return
+  if(!enabled||!winners||actor!=='grandpa')return
   if(!ctx.current)unlock()
   winner.current.warm(ctx.current)
  }
@@ -296,6 +302,9 @@ export function useVoice(music){
   return ()=>bells.forEach(b=>b.stop())
  }
  return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,prepareWinner,prepareQuestion,questionProgress,cancelQuestion:()=>questionSynth.current?.cancel(),previewQuestion,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
+  questions,winners,
+  toggleQuestions(){if(questions)stop();setQuestions(!questions);save('readQuestions',questions?'0':'1')},
+  toggleWinners(){if(winners)stop();setWinners(!winners);save('readWinners',winners?'0':'1')},
   lines:actor==='santa'?santaLines:lines,
   title:narrators.find(n=>n.id===actor).title,
   tryLine(text){if(preview)stop();else speak([],text,true)},

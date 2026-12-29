@@ -3,16 +3,16 @@ import {Record} from './props.jsx'
 import {Face,SantaBot} from './cast.jsx'
 import {useVoice,narrators} from './sound.js'
 import {useRef,useState,useEffect} from 'react'
-import {Undo2,Trash2,Eraser,Check,Pause,Play,SkipForward,Volume2,Mic,Music2,AudioLines} from 'lucide-react'
+import {Undo2,Trash2,Eraser,Check,Pause,Play,SkipForward,Volume2,Mic,Music2,AudioLines,CircleHelp,Trophy} from 'lucide-react'
 import {createPlaylist,songs} from '../lib/playlist.js'
 
-function AudioSwitch({name,on,toggle,icon}){
- return <button className="audioSwitch" type="button" role="switch" aria-label={name} aria-checked={on} onClick={toggle}>
+function AudioSwitch({name,on,toggle,icon,disabled=false}){
+ return <button className="audioSwitch" type="button" role="switch" disabled={disabled} aria-label={name} aria-checked={on} onClick={toggle}>
   {icon}{name}<span aria-hidden="true">{on?'Вкл':'Выкл'}</span><i/>
  </button>
 }
 export function useMusic(active,warm){
- const player=useRef(null),[state,set]=useState({playing:false,volume:.1,enabled:true,index:0})
+ const player=useRef(null),[state,set]=useState({playing:false,volume:.1,enabled:false,index:0})
  const voice=useVoice(player)
  const [example,edit]=useState('Алло, это Дед Мороз. А вы точно заказали сорок килограммов горошка?')
  voice.musicOn=state.enabled&&state.volume>0
@@ -34,7 +34,7 @@ export function useMusic(active,warm){
   // Touch release covers iOS. The same handlers allow recovery after a call or interruption.
   function resume(e){
    if(e.target?.closest?.('[data-quiet]')||document.hidden)return
-   p.retry()
+   if(!e.target?.closest?.('.soundPanel'))p.retry()
    voice.unlock()
   }
   const events=['pointerdown','pointerup','touchend','click','keydown','keyup','pageshow','focus']
@@ -44,10 +44,10 @@ export function useMusic(active,warm){
  },[active])
  useEffect(()=>{
   if(warm&&voice.enabled){
-   if(voice.short)voice.prepareWinner()
-   voice.prepareAddress()
+   if(voice.short&&voice.winners)voice.prepareWinner()
+   if(voice.questions||(!voice.short&&voice.names))voice.prepareAddress()
   }
- },[warm,voice.enabled,voice.names,voice.short])
+ },[warm,voice.enabled,voice.names,voice.short,voice.questions,voice.winners])
  function dialog(){
   return <div className="soundPanel">
    <h2>Звук</h2>
@@ -69,7 +69,10 @@ export function useMusic(active,warm){
       <span aria-hidden="true">{n.id==="santa"?<SantaBot/>:<Face n={n.id==="grandpa"?0:6}/>}</span><b>{n.title}</b>{voice.actor===n.id&&<Check size={18}/>}
      </button>)}</div>
     <button className="audition" disabled={!voice.enabled} onClick={voice.listen}>{voice.preview?<Pause size={17}/>:<Play size={17}/>} {voice.preview?'Остановить пример':'Прослушать голос'}</button>
-    {voice.short?<small>Дед №3 читает записанные вопросы и лучший ответ один раз. Остальные ответы и имена не озвучиваются.</small>:<label className="reader"><input type="checkbox" disabled={!voice.enabled} checked={voice.names} onChange={voice.toggleNames}/> Читать ответы один раз, без имён</label>}
+    <AudioSwitch name="Вопросы" icon={<CircleHelp/>} disabled={!voice.enabled} on={voice.questions} toggle={voice.toggleQuestions}/>
+    {voice.short?<AudioSwitch name="Лучший ответ" icon={<Trophy/>} disabled={!voice.enabled} on={voice.winners} toggle={voice.toggleWinners}/>:<label className="reader"><input type="checkbox" disabled={!voice.enabled} checked={voice.names} onChange={voice.toggleNames}/> Читать ответы один раз, без имён</label>}
+    {!voice.enabled&&<small>Включи диктора, чтобы настроить озвучку.</small>}
+    {voice.enabled&&!voice.short&&<small>Для озвучки только лучшего ответа выбери голос «Дедушка».</small>}
     {!voice.short&&voice.enabled&&voice.names&&<details className="sampleText"><summary onClick={()=>voice.prepareAddress()}>Проверить на своей фразе</summary>
      <textarea aria-label="Фраза для диктора" value={example} maxLength={96} onChange={e=>edit(e.target.value)}/>
      <button className="audition" disabled={!example.trim()} onClick={()=>voice.tryLine(example.trim())}>{voice.preview?'Остановить':'Прочитать вслух'}</button>

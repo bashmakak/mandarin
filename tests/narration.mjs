@@ -31,7 +31,7 @@ for(let n=7;n<=12;n++){
 
 let played=0,stopped=0,status
 const audio={paused:true,pause(){this.paused=true},play(){this.paused=false;return new Promise(()=>{})},load(){},removeAttribute(){}}
-const playlist=createPlaylist(audio,null,v=>status=v)
+const playlist=createPlaylist(audio,{getItem:k=>k==='silent'?'0':null},v=>status=v)
 playlist.active(true)
 audio.play=function(){this.paused=false;this.onplaying();return Promise.resolve()}
 playlist.retry()
@@ -46,7 +46,7 @@ globalThis.window={AudioContext:class{
 }}
 globalThis.fetch=async()=>new Response('track')
 audio.play=()=>Promise.reject({name:'NotAllowedError'})
-const blocked=createPlaylist(audio,null,v=>status=v)
+const blocked=createPlaylist(audio,{getItem:k=>k==='silent'?'0':null},v=>status=v)
 blocked.active(true)
 await Promise.resolve()
 assert(status.blocked)
