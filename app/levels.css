@@ -475,11 +475,11 @@
 .lvKindCard svg:last-child{color:#634c6e}
 .lvKindCard:not(:disabled):hover{background:#ffda3e}
 .lvBank,.lvGallery{border:0;gap:7px}
-.lvBankItem,.lvBulkRow{background:var(--lvCream);color:var(--lvInk);border:2px solid var(--lvInk);border-radius:10px;box-shadow:0 2px var(--lvInk)}
-.lvBankItem small{color:#634c6e}
-.lvBankItem[aria-pressed=true]{background:#a5f8dc;color:var(--lvInk)}
+.lvBank .lvBankItem,.lvBulkRow{background:var(--lvCream);color:var(--lvInk);padding-inline:12px;border:2px solid var(--lvInk);border-radius:10px;box-shadow:0 2px var(--lvInk)}
+.lvBankItem small,.lvBankItem svg{color:#634c6e}
+.lvBank .lvBankItem[aria-pressed=true]{background:#a5f8dc}
 .lvBankItem[aria-pressed=true] svg{color:#226149}
-.lvBankItem:not(:disabled):hover{background:#ffed9b}
+.lvBankItem:not(:disabled):not([aria-pressed=true]):hover{background:#ffed9b}
 .lvSearch{background:#fff9f0;color:#221330;border:3px solid var(--lvInk);border-radius:12px}
 .lvBankActions,.lvChosenPhoto{background:#503296;border-color:#8970d3}
 .lvGallery button{background:#35216b;border:2px solid var(--lvInk);border-radius:9px}
