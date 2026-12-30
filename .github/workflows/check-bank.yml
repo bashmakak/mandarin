@@ -1,0 +1,17 @@
+name: Check live editor question bank
+on:
+  push:
+    branches: [test/bank-contrast-3012]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: tests
+      - run: python -m pip install playwright==1.55.0
+      - run: python -u tests/bank-contrast.py
