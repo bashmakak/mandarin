@@ -1,7 +1,7 @@
 'use client'
 import {Record} from './props.jsx'
 import {Face,SantaBot} from './cast.jsx'
-import {useVoice,narrators} from './sound.js'
+import {useVoice,useVoiceWarmup,narrators} from './sound.js'
 import {useRef,useState,useEffect} from 'react'
 import {Undo2,Trash2,Eraser,Check,Pause,Play,SkipForward,Volume2,Mic,Music2,AudioLines,CircleHelp,Trophy} from 'lucide-react'
 import {createPlaylist,songs} from '../lib/playlist.js'
@@ -42,12 +42,7 @@ export function useMusic(active,warm){
   document.addEventListener('visibilitychange',resume)
   return ()=>{events.forEach(event=>window.removeEventListener(event,resume,true));document.removeEventListener('visibilitychange',resume)}
  },[active])
- useEffect(()=>{
-  if(warm&&voice.enabled){
-   if(voice.short&&voice.winners)voice.prepareWinner()
-   if(voice.questions||(!voice.short&&voice.names))voice.prepareAddress()
-  }
- },[warm,voice.enabled,voice.names,voice.short,voice.questions,voice.winners])
+ useVoiceWarmup(voice,warm)
  function dialog(){
   return <div className="soundPanel">
    <h2>Звук</h2>

@@ -4,6 +4,7 @@ import {RefreshCw,Pause,Play,LogOut,SkipForward,List,X} from 'lucide-react'
 import {MixButton} from './twists.jsx'
 import {allKinds} from '../lib/mix.js'
 import {roundCount} from '../lib/levels.js'
+import {useVoiceWarmup} from './sound.js'
 import {practice} from '../lib/practice.js'
 import {Host,Modes,VoiceTest,Highlights} from './show.jsx'
 import {RoundDeal} from './deal.jsx'
@@ -17,6 +18,7 @@ export default function Practice({initialMode='mix',level,singleRound=false,retu
  if(!model.current)model.current=practice(name,icon,initialMode==='address'?'odd':initialMode,level,undefined,true,level?null:choices.current[initialMode])
  const [v,set]=useState(()=>model.current.state())
  const [started,start]=useState(false),[panel,open]=useState(''),[error,warn]=useState('')
+ useVoiceWarmup(music.voice,true,v)
  music.voice.questionDone=turn=>{
   const current=model.current.state()
   if(current.turn===turn&&current.speechPending)cmd('speechReady',turn)

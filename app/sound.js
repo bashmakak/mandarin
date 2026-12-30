@@ -13,6 +13,15 @@ function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 function optedIn(key){
  try{return localStorage.getItem(key)==='1'}catch{return false}
 }
+const mixedBots=s=>s.practice&&s.mode==='mix'&&!s.levelTitle
+export function useVoiceWarmup(voice,active,round={}){
+ const ded=mixedBots(round)
+ useEffect(()=>{
+  if(!active||!voice.enabled)return
+  if((ded&&voice.questions)||(voice.short&&voice.winners))voice.prepareWinner()
+  if((!ded&&voice.questions)||(!voice.short&&voice.names))voice.prepareAddress()
+ },[active,ded,voice.enabled,voice.names,voice.short,voice.questions,voice.winners])
+}
 export function useVoice(music){
  const director=useRef(null),spoken=useRef(new Set()),preparing=useRef(new Map())
  if(!director.current)director.current=createDirector()
@@ -184,13 +193,19 @@ export function useVoice(music){
   if(sample)status('Готовлю голос…')
   try{
    const exactOnly=sample||!!round.levelTitle
-   const buffer=await Promise.race([questionBuffer(text,exactOnly),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),Math.max(0,Math.min(sample?8000:5500,(end-c.currentTime-1)*1000)))})])
+   // Share the live Ded #3 worker, even when winning replies are muted.
+   const ded=!sample&&mixedBots(round)
+   const audio=ded?winner.current.prepare(c,text):questionBuffer(text,exactOnly)
+   const budget=Math.max(0,Math.min(ded?15000:sample?8000:5500,(end-c.currentTime-1)*1000))
+   const buffer=await Promise.race([audio,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),budget)})])
    if(token!==seq.current)return
    if(end-c.currentTime<.5)return
    if(buffer&&c.state==='running'){
     markSpoken()
     if(sample)status('Читаю вопрос…')
-    await new Promise(resolve=>{last.current=playLine(c,buffer,Math.min(buffer.duration,end-c.currentTime),speed,actor,mouth,resolve)})
+    await new Promise(resolve=>{last.current=playLine(c,buffer,Math.min(buffer.duration,end-c.currentTime),speed,ded?'grandpa':actor,mouth,resolve)})
+   }else if(ded){
+    fail('Дед №3 не успел озвучить вопрос. Вопрос остаётся на экране.')
    }else if(!exactOnly){
     const ok=await systemVoice(text,speed,token,markSpoken)
     if(!ok&&token===seq.current)fail('Не удалось озвучить вопрос. Проверь русский голос и разрешение звука.')
@@ -213,7 +228,7 @@ export function useVoice(music){
   stop();pick(id);save('narratorV2',id)
  }
  function prepareWinner(){
-  if(!enabled||!winners||actor!=='grandpa')return
+  if(!enabled)return
   if(!ctx.current)unlock()
   winner.current.warm(ctx.current)
  }
