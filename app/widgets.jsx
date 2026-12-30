@@ -11,7 +11,7 @@ function AudioSwitch({name,on,toggle,icon,disabled=false}){
   {icon}{name}<span aria-hidden="true">{on?'Вкл':'Выкл'}</span><i/>
  </button>
 }
-export function useMusic(active,warm){
+export function useMusic(active,warm,room){
  const player=useRef(null),[state,set]=useState({playing:false,volume:.1,enabled:false,index:0})
  const voice=useVoice(player)
  const [example,edit]=useState('Алло, это Дед Мороз. А вы точно заказали сорок килограммов горошка?')
@@ -42,7 +42,7 @@ export function useMusic(active,warm){
   document.addEventListener('visibilitychange',resume)
   return ()=>{events.forEach(event=>window.removeEventListener(event,resume,true));document.removeEventListener('visibilitychange',resume)}
  },[active])
- useVoiceWarmup(voice,warm)
+ useVoiceWarmup(voice,warm,room)
  function dialog(){
   return <div className="soundPanel">
    <h2>Звук</h2>

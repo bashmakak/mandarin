@@ -125,7 +125,7 @@ export default function Game(){
  function openLibrary(){warn('');setTrialResume(null);openLevels(true)}
  function leaveTrial(){setTrial(null);setTrialSingle(false);page('home');warn('');openLevels(true);music.voice.stop();music.voice.pause(false)}
  const [s,set]=useState(null),[mode,page]=useState('home'),[code,enter]=useState(''),[name,nick]=useState(''),[icon,choose]=useState(0),[modal,pop]=useState(''),[error,warn]=useState(''),[offline,signal]=useState(false),[busy,wait]=useState(false),[full,expand]=useState(false)
- const ref=useRef(null),keys=useRef(null),off=useRef(0),music=useMusic(s?!!s.screen:mode!=='join'&&mode!=='ded',!!s?.screen),old=useRef(null),selecting=s?.stage==='upload',playing=!!s?.due||selecting
+ const ref=useRef(null),keys=useRef(null),off=useRef(0),music=useMusic(s?!!s.screen:mode!=='join'&&mode!=='ded',!!s?.screen,s||undefined),old=useRef(null),selecting=s?.stage==='upload',playing=!!s?.due||selecting
  function setRoom(v){ref.current=v;set(v)}
  function home(){
   openLevels(false);setTrial(null);setTrialResume(null);setTrialSingle(false);setPracticeMode('mix');keys.current=null;setRoom(null);page('home');enter('');pop('');warn('');signal(false);music.voice.stop();music.voice.pause(false);history.replaceState(null,'',gamePath)

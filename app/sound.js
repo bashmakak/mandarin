@@ -1,3 +1,4 @@
+import {mixAudio} from './mix-audio.js'
 import {createDirector,recording} from '../lib/grandpa.js'
 import {clip} from './audio.js'
 import {newPrompt,promptAudio} from './prompt-audio.js'
@@ -13,20 +14,32 @@ function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 function optedIn(key){
  try{return localStorage.getItem(key)==='1'}catch{return false}
 }
-const mixedBots=s=>s.practice&&s.mode==='mix'&&!s.levelTitle
+const mixedGame=s=>(s.practice||s.screen)&&s.mode==='mix'&&!s.levelTitle
 export function useVoiceWarmup(voice,active,round={}){
- const ded=mixedBots(round)
+ const ded=mixedGame(round)
+ const queue=round.voiceQueue?.join('\n')
  useEffect(()=>{
   if(!active||!voice.enabled)return
   if((ded&&voice.questions)||(voice.short&&voice.winners))voice.prepareWinner()
   if((!ded&&voice.questions)||(!voice.short&&voice.names))voice.prepareAddress()
  },[active,ded,voice.enabled,voice.names,voice.short,voice.questions,voice.winners])
+ useEffect(()=>{
+  if(active&&ded&&voice.enabled&&voice.questions)return voice.prefetchMix(queue)
+ },[active,ded,voice.enabled,voice.questions,queue])
 }
 export function useVoice(music){
  const director=useRef(null),spoken=useRef(new Set()),preparing=useRef(new Map())
  if(!director.current)director.current=createDirector()
  const mouth=useRef(null),frost=useRef(null),winner=useRef(null),questionSynth=useRef(null)
  if(!winner.current)winner.current=createWinnerVoice()
+ const mix=useRef(null)
+ if(!mix.current)mix.current=mixAudio(lookupQuestion)
+ function prefetchMix(queue){
+  const c=ctx.current
+  if(!c)return
+  if(queue===undefined)return mix.current.preloadRoom()
+  return mix.current.prime(c,queue.split('\n').map(clean).filter(Boolean),text=>winner.current.preload(c,text))
+ }
  const ctx=useRef(null),seq=useRef(0),last=useRef(null),talking=useRef(false),paused=useRef(false)
  const [sampleState,status]=useState(''),[questionProgress,setQuestionProgress]=useState('')
  const [reading,mark]=useState(null)
@@ -65,7 +78,7 @@ export function useVoice(music){
   if(!sample&&!questions&&['task','bet'].includes(round.stage)&&(question||actor!=='grandpa'))return
   if(question)return readQuestion(question,round,false)
   const short=actor==='grandpa'
-  if(short&&!sample&&winners){
+  if((short||mixedGame(round))&&!sample&&winners){
    if(['vote','reveal'].includes(round.stage)&&(round.screen||round.practice)){unlock();winner.current.prime(round,ctx.current)}
    const line=winnerLine(round),token=seq.current
    if(line)return winner.current.read(line,round,{unlock,context:()=>ctx.current,live:()=>token===seq.current,paused:()=>paused.current,last,mouth,duck,mark})
@@ -193,9 +206,8 @@ export function useVoice(music){
   if(sample)status('Готовлю голос…')
   try{
    const exactOnly=sample||!!round.levelTitle
-   // Share the live Ded #3 worker, even when winning replies are muted.
-   const ded=!sample&&mixedBots(round)
-   const audio=ded?winner.current.prepare(c,text):questionBuffer(text,exactOnly)
+   const ded=!sample&&mixedGame(round)
+   const audio=ded?mix.current.get(c,text).then(buffer=>buffer||(token===seq.current?winner.current.prepare(c,text):null)):questionBuffer(text,exactOnly)
    const budget=Math.max(0,Math.min(ded?15000:sample?8000:5500,(end-c.currentTime-1)*1000))
    const buffer=await Promise.race([audio,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),budget)})])
    if(token!==seq.current)return
@@ -316,7 +328,7 @@ export function useVoice(music){
   }
   return ()=>bells.forEach(b=>b.stop())
  }
- return {short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,prepareWinner,prepareQuestion,questionProgress,cancelQuestion:()=>questionSynth.current?.cancel(),previewQuestion,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
+ return {prefetchMix,short:actor==='grandpa',sampleState,reading,mouth,unlock,stop,speak,prepareAddress,prepareWinner,prepareQuestion,questionProgress,cancelQuestion:()=>questionSynth.current?.cancel(),previewQuestion,readAddress,chime,enabled,error,names,talking,pause,actor,select,preview,
   questions,winners,
   toggleQuestions(){if(questions)stop();setQuestions(!questions);save('readQuestions',questions?'0':'1')},
   toggleWinners(){if(winners)stop();setWinners(!winners);save('readWinners',winners?'0':'1')},

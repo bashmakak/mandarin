@@ -114,5 +114,5 @@ export function createWinnerVoice(makeEngine=createFrost){
    if(h.live()){h.last.current=null;h.mouth.current=null;h.mark(null);h.duck(false)}
   }
  }
- return {warm,prepare,prime,cancelPrime,read,dispose(){cancelPrime();engine?.dispose();engine=null;context=null;background=null;seen.clear()}}
+ return {warm,preload(c,text){warm(c);return engine.prepare(text)},prepare,prime,cancelPrime,read,dispose(){cancelPrime();engine?.dispose();engine=null;context=null;background=null;seen.clear()}}
 }
