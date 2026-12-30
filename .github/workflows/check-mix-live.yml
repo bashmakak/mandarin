@@ -1,0 +1,25 @@
+name: Check Qwen playback from the published game
+on:
+  push:
+    branches: [test/mix-qwen-live]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lib
+            app
+            tests
+            scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/mix-voice.mjs
+      - run: npm install --prefix scripts --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+      - run: node scripts/check-mix-live.mjs
