@@ -442,12 +442,12 @@ function mixAudio(lookup,request=fetch){
 const mixedGame=s=>(s.practice||s.screen)&&s.mode==='mix'&&!s.levelTitle
 function useVoiceWarmup(voice,active,round={}){
  const ded=mixedGame(round)
- const queue=round.voiceQueue?.join('\n')
+ const queue=round.voiceQueue?.join('\n');
  (0,We.useEffect)(()=>{
   if(!active||!voice.enabled)return
   if((ded&&voice.questions)||(voice.short&&voice.winners))voice.prepareWinner()
   if((!ded&&voice.questions)||(!voice.short&&voice.names))voice.prepareAddress()
- },[active,ded,voice.enabled,voice.names,voice.short,voice.questions,voice.winners])
+ },[active,ded,voice.enabled,voice.names,voice.short,voice.questions,voice.winners]);
  (0,We.useEffect)(()=>{
   if(active&&ded&&voice.enabled&&voice.questions)return voice.prefetchMix(queue)
  },[active,ded,voice.enabled,voice.questions,queue])
