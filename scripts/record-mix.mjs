@@ -3,7 +3,8 @@ import {readFile,writeFile,mkdir,rename} from 'node:fs/promises'
 import {existsSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import phrases from './mix-phrases.mjs'
+import all from './mix-phrases.mjs'
+const phrases=all.filter((_,i)=>i%12===Number(process.env.SHARD))
 import {availableParallelism} from 'node:os'
 import {fork} from 'node:child_process'
 const dir=new URL('../public/ded3/',import.meta.url)
@@ -14,7 +15,30 @@ const [lane,n]=process.argv.slice(2).map(Number)
 if(!n){
  await mkdir(cache,{recursive:true})
  await mkdir(output,{recursive:true})
- const count=Math.min(3,availableParallelism())
+ const count=Math.min(4,availableParallelism())
+ const raw=await readFile(new URL('worker.js',dir),'utf8')
+ const repo=raw.match(/const repo='([^']+)'/)[1]+raw.match(/const revision='([^']+)'/)[1]+'/'
+ const parts=JSON.parse(await readFile(new URL('manifest.json',dir),'utf8')).parts
+ await Promise.all(Array.from({length:3},async()=>{
+  while(parts.length){
+   const {file,bytes}=parts.shift()
+   const url=repo+file
+   for(let i=0;;i++){
+    try{
+     const res=await fetch(url,{signal:AbortSignal.timeout(90000)})
+     if(!res.ok)throw Error('HTTP '+res.status)
+     const data=new Uint8Array(await res.arrayBuffer())
+     if(data.length!==bytes)throw Error('part length')
+     await writeFile(cache+id(url),data)
+     break
+    }catch(err){
+     if(i>=3)throw err
+     await new Promise(done=>setTimeout(done,(i+1)*4000))
+    }
+   }
+  }
+ }))
+ console.log('Model downloaded',phrases.length)
  await Promise.all(Array.from({length:count},(_,i)=>new Promise((resolve,reject)=>{
   const child=fork(new URL(import.meta.url),[String(i),String(count)])
   child.once('exit',code=>code?reject(Error('Lane '+i+' exited '+code)):resolve())

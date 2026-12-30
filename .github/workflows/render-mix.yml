@@ -1,0 +1,62 @@
+name: Record mixed questions with the editor Qwen voice
+on:
+  push:
+    branches: [audio/render-mix-v1]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            public/ded3
+            lib
+            scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: node scripts/record-mix.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mixed-questions-${{ matrix.shard }}
+          path: mix-voice/
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: record
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            lib
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mixed-questions-*
+          merge-multiple: true
+          path: mix-voice
+      - run: node scripts/pack-mix.mjs
+      - name: Publish only the audio branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- mix-voice/*.bin mix-voice/index.json
+          git commit -m "Qwen recordings of built-in mixed questions"
+          git push origin HEAD:refs/heads/audio/ded3-mix-v1
