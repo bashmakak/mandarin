@@ -43,7 +43,8 @@ test('Only valid lobby choices, exact lengths, all modes and rematch',()=>{
   assert(Object.keys(specials).every(k=>order.includes(k)))
   assert(order.indexOf('echo')>order.findIndex(k=>['switcheroo','hidden','advice','meme','joke','dub'].includes(k)))
  }
- for(const bank of [facts,hidden,original,again])assert.equal(bank.length,21)
+ assert.equal(facts.length,24)
+ for(const bank of [hidden,original,again])assert.equal(bank.length,25)
  assert.equal(callbacks.length,again.length)
  for(const line of callbacks)assert(line.split('|').length===4&&line.split('|').every(t=>t.length<=84))
  for(const f of facts)assert.match(f.url,/^https:\/\//)
