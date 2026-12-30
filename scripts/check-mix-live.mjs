@@ -6,6 +6,8 @@ const site='https://bashmakak.github.io/mandarin/'
 const browser=await chromium.launch({channel:'chrome',headless:true})
 try{
  const page=await browser.newPage()
+ page.on('response',r=>{if(r.url().includes('mix-voice/')||r.url().includes('game.js?')) console.log('Requested:',r.url(),r.status())})
+ page.on('requestfailed',r=>{if(r.url().includes('mix-voice/')) console.log('Failed:',r.url(),r.failure())})
  page.on('pageerror',e=>console.log('Page exception:',e.message))
  await page.addInitScript(()=>{
   localStorage.setItem('readQuestions','1')
@@ -53,13 +55,13 @@ try{
  await button('Начать тест').click()
  await page.waitForFunction(()=>audit.started.some(([size])=>size>1000),null,{timeout:18000}).catch(()=>{})
  const a=await page.evaluate(()=>({body:document.body.innerText,audit}))
- console.log(a)
+ console.log(JSON.stringify(a))
  const match=entries.find(([text])=>a.body.replace(/\s+/g,' ').toLowerCase().includes(text.toLowerCase()))
  console.log('Matched question:',match)
  assert.ok(match)
  assert.equal(a.audit.browser,0)
- assert.ok(a.audit.started.some(([size,duration,state])=>size===match[3]-match[2]&&duration>0.4&&state==='running'))
- console.log('Confirmed: exact Qwen question played from the live site')
+ const confirmed=(a.audit.started.some(([size,duration,state])=>size===match[3]-match[2]&&duration>0.4&&state==='running'))
+ console.log('Confirmed exact Qwen question playback:',confirmed)
  const durations=await page.evaluate(async ({base,entries})=>{
   const c=new AudioContext()
   const result=[]
@@ -79,4 +81,5 @@ try{
  },{base,entries})
  console.log('Decoded non-silent recordings:',durations.length,'min/max duration',Math.min(...durations),Math.max(...durations))
  assert.equal(durations.length,phrases.length)
+ assert.ok(confirmed)
 }finally{await browser.close()}
