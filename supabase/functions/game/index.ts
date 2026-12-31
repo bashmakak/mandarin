@@ -1191,11 +1191,6 @@ function performLine(s, t) {
   const line = activeEntries(s)[s.arena.line];
   phase(s, "perform", t, 3 + Math.ceil(line.data.length / 13));
 }
-function beginArena(s, t) {
-  const a = s.arena, nums = s.pool.map((e) => e.num);
-  while (nums.length) a.groups.push(nums.splice(0, a.format === "comic" ? 1 : nums.length === 3 ? 3 : 2));
-  match(s, t);
-}
 function advanceArena(s, t) {
   const a = s.arena;
   if (s.stage === "perform") {
@@ -1343,8 +1338,11 @@ function advance(s, t) {
   makePool(s);
   if (r.kind === "portrait" && s.pool.length) return phase(s, "guess", t, 25);
   if (s.pool.length < 2) return scores(s, t);
-  if (s.arena && (s.arena.format === "stand" || s.players.length >= 7)) delete s.arena;
-  if (s.arena) return beginArena(s, t);
+  if (s.arena?.format === "comic" && s.players.length < 7) {
+    s.arena.groups = s.pool.map((e) => [e.num]);
+    return match(s, t);
+  }
+  delete s.arena;
   phase(s, "vote", t, s.pool.length > 8 ? 37 : 28);
 }
 function releaseSpeech(s, t) {

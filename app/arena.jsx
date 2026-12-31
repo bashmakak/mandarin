@@ -103,34 +103,38 @@ export function Arena({s,send,busy,voice,hold,Confetti}){
 }
 
 // The shuffle assigns num once. Keep each card in place when scores arrive.
-export function Standup({s,send,busy,voice,hold}){
+export function SharedLines({s,send,busy,voice,hold}){
+ const duel=s.kind==='joke'
+ const [choice,choose]=useState(null)
  const reveal=s.stage==='show',entries=s.pool.slice().sort((a,b)=>a.num-b.num)
  const top=Math.max(0,...entries.map(e=>e.votes||0))
  const count=s.players.filter(p=>p.ready).length
  const cols=entries.length>9?4:entries.length>4?3:2
  const remainder=entries.length%cols
  const result=!top?'Без голосов':entries.filter(e=>e.votes===top).length>1?'Ничья':'Выбор зала'
- const hint=s.screen?'Выберите лучшую реплику на телефоне':s.sent?'Голос принят':'Выбери лучшую реплику'
+ const confirm=duel&&!reveal&&s.eligible&&!s.sent
+ const hint=s.screen?'Выберите лучшую реплику на телефоне':s.sent?'Голос принят':duel?'Выбери чужой ответ и подтверди голос':'Выбери лучшую реплику'
  return <section className={'round standup '+(entries.length>6?'packed ':'')+(reveal?'revealed':'')}>
   {voice&&<Host s={s} voice={voice} hold={hold}/>}
-  <div className="arenaTitle"><b>{s.idx+1} · Стендап</b>{s.double&&<b>×2</b>}
+  <div className="arenaTitle"><b>{s.idx+1} · {duel?title.duel:title.stand}</b>{s.double&&<b>×2</b>}
    <span>{s.finale?'ФИНАЛ · ':''}{reveal?result:count+' / '+s.players.length+' проголосовали'}</span>
   </div>
   <h1>{s.question}</h1>
   {(!reveal||!s.screen)&&<p className="desc" role="status">{reveal?sign(player(s,s.id).gain)+' за раунд':hint}</p>}
   <div className="standLines" style={{'--cols':cols}}>
    {entries.map((e,i)=>{
-    const win=reveal&&top>0&&e.votes===top,picked=!reveal&&s.sent&&s.mine===e.num
+    const win=reveal&&top>0&&e.votes===top,picked=!reveal&&(s.sent?s.mine:choice)===e.num
     // Each card uses two tracks so the last row can be centred by half a card.
     const start=i===entries.length-remainder?cols-remainder+1:'auto'
     return <button key={e.num} style={{'--start':start}} className={'standLine'+(win?' best':'')+(picked?' picked':'')}
-     disabled={reveal||!s.eligible||s.sent||busy||e.mine} data-talk={voice?.reading===e.num||undefined} onClick={()=>send(e.num)}>
+     disabled={reveal||!s.eligible||s.sent||busy||e.mine} data-talk={voice?.reading===e.num||undefined} onClick={()=>confirm?choose(e.num):send(e.num)}>
      <b>{e.num+1}</b><span>{e.data}</span>
      {reveal?<small>{win&&<Crown size={18} fill="#ffdb40"/>}{player(s,e.author).name}<Heart size={15} fill="currentColor"/>{e.votes}</small>:
        e.mine?<small>Твоя реплика</small>:picked?<small><Check size={16}/>Твой выбор</small>:null}
     </button>
    })}
   </div>
+  {confirm&&choice!=null&&<button className="primary commitVote" disabled={busy} onClick={()=>send(choice)}>Проголосовать за № {choice+1}</button>}
  </section>
 }
 

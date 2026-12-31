@@ -50,13 +50,13 @@ function Timer({s,off,voice,hold}){
  let ms=s.speechPending?s.duration*1000:s.paused?s.left:s.practice?s.due-s.server:s.due-time-off.current,seconds=Math.ceil(Math.max(0,Math.min(s.duration*1000,ms))/1000)
  return <><div className={'timer '+(seconds<=7&&!s.speechPending?'urgent':'')} title={s.speechPending?'Дед читает вопрос':undefined} aria-label={s.speechPending?'Таймер начнётся после озвучки':undefined}>{s.paused?'II':seconds}</div><div className="strip"><i style={{width:Math.min(100,100*seconds/s.duration)+'%'}}/></div></>
 }
-import {Arena,Ranking,Standup} from './arena.jsx'
+import {Arena,Ranking,SharedLines} from './arena.jsx'
 function Round(props){
  const {s,hold}=props
  if(s.stage==='standings')return <section className="round podiumBreak"><b>После {s.idx+1} раундов</b><h1>Кто впереди?</h1><Ranking s={s} hold={hold}/></section>
  if(s.twist)return <TwistRound {...props}/>
  if(s.arena)return <Arena {...props} Confetti={Confetti}/>
- if(s.kind==='advice'&&(s.stage==='vote'||s.stage==='show'))return <Standup {...props}/>
+ if(['advice','joke'].includes(s.kind)&&(s.stage==='vote'||s.stage==='show'))return <SharedLines {...props}/>
  if(props.s.kind==='odd')return <OddRound {...props}/>
  if(props.s.kind==='address')return <Address {...props}/>
  return props.s.film?<Film {...props}/>:<StandardRound {...props}/>
@@ -86,7 +86,7 @@ function StandardRound({s,send,busy,voice,hold,auth}){
   desc=show?'Угадали · '+s.result+(s.result?' · +200 за узнаваемость':' · портреты засекречены'):st==='task'?(s.eligible?'Без букв и имён. Никому не показывай экран!':'Сыщики, не подглядывайте! Скоро угадывать.'):(s.eligible?'Выбери, кто на портретах':'Сыщики выбирают. За разгадку +200 сыщику и каждому художнику.')
  }
  const first=s.players.filter(p=>p.fast===1)
- const shared=['dub','joke'].includes(kind)&&s.players.length>=7
+ const shared=kind==='dub'&&s.players.length>=7
  if(shared&&vote)desc='Один голос на все ответы. За себя нельзя.'
  const [choice,choose]=useState(null)
  const ballot=vote&&s.pool.length>6&&!tv&&!s.sent

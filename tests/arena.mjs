@@ -32,7 +32,7 @@ for(const size of [3,4,5,6,7,8,9,10,11,12]){
   const format=tv().arena.format,lines=[],read=[],seen=[]
   for(const k of keys)go(k,'send',{value:'реплика '+k})
   next()
-  const shared=size>=7||format==='stand'
+  const shared=size>=7||format!=='comic'
   if(shared)assert.equal(s.stage,'vote')
   while(s.stage!=='show'){
    const v=tv()
@@ -45,14 +45,14 @@ for(const size of [3,4,5,6,7,8,9,10,11,12]){
    }
    if(s.stage==='vote'){
     if(!shared)assert(v.players.every(p=>!p.expected&&!p.ready))
-    assert(shared?v.pool.length===size:format==='comic'?v.pool.length===1:[2,3].includes(v.pool.length))
-    if(format==='stand')assert.equal(read.length,0)
+    assert.equal(v.pool.length,shared?size:1)
+    if(shared)assert.equal(read.length,0)
     lines.push(...v.pool.map(e=>e.data));seen.push(v.pool.length)
     const old=s.turn
     go('tv','pause');assert(!tick(s,s.due+5000));go('tv','pause')
     for(const key of keys){
      const u=view(s,key,time),mine=u.pool.find(a=>a.mine)
-     if(shared){assert(u.eligible);assert.deepEqual(u.pool.map(e=>e.num),v.pool.map(e=>e.num))}
+     if(shared){assert(u.eligible);assert.deepEqual(u.pool.map(e=>[e.num,e.data]),v.pool.map(e=>[e.num,e.data]))}
      if(mine)assert.throws(()=>go(key,'send',{value:mine.num}))
      const other=s.pool.find(a=>!v.pool.some(b=>b.num===a.num))
      if(other)assert.throws(()=>go(key,'send',{value:other.num}))
@@ -79,12 +79,12 @@ for(const size of [3,4,5,6,7,8,9,10,11,12]){
 }
 
 // A missed submission must not split the ballot or exclude the other authors.
-{
+for(const kind of ['advice','joke']){
  const room=create('LATE','tv')
  const send=(key,action,args={})=>act(room,{key,action,turn:room.turn,...args},200)
  const players=['a','b','c','d','e']
  players.forEach((key,icon)=>send(key,'join',{name:'Имя'+icon,icon}))
- send('tv','level',{level:{title:'Зал',rounds:[{kind:'advice',text:'Дай совет'}]}})
+ send('tv','level',{level:{title:'Зал',rounds:[{kind,text:'Дай совет'}]}})
  send('tv','start')
  players.slice(0,4).forEach(key=>send(key,'send',{value:'Совет '+key}))
  send('tv','skip')
